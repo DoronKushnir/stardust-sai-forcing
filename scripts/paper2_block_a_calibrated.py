@@ -157,12 +157,13 @@ def main() -> None:
     print("tables ...")
     tabs = {m: ea.build_tables(m) for m in ea.MATERIALS if m != "sulfate_volcanic"}
     tab_coarse = build_tables_range("sulfate", COARSE_RAD_RANGE_M, COARSE_N_RAD, "coarse")
+    tab_coarse_ht = build_tables_range("sulfate_ht", COARSE_RAD_RANGE_M, COARSE_N_RAD, "coarse")   # round 42: Paper 1's post-HT member
 
     nominal = {m: ea.psd_spectra(tabs[m], ea.NOMINAL_RMED_NM, ea.NOMINAL_SIGMA) for m in SAI}
     n8 = {m: ea.psd_spectra(tabs[m], ea.NOMINAL_RMED_NM * 8 ** (1 / 3), 1.45) for m in SAI}
     sulf = {
         "calibrated quiet (2-comp)": two_component_spectrum(tabs["sulfate"], tab_coarse, CAL_QUIET),
-        "post-Hunga Tonga (2-comp)": two_component_spectrum(tabs["sulfate"], tab_coarse, CAL_POSTHT),
+        "post-Hunga Tonga (2-comp)": two_component_spectrum(tabs["sulfate_ht"], tab_coarse_ht, CAL_POSTHT),
         "fine mode alone (60 nm, 1.6)": ea.psd_spectra(tabs["sulfate"], 60.0, 1.6),
         "coarse mode alone (1.5 um, 1.8)": ea.psd_spectra(tab_coarse, 1500.0, 1.8),
         "Notes single mode (80 nm, 1.6)": ea.psd_spectra(tabs["sulfate"], 80.0, 1.6),
@@ -187,7 +188,8 @@ def main() -> None:
     print("\n--- A1. Phi(lambda0), k_m, colour ratio ---")
     R["A1"] = {}
     for name, sp in list(nominal.items()) + list(sulf.items()):
-        rho = ea.MATERIALS[name]["rho_kg_m3"] if name in ea.MATERIALS else RHO_SULF
+        rho = (ea.MATERIALS[name]["rho_kg_m3"] if name in ea.MATERIALS
+               else ea.MATERIALS["sulfate_ht"]["rho_kg_m3"] if name.startswith("post-Hunga Tonga") else RHO_SULF)
         row = {f"phi_{int(l)}": phi_of(sp, l) for l in ea.CHANNELS_NM}
         row["k_m_449_m2_g"] = ea.mass_ext_efficiency(sp, ea.ANCHOR_NM, rho)
         row["tau449_per_tg"] = row["k_m_449_m2_g"] * 1.0e12 / EARTH_AREA_M2

@@ -37,6 +37,7 @@ wavenumber windows set in `sage3/trace_gases.py` by `python fetch/fetch_hitran.p
 | Records | Produced from | Why not regenerated here |
 |---|---|---|
 | `validate_srf_model_*.json`, `outputs/validate_srf_model/*`, `model_scenario_compare.json` | the two-dimensional model sweep of Lederer et al. (2026): aerosol fields, reference states and stored forcings | the model output belongs to the model group |
+| `validate_srf_model_*_rerun2611*.json`, `*_az.json`, `outputs/validate_srf_model/*rerun2611*`, `*_az.*` | the model group's rerun of the same sweep with their corrected radiation code (November 2026), and the two sweeps with the forcing of a matched zero-aerosol run subtracted | the model output is not public; derived comparison records only |
 | `model_scenario_test.json`, `model_scenario_fixed_mu0.json`, `model_fig3_test.json`, `model_cases/`, `rrtmg_column*.json`, `rrtmg_column/` | runs of the model group's radiation code and of RRTMG on the sweep's states | the model group's code is not ours to publish |
 | `modtran_*.json`, `fig3_*.json`, `lederer_fig3.json` | MODTRAN 6.0.3 runs (the model group's per-angle columns and our cloudy columns) compared with the chain | MODTRAN is licensed software; only our derived comparison records are shipped, no MODTRAN code, input deck, data file or raw output |
 | `airs_lw_scene.json`, `airs_lw_scene.npz` | the AIRS reduction above | 7.5 GB download |

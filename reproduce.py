@@ -64,7 +64,9 @@ STEPS = [
     ("joins", ["scripts/paper2_fig3_decomposition.py"], {}, "fig3_decomposition.json"),
     ("joins", ["scripts/paper2_part1_numbers.py"], {}, "part1_numbers.json"),
     ("joins", ["scripts/paper2_sweep_lw_steps.py"], {}, "sweep_lw_steps.json"),
+    ("joins", ["scripts/paper2_sweep_lw_steps.py"], {"SWEEP_SET": "rerun2611", "SWEEP_TARGET": "matched_zero"}, "sweep_lw_steps_rerun2611_az.json (the sweep of the paper)"),
     ("joins", ["scripts/derive_diffusivity.py"], {}, "diffusivity.json"),
+    ("joins", ["scripts/paper2_derived_numbers.py"], {}, "derived_numbers.json"),
     ("joins", ["scripts/paper2_error_budget.py"], {}, "error_budget.json"),
     ("joins", ["scripts/paper2_tables.py"], {}, "outputs/paper2/tables/*.tex and the manuscript-table check"),
 ]

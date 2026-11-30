@@ -1,0 +1,429 @@
+{
+ "expected_model": {
+  "median": 1.1009288927974872,
+  "p10": 1.0719952619436635,
+  "p90": 1.2206801932283373,
+  "expected_over_model_sw_median": 0.7736546870069338,
+  "B_bypass_cloudy": 0.9345799041091603,
+  "clear_closure": 0.9355715605840036,
+  "B_mu0": {
+   "mu0": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.0
+   ],
+   "bypass_over_twostream_allsky": [
+    3.855322639424688,
+    3.3361649215077795,
+    2.3056046407894613,
+    1.6527357765052528,
+    0.933308939321336,
+    0.5628170464208719,
+    0.3419686156891465,
+    0.2598082100928049
+   ]
+  },
+  "median_with_per_angle_B": 1.0035151290736812,
+  "tau_c_grid": [
+   5.0,
+   20.0,
+   50.0
+  ],
+  "mu0_grid": [
+   0.05,
+   0.1,
+   0.2,
+   0.3,
+   0.5,
+   0.7,
+   0.9,
+   1.0
+  ],
+  "R_table": [
+   [
+    0.312619014117292,
+    0.3404312674016493,
+    0.4963201081786845,
+    0.6916921539391757,
+    1.019354437080182,
+    1.0880407357654143,
+    1.0491501644352585,
+    1.0322042119656225
+   ],
+   [
+    0.33303145163275355,
+    0.3181462431079781,
+    0.41680123674809993,
+    0.5900382197788657,
+    1.24421956835643,
+    2.015959284222886,
+    2.132005010044983,
+    2.0057202161558254
+   ],
+   [
+    0.34663761541662247,
+    0.3161782724310115,
+    0.3971983686962823,
+    0.5656846952354715,
+    2.297989172679134,
+    -2.404529124668182,
+    -1.2612872112495597,
+    -1.1744170189810064
+   ]
+  ],
+  "note": "chain / the model forcing expected from its documented errors (two-stream cloud column vs exact column per solar-zenith bin and cloud depth, times the bypass's cloudy excess; clear state at the measured clear-sky closure)"
+ },
+ "note": "chain vs 2-D+RRTMG seasonal sweep (silica_d500_coag_single, n_rrtmg=20); ratios are predicted/model global means per case; net vs the model's forcing attribute, SW vs dASR, LW vs -dOLR",
+ "flags": {
+  "spectral_scene": true,
+  "o3": true,
+  "lw_above": true,
+  "lw_bands": true,
+  "scene_form": "sect3",
+  "cloud_state_average": true,
+  "sw_bands": false,
+  "kernel": "adding"
+ },
+ "n_cases": 452,
+ "model_forcing_range_W_m2": [
+  -3.9775956892905917,
+  -0.13753956507530854
+ ],
+ "ratio_net": {
+  "median": 0.7956044859198128,
+  "p10": 0.5179428710023612,
+  "p90": 0.9032559791426623,
+  "n": 452
+ },
+ "ratio_sw": {
+  "median": 0.8540565427058139,
+  "p10": 0.6095124357322003,
+  "p90": 0.9457917109781534,
+  "n": 452
+ },
+ "ratio_lw": {
+  "median": 1.053346643463855,
+  "p10": 0.9694187579723609,
+  "p90": 1.114616716008884,
+  "n": 452
+ },
+ "burden_ratio_median": 0.9996077602629755,
+ "lw_over_sw_median": {
+  "predicted": -0.29675144119385877,
+  "model": -0.2384295405932511
+ },
+ "by_injection_band": {
+  "0-15": {
+   "n": 80,
+   "net": 0.8875766828624019,
+   "sw": 0.9330931049132858,
+   "lw": 1.073381230848556
+  },
+  "15-35": {
+   "n": 108,
+   "net": 0.8237643748516019,
+   "sw": 0.8829185204805123,
+   "lw": 1.0582136573190928
+  },
+  "35-55": {
+   "n": 168,
+   "net": 0.7706791749180593,
+   "sw": 0.8337493858055817,
+   "lw": 1.0380149525015754
+  },
+  "55-90": {
+   "n": 96,
+   "net": 0.7171375711120139,
+   "sw": 0.7883108180768559,
+   "lw": 1.04386704705444
+  }
+ },
+ "by_season": {
+  "DJF": {
+   "n": 113,
+   "net": 0.8460115006823122,
+   "sw": 0.8983113852568563,
+   "lw": 1.08490795456165
+  },
+  "MAM": {
+   "n": 113,
+   "net": 0.7809888991451215,
+   "sw": 0.8484137327916513,
+   "lw": 1.056561244330795
+  },
+  "JJA": {
+   "n": 113,
+   "net": 0.7783447394576055,
+   "sw": 0.8365050439871923,
+   "lw": 1.044500990080253
+  },
+  "SON": {
+   "n": 113,
+   "net": 0.8040527704512468,
+   "sw": 0.8670069479616644,
+   "lw": 1.0429158759301922
+  }
+ },
+ "by_season_hemisphere": {
+  "DJF_N": {
+   "n": 55,
+   "net": 0.8818972542003645,
+   "sw": 0.9237855585419267,
+   "lw": 1.0189153022246547
+  },
+  "DJF_S": {
+   "n": 58,
+   "net": 0.8380450284727412,
+   "sw": 0.8885355690513765,
+   "lw": 1.1272375583648917
+  },
+  "MAM_N": {
+   "n": 55,
+   "net": 0.8092381146753659,
+   "sw": 0.8674966091248479,
+   "lw": 1.0652217431794349
+  },
+  "MAM_S": {
+   "n": 58,
+   "net": 0.7578909990249487,
+   "sw": 0.8328314464282471,
+   "lw": 1.0464619065928331
+  },
+  "JJA_N": {
+   "n": 55,
+   "net": 0.7883378635675566,
+   "sw": 0.8440211585346716,
+   "lw": 1.0820799794694267
+  },
+  "JJA_S": {
+   "n": 58,
+   "net": 0.7622761635724153,
+   "sw": 0.8219575568292566,
+   "lw": 0.9816833099609156
+  },
+  "SON_N": {
+   "n": 55,
+   "net": 0.8029668103446471,
+   "sw": 0.8624284758588406,
+   "lw": 1.040261088046358
+  },
+  "SON_S": {
+   "n": 58,
+   "net": 0.8172930773384823,
+   "sw": 0.8723139825025537,
+   "lw": 1.049747401147457
+  }
+ },
+ "scene": {
+  "DJF": {
+   "cloud_fraction_zonal_range_le60": [
+    0.44625329971313477,
+    0.9336661398410797
+   ],
+   "cloud_fraction_global_mean": 0.6721141114523038,
+   "cloud_pressure_hPa_zonal_range_le60": [
+    445.1712341308594,
+    678.7833557128906
+   ],
+   "cloud_reflectance_zonal_range_le60": [
+    0.07061014650671878,
+    0.42066153575824333
+   ],
+   "cloud_reflectance_median_le60": 0.3015880118923714,
+   "cloud_form": "scattering",
+   "cloud_tau_zonal_range_le60": [
+    2.271751642227173,
+    9.262926578521729
+   ],
+   "cloud_tau_median_le60": 5.276795744895935,
+   "cloud_spread": "lognormal",
+   "cloud_sigma_zonal_range_le60": [
+    0.0,
+    2.948793411254883
+   ],
+   "cloud_sigma_median_le60": 1.3442802429199219,
+   "n_cloud_fallback_single_tau": 8,
+   "model_cloud": false,
+   "cloud_tau_scale_median_le60": null,
+   "cloud_tau_scale_range_le60": null,
+   "surface_albedo_zonal_range_le60": [
+    0.09272402753475943,
+    0.3205238835017826
+   ],
+   "allsky_fit_minus_target_max_abs": 6.46553172833908e-07,
+   "surface_albedo_solved_minus_used_median": 0.0,
+   "clrsky_albedo_scene_global": 0.17287273206367545,
+   "clrsky_albedo_model_global": 0.1728646692856555,
+   "allsky_albedo_scene_global": 0.2861993259338243,
+   "allsky_albedo_model_global": 0.2861727185267713,
+   "clrsky_fit_minus_target_max_abs": 2.949862576429041e-13,
+   "n_cloud_reflectance_at_cap": 0
+  },
+  "JJA": {
+   "cloud_fraction_zonal_range_le60": [
+    0.5084342956542969,
+    0.9239040911197662
+   ],
+   "cloud_fraction_global_mean": 0.6735507852896838,
+   "cloud_pressure_hPa_zonal_range_le60": [
+    398.24066162109375,
+    723.5543518066406
+   ],
+   "cloud_reflectance_zonal_range_le60": [
+    0.07214710379923238,
+    0.4939650908192645
+   ],
+   "cloud_reflectance_median_le60": 0.27731161982928904,
+   "cloud_form": "scattering",
+   "cloud_tau_zonal_range_le60": [
+    3.254500150680542,
+    8.062664985656738
+   ],
+   "cloud_tau_median_le60": 4.9256432056427,
+   "cloud_spread": "lognormal",
+   "cloud_sigma_zonal_range_le60": [
+    0.0,
+    2.9839038848876953
+   ],
+   "cloud_sigma_median_le60": 1.4315757751464844,
+   "n_cloud_fallback_single_tau": 6,
+   "model_cloud": false,
+   "cloud_tau_scale_median_le60": null,
+   "cloud_tau_scale_range_le60": null,
+   "surface_albedo_zonal_range_le60": [
+    0.12521680742292118,
+    0.3313678693955171
+   ],
+   "allsky_fit_minus_target_max_abs": 4.618999037697691e-07,
+   "surface_albedo_solved_minus_used_median": 0.0,
+   "clrsky_albedo_scene_global": 0.16876916176921383,
+   "clrsky_albedo_model_global": 0.16874490625882516,
+   "allsky_albedo_scene_global": 0.27562701526124334,
+   "allsky_albedo_model_global": 0.2755924613482741,
+   "clrsky_fit_minus_target_max_abs": 2.921274333544943e-13,
+   "n_cloud_reflectance_at_cap": 0
+  },
+  "MAM": {
+   "cloud_fraction_zonal_range_le60": [
+    0.455328032374382,
+    0.9237397015094757
+   ],
+   "cloud_fraction_global_mean": 0.6723728752373969,
+   "cloud_pressure_hPa_zonal_range_le60": [
+    422.1899871826172,
+    661.3487548828125
+   ],
+   "cloud_reflectance_zonal_range_le60": [
+    0.0636359413057623,
+    0.42179576303663147
+   ],
+   "cloud_reflectance_median_le60": 0.32166746282335823,
+   "cloud_form": "scattering",
+   "cloud_tau_zonal_range_le60": [
+    2.3164045810699463,
+    8.468150615692139
+   ],
+   "cloud_tau_median_le60": 5.093389309647788,
+   "cloud_spread": "lognormal",
+   "cloud_sigma_zonal_range_le60": [
+    0.0,
+    2.9999942779541016
+   ],
+   "cloud_sigma_median_le60": 1.146921157836914,
+   "n_cloud_fallback_single_tau": 20,
+   "model_cloud": false,
+   "cloud_tau_scale_median_le60": null,
+   "cloud_tau_scale_range_le60": null,
+   "surface_albedo_zonal_range_le60": [
+    0.12262574203213261,
+    0.2847712447582581
+   ],
+   "allsky_fit_minus_target_max_abs": 0.0006348461025656171,
+   "surface_albedo_solved_minus_used_median": 0.0,
+   "clrsky_albedo_scene_global": 0.17904563259352524,
+   "clrsky_albedo_model_global": 0.17904563259354164,
+   "allsky_albedo_scene_global": 0.2906419547661076,
+   "allsky_albedo_model_global": 0.290626087797013,
+   "clrsky_fit_minus_target_max_abs": 2.985389713217046e-13,
+   "n_cloud_reflectance_at_cap": 0
+  },
+  "SON": {
+   "cloud_fraction_zonal_range_le60": [
+    0.47706438601017,
+    0.937862902879715
+   ],
+   "cloud_fraction_global_mean": 0.6793193948760823,
+   "cloud_pressure_hPa_zonal_range_le60": [
+    403.2873992919922,
+    678.7707824707031
+   ],
+   "cloud_reflectance_zonal_range_le60": [
+    0.09792930030403947,
+    0.4713859770579635
+   ],
+   "cloud_reflectance_median_le60": 0.29183110828854075,
+   "cloud_form": "scattering",
+   "cloud_tau_zonal_range_le60": [
+    2.9795507192611694,
+    8.672586917877197
+   ],
+   "cloud_tau_median_le60": 4.7671719789505005,
+   "cloud_spread": "lognormal",
+   "cloud_sigma_zonal_range_le60": [
+    0.0,
+    2.7387027740478516
+   ],
+   "cloud_sigma_median_le60": 1.1173839569091797,
+   "n_cloud_fallback_single_tau": 18,
+   "model_cloud": false,
+   "cloud_tau_scale_median_le60": null,
+   "cloud_tau_scale_range_le60": null,
+   "surface_albedo_zonal_range_le60": [
+    0.10939778857044986,
+    0.2933182920953641
+   ],
+   "allsky_fit_minus_target_max_abs": 3.7821952802996606e-07,
+   "surface_albedo_solved_minus_used_median": 0.0,
+   "clrsky_albedo_scene_global": 0.17718181367596475,
+   "clrsky_albedo_model_global": 0.17718181367597244,
+   "allsky_albedo_scene_global": 0.2876999894520276,
+   "allsky_albedo_model_global": 0.28770001395274164,
+   "clrsky_fit_minus_target_max_abs": 2.8949065367100957e-13,
+   "n_cloud_reflectance_at_cap": 0
+  }
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ },
+ "sweep_set": {
+  "set": "rerun2611",
+  "target": "raw",
+  "prep_dir": "Models/transport_paper_rerun2611/preprocessed_seasonal/silica_d500_coag_single",
+  "aggregate": "Models/transport_paper_rerun2611/aggregated/silica_d500_coag_single.nc",
+  "n_bins": 11,
+  "bin_diameters_nm": [
+   500.0,
+   629.9605249474366,
+   793.7005259840996,
+   1000.0,
+   1259.9210498948732,
+   1587.4010519681992,
+   1999.9999999999995,
+   2519.842099789746,
+   3174.8021039363985,
+   3999.999999999999,
+   5039.684199579492
+  ]
+ }
+}

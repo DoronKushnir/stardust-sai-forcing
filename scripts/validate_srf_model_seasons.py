@@ -86,6 +86,7 @@ def main() -> None:
     # round 34: the scene variants of validate_srf_model (env SWEEP_CLOUD) write their own records
     mtag = ("_modelstate" if getattr(vsm, "MODEL_STATE", False) else
             ("_modelcloud" + ("_noscale" if getattr(vsm, "MODEL_CLOUD_NOSCALE", False) else "")) if getattr(vsm, "MODEL_CLOUD", False) else "")
+    mtag += getattr(vsm, "SET_TAG", "")                                         # round 42: the sweep set (env SWEEP_SET, SWEEP_TARGET)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rmap = np.load(vsm.PREP_DIR / "radius_mapping.npz")
     bin_names = sorted(rmap.files)

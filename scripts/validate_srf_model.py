@@ -72,8 +72,21 @@ S0 = srfgeo.S0_W_M2
 ANCHOR_NM = ext2alb.ANCHOR_NM
 
 MODELS = _PARENT / "Models" / "transport_paper"
-PREP_DIR = MODELS / "preprocessed_seasonal" / "silica_d500_coag_single"
-SARF_DIR = MODELS / "output" / "sarf_seasonal_n50" / "silica_d500_coag_single"
+# round 42: the sweep set.  Default: the July 2026 sweep (Models/transport_paper, the published model code).
+# SWEEP_SET=rerun2611: the model group's rerun of 20-21 Nov 2026 (campaign seasonal_sarf_campaign_20261120; direct-beam fix,
+# radius-interpolation fix, refined optical tables, seasonal coefficient dates, new transport, 11 size bins), fetched by
+# paper2_sweep_fetch_rerun2611.py into Models/transport_paper_rerun2611 in the same layout.  Its reference states are byte-identical
+# to the July ones (SHA-256 recorded in each job's provenance), so REF_TPL and the model's cloud dump are unchanged.
+# SWEEP_TARGET=raw (default; perturbed - reference, the convention of the July aggregate) | matched_zero (the zero-aerosol
+# control of the same protocol subtracted pointwise, A-Z, the convention of the model group's manuscript tables).
+import os as _os_set
+SWEEP_SET = _os_set.environ.get("SWEEP_SET", "")
+SWEEP_TARGET = _os_set.environ.get("SWEEP_TARGET", "raw")
+assert SWEEP_SET in ("", "rerun2611") and SWEEP_TARGET in ("raw", "matched_zero")
+MODELS_SET = _PARENT / "Models" / "transport_paper_rerun2611" if SWEEP_SET == "rerun2611" else MODELS
+SET_TAG = ("_" + SWEEP_SET if SWEEP_SET else "") + ("_az" if SWEEP_TARGET == "matched_zero" else "")
+PREP_DIR = MODELS_SET / "preprocessed_seasonal" / "silica_d500_coag_single"
+SARF_DIR = MODELS_SET / "output" / "sarf_seasonal_n50" / "silica_d500_coag_single"
 REF_TPL = (MODELS / "ref" / "n_rrtmg_test" /
            "model_ref_era5ref_minimal_notransp_{s}_n_rrtmg20.nc")
 
@@ -375,7 +388,7 @@ import os as _os_mc
 MODEL_CLOUD = _os_mc.environ.get("SWEEP_CLOUD", "modis") in ("model", "model_noscale", "model_state")
 MODEL_CLOUD_NOSCALE = _os_mc.environ.get("SWEEP_CLOUD", "modis") in ("model_noscale", "model_state")
 MODEL_STATE = _os_mc.environ.get("SWEEP_CLOUD", "modis") == "model_state"   # also the model's own surface albedo instead of the solve to its clear-sky albedo   # the model's own depths, its all-sky albedo not imposed
-SD_SUFFIX = "_modelstate" if MODEL_STATE else ""                              # the seasonal diagnosis of the same scene (its clear-sky closure)
+SD_SUFFIX = ("_modelstate" if MODEL_STATE else "") + SET_TAG                              # the seasonal diagnosis of the same scene (its clear-sky closure)
 #      # round 34: the scene on the model's own clouds
 
 
@@ -979,6 +992,10 @@ def cell_area(lat: np.ndarray) -> np.ndarray:
 
 AGG_NC = (_PARENT / "Models" / "Aggregated data" / "aggregated_seasonal_n20"
           / "silica_d500_coag_single.nc")
+if SWEEP_SET == "" and SWEEP_TARGET == "matched_zero":   # the July aggregate minus the same zero controls (paper2_sweep_build_july_az.py)
+    AGG_NC = _PARENT / "Models" / "transport_paper_rerun2611" / "aggregated" / "july2026_silica_d500_coag_single_az.nc"
+if SWEEP_SET == "rerun2611":                       # same format, written by paper2_sweep_build_rerun_aggregate.py from the campaign's products
+    AGG_NC = MODELS_SET / "aggregated" / ("silica_d500_coag_single_az.nc" if SWEEP_TARGET == "matched_zero" else "silica_d500_coag_single.nc")
 
 
 def load_aggregated() -> dict:
@@ -1010,6 +1027,8 @@ def model_target(case_nc: Path, agg: dict) -> dict:
     i_l = int(np.argmin(np.abs(agg["lat_inj"] - inj_lat)))
     dasr = agg["dasr"][i_s, i_v, i_l]              # SW component (zonal)
     dolr = agg["dolr"][i_s, i_v, i_l]              # -LW component (zonal)
+    if SWEEP_TARGET == "matched_zero":             # round 42: the file attribute is the raw (A-R) forcing; the net target must be A-Z too
+        f_attr = float(agg["forcing"][i_s, i_v, i_l])
     return dict(dnet=dasr - dolr, dasr=dasr, dolr=dolr,
                 forcing_attr=f_attr,
                 forcing_agg=float(agg["forcing"][i_s, i_v, i_l]),
@@ -1087,6 +1106,9 @@ def main() -> None:
     if MODEL_CLOUD:
         suffix += "_modelstate" if MODEL_STATE else ("_modelcloud" + ("_noscale" if MODEL_CLOUD_NOSCALE else ""))
         print("sweep scene on the model's own cloud field (cover, pressure, sub-column depth distribution)")
+    suffix += SET_TAG
+    if SET_TAG:
+        print(f"sweep set {SWEEP_SET or 'July 2026'}, model target {SWEEP_TARGET}: {PREP_DIR}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(exist_ok=True)
 
@@ -1323,6 +1345,9 @@ def main() -> None:
     rec_path.parent.mkdir(parents=True, exist_ok=True)
     with open(rec_path, "w") as fh:
         rec["config"] = __import__("paper2_config").record_meta()   # round 41: anchor, ratio pair, optics conventions
+        rec["sweep_set"] = dict(set=SWEEP_SET or "july2026", target=SWEEP_TARGET, prep_dir=str(PREP_DIR.relative_to(_PARENT)),
+                                aggregate=str(AGG_NC.relative_to(_PARENT)), n_bins=len(bin_names),
+                                bin_diameters_nm=[float(2e9 * r) for r in radii_m])
         json.dump(rec, fh, indent=1)
     print(f"saved -> {rec_path}")
     print("  by season (net / SW / LW medians): " + ", ".join(
@@ -1346,7 +1371,7 @@ def main() -> None:
         if sel:
             ax.scatter(v["f_attr"][sel], v["pred_net"][sel], s=5,
                        alpha=0.7, color=col[s], label=s, lw=0, rasterized=True)
-    lo_a = float(min(v["f_attr"].min(), (v["exp_sw"] + v["pred_lw"]).min() if has_exp else 0.0)) * 1.04
+    lo_a = float(min(v["f_attr"].min(), v["pred_net"].min(), (v["exp_sw"] + v["pred_lw"]).min() if has_exp else 0.0)) * 1.04   # round 42: the chain can exceed the model
     ax.plot([lo_a, 0], [lo_a, 0], "k--", lw=0.8)
     ax.set_xlim(lo_a, 0.1); ax.set_ylim(lo_a, 0.1)
     ax.set_xlabel("model forcing [W m$^{-2}$]")
@@ -1369,7 +1394,8 @@ def main() -> None:
         import json as _json
         _f3 = _json.load(open(rec_f3))
         # round 33: the chain on the MODTRAN columns themselves (kernel / the digitized model curve) when available
-        r_ref = (_f3["columns"]["bands"]["global_le80"]["kernel_over_model"] if "columns" in _f3
+        r_ref = (_f3["columns"]["bands"]["global_le80"]["kernel_over_run"]["bypass_daily"] if SWEEP_SET   # round 42: the rerun sweep is the current code
+                 else _f3["columns"]["bands"]["global_le80"]["kernel_over_model"] if "columns" in _f3
                  else _f3["global_le80"]["chain_over_model"])
         ax.axvline(r_ref, color=C_SW, ls=":", lw=1.2, label="columns")
     # round 29 (the author: why is the reference so much higher than the SW median?):
@@ -1402,8 +1428,9 @@ def main() -> None:
     ax.set_xlabel("latitude [deg]"); ax.set_xlim(-90, 90)
     ax.set_ylabel("zonal forcing [W m$^{-2}$]")
     h_c = [plt.Line2D([], [], color="0.3", lw=1.2, label="model"), plt.Line2D([], [], color="0.3", lw=1.2, ls="--", label="chain")]
-    ax.legend(h_c, [h.get_label() for h in h_c], loc="lower left", **LEG)
-    letter(ax, "(c)", y=0.50)
+    _south = float(lat[int(np.argmin(tgt["dasr"]))]) < 0          # round 42: keep the legend and the letter off the forcing minimum
+    ax.legend(h_c, [h.get_label() for h in h_c], loc="lower right" if _south else "lower left", **LEG)
+    letter(ax, "(c)", y=0.50) if not _south else ax.text(0.95, 0.50, "(c)", transform=ax.transAxes, ha="right", va="center", fontweight="bold")
     print(f"  panel (c) case: {stem}")
 
     ax = axes[1, 1]

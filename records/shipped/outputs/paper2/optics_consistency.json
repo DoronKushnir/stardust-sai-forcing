@@ -41,5 +41,30 @@
   "max_abs_diff_member_vs_pw75_above_4um": 0.31904378182835924,
   "volcanic_is_pw75": true
  },
+ "sulfate_post_hunga_tonga": {
+  "member": "LM72T213 above 2.05 um, Palmer-Williams at 215 K below",
+  "member_wt_percent_and_temperature": [
+   72.0,
+   213.0
+  ],
+  "max_abs_diff_paper2_vs_paper1_member": 0.0,
+  "max_abs_diff_vs_quiet_member_below_2um": 0.0,
+  "max_abs_diff_vs_quiet_member_2_to_4um": 0.044210623309453474,
+  "max_abs_diff_vs_quiet_member_above_4um": 0.07346498451582273
+ },
+ "sulfate_density_kg_m3": {
+  "paper1_function_at_member": {
+   "quiet": 1620.8824530902348,
+   "post_hunga_tonga": 1718.220021540686,
+   "volcanic_75wt_215K": 1753.347732740782
+  },
+  "paper2": {
+   "quiet": 1620.8824530902348,
+   "post_hunga_tonga": 1718.220021540686,
+   "volcanic_75wt_215K": 1753.0
+  },
+  "max_rel_diff_quiet_and_post_hunga_tonga": 0.0,
+  "rel_diff_volcanic": -0.00019832502947858544
+ },
  "consistent": true
 }

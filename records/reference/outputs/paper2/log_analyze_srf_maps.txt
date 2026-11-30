@@ -50,13 +50,13 @@ Zonal spectral SRF (12 months) ...
    -60    0.502     -16.70     -43.28       -48.95
    -30    0.253     -30.22     -44.21       -38.79
      0    0.218     -29.53     -39.42       -39.88
-    30    0.272     -28.82     -41.33       -39.07
-    60    0.439     -23.22     -50.05       -48.64
+    30    0.272     -28.82     -41.32       -39.06
+    60    0.439     -23.22     -50.05       -48.63
 global    0.290     -26.27     -42.11       -41.93
   broadband CERES/North = 1.004 (albedo-model insensitivity; North has no clear-sky pair -> broadband only)
   spectral global C_map = 0.624 (zonal-correction sanity: ~0.72)
-  zonal modulation (max-min)/2/mean, scattering vs Lambertian cloud: {'le60': 0.2565205354204316, 'le30': 0.09240293979690047, 'global_mean': -26.273762411821973} {'le60': 0.12156975587231533, 'le30': 0.12147226666799565, 'global_mean': -28.879381690309646, 'at_lat': {'-60': -25.790973065186318, '-30': -32.02688203775051, '+0': -29.17185317220404, '+30': -29.902436124861072, '+60': -30.83152728456342}}
-  clear-sky albedo +2 % at fixed all-sky albedo: {'note': 'relative change of the annual zonal SRF_SW per tau (silica) for the clear-sky albedo raised by 2 % at fixed all-sky albedo', 'median_0_45N': 0.0004710148276787507, 'min_0_45N': -0.0002613668075899245, 'max_0_45N': 0.0011992851889732759, 'median_le60': 0.0006514389730509773, 'at_lat': {'-60': 0.0012401263186050393, '-30': 0.00061822923432997, '+0': -0.0003021042823116993, '+30': 0.00030894114945456685, '+60': 0.0006952997216318479}}
+  zonal modulation (max-min)/2/mean, scattering vs Lambertian cloud: {'le60': 0.2565205354204313, 'le30': 0.0924029397969002, 'global_mean': -26.271812030937525} {'le60': 0.12156975587231528, 'le30': 0.12147226666799557, 'global_mean': -28.877237886421923, 'at_lat': {'-60': -25.789058523215914, '-30': -32.024504585388115, '+0': -29.16968765727324, '+30': -29.90021637654705, '+60': -30.82923856700133}}
+  clear-sky albedo +2 % at fixed all-sky albedo: {'note': 'relative change of the annual zonal SRF_SW per tau (silica) for the clear-sky albedo raised by 2 % at fixed all-sky albedo', 'median_0_45N': 0.00047101482767852865, 'min_0_45N': -0.00026136680758936937, 'max_0_45N': 0.0011992851889730538, 'median_le60': 0.0006514389730508663, 'at_lat': {'-60': 0.0012401263186050393, '-30': 0.0006182292343301921, '+0': -0.0003021042823116993, '+30': 0.0003089411494547889, '+60': 0.0006952997216316259}}
 
 Interannual propagation (spectral chain) ...
 --- Albedo interannual variability (1 month x 10-deg sector) ---
@@ -68,7 +68,7 @@ Interannual propagation (spectral chain) ...
   median over |lat|<=60: spectral 7.7%, broadband 7.5%
 
 Per-cell spectral map (12 months x 180 lat x 360 lon) ...
-  (25159 s; cached in outputs/paper2/srf_maps_cache.npz)
+  (37411 s; cached in outputs/paper2/srf_maps_cache.npz)
 
 --- Longitude spread of the spectral factor C_spec (annual, per cell) ---
   lat -60: C mean 0.390, std/mean  3.2%, range 0.365..0.420
@@ -81,14 +81,14 @@ Per-cell spectral map (12 months x 180 lat x 360 lon) ...
 --- Longitude structure of SRF per unit tau (annual) ---
             spectral        broadband
   lat -60:  12.0%  (range  -21.15 ..  -12.84)     9.2%
-  lat -30:   7.4%  (range  -38.25 ..  -25.58)     7.0%
-  lat  +0:  19.5%  (range  -38.35 ..  -14.97)    23.2%
+  lat -30:   7.4%  (range  -38.25 ..  -25.57)     7.0%
+  lat  +0:  19.5%  (range  -38.34 ..  -14.97)    23.2%
   lat +30:  15.1%  (range  -40.19 ..  -14.81)    17.4%
-  lat +60:  13.9%  (range  -30.64 ..  -15.76)     9.9%
+  lat +60:  13.9%  (range  -30.63 ..  -15.76)     9.9%
   median over |lat|<=60: spectral 11.9%, broadband 11.7%
   wrote outputs/paper2/srf_maps.json
 panel (b) within |lat|<=75: longitude spread max 19.5 %, interannual max 10.2 %; latitudes above 20 %: spread [], interannual []
 [paper2] figure -> Papers/paper2/figures/srf_maps.png
 
 Saved -> figures/srf_maps.png
-total runtime: 25408 s
+total runtime: 37655 s

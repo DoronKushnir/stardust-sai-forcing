@@ -361,8 +361,10 @@ def budget_conditioning() -> dict:
     def truth_of(named):
         return dict(s={c: np.array([_logratios(sp)[c] for _, sp in named]) for c in ALL_CH if c != ANCHOR_NM},
                     q=np.array([ext2alb.solar_upscatter_per_tau(sp, ANCHOR_NM) for _, sp in named]), names=[n for n, _ in named])
-    bg = [(name, blockA.two_component_spectrum(tabs["sulfate"], tab_coarse, comps))
-          for name, comps in (("calibrated quiet (2-comp)", blockA.CAL_QUIET), ("post-Hunga Tonga (2-comp)", blockA.CAL_POSTHT))]
+    tab_ht = ext2alb.build_tables("sulfate_ht")       # round 42: Paper 1's post-HT member (72 wt %, 213 K)
+    tab_coarse_ht = blockA.build_tables_range("sulfate_ht", blockA.COARSE_RAD_RANGE_M, blockA.COARSE_N_RAD, "coarse")
+    bg = [("calibrated quiet (2-comp)", blockA.two_component_spectrum(tabs["sulfate"], tab_coarse, blockA.CAL_QUIET)),
+          ("post-Hunga Tonga (2-comp)", blockA.two_component_spectrum(tab_ht, tab_coarse_ht, blockA.CAL_POSTHT))]
     R["d_mixtures"]["sulfate_backgrounds_with_sulfate_family"] = _both(env["sulfate"], truth_of(bg), rng, per_state=True)
     R["d_mixtures"]["sulfate_backgrounds_with_low_index_family"] = _both(fam_low, truth_of(bg), rng, per_state=True)
     for m in sai:

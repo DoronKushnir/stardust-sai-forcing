@@ -2,23 +2,27 @@
  "case": "m11deg_51hpa_DJF",
  "season": "DJF",
  "mass_Tg": 26.172491248527123,
- "note": "dASR = ASR(perturbed) - ASR(reference), W/m2 per latitude, radiation-only calls on the fixed DJF reference state of the sweep; 'daily' = the model as run (one call at the seasonal-mean daily cosine, the bypass daily-averaged), 'hourly' = instantaneous cosines over the day, averaged over the season's sampled days; 'bypass' = the published modified scheme, 'twostream' = RRTMG-SW's own delta-Eddington aerosol",
+ "note": "dASR = ASR(perturbed) - ASR(reference), W/m2 per latitude, radiation-only calls on the fixed DJF reference state of the sweep; 'daily' = the model as run (one call at the seasonal-mean daily cosine, the bypass daily-averaged), 'hourly' = instantaneous cosines over the day, averaged over the season's sampled days; 'bypass' = the published modified scheme, 'twostream' = RRTMG-SW's own delta-Eddington aerosol | round 42, fixed stack (RRTMG fork v0.5.1, extension v0.2.1, climate v0.2.2, inputs v0.2.1): 'bypass_daily' = the daily call with the coefficients averaged over the season's dates; 'bypass_daily_annualdates' keeps the annual dates",
  "schemes": {
   "bypass_daily": {
-   "global_mean": -6.048582239909631,
-   "global_mean_clr": -8.19536016697169
+   "global_mean": -4.810267775447535,
+   "global_mean_clr": -7.842408436730982
   },
   "twostream_daily": {
-   "global_mean": -10.035749119378927,
-   "global_mean_clr": -15.843964194555205
+   "global_mean": -9.84026486452179,
+   "global_mean_clr": -15.542944545684001
   },
   "bypass_hourly": {
-   "global_mean": -6.688952586288203,
-   "global_mean_clr": -8.347503014267883
+   "global_mean": -5.180777673093077,
+   "global_mean_clr": -7.22007114546809
   },
   "twostream_hourly": {
-   "global_mean": -5.352639876185235,
-   "global_mean_clr": -7.0921742535034715
+   "global_mean": -5.244691486567857,
+   "global_mean_clr": -6.9530169102725985
+  },
+  "bypass_daily_annualdates": {
+   "global_mean": -4.788818487880187,
+   "global_mean_clr": -7.597156797936526
   }
  },
  "sweep_stored": {
@@ -45,123 +49,141 @@
  "by_band": {
   "bypass_daily": {
    "0-15": {
-    "dASR": -8.79761052698592,
-    "dASRclr": -13.319110053321229
+    "dASR": -6.683502088223389,
+    "dASRclr": -12.53287838345599
    },
    "15-35": {
-    "dASR": -5.055740741907708,
-    "dASRclr": -5.950780477353406
+    "dASR": -4.231472744984216,
+    "dASRclr": -5.506860007395099
    },
    "35-55": {
-    "dASR": -5.104569985269592,
-    "dASRclr": -6.7873172612080195
+    "dASR": -3.853308246439221,
+    "dASRclr": -6.316550801318982
    },
    "55-90": {
-    "dASR": -5.120265405750483,
-    "dASRclr": -6.625285928232055
+    "dASR": -4.434288679985922,
+    "dASRclr": -7.1566285625722745
    }
   },
   "twostream_daily": {
    "0-15": {
-    "dASR": -17.264788049388546,
-    "dASRclr": -28.67051764364733
+    "dASR": -16.930914634691774,
+    "dASRclr": -28.131246247793307
    },
    "15-35": {
-    "dASR": -10.10169161756642,
-    "dASRclr": -12.751166173342668
+    "dASR": -9.902209135276227,
+    "dASRclr": -12.501233277332608
    },
    "35-55": {
-    "dASR": -6.801374689822132,
-    "dASRclr": -11.684325292334732
+    "dASR": -6.669365338881468,
+    "dASRclr": -11.46320455301187
    },
    "55-90": {
-    "dASR": -4.36763568953464,
-    "dASRclr": -8.77027144364251
+    "dASR": -4.282924931818734,
+    "dASRclr": -8.607205883947657
    }
   },
   "bypass_hourly": {
    "0-15": {
-    "dASR": -10.25907756900543,
-    "dASRclr": -13.212070307837529
+    "dASR": -8.030399711188855,
+    "dASRclr": -11.498187788045092
    },
    "15-35": {
-    "dASR": -5.349195956887822,
-    "dASRclr": -5.978164290456489
+    "dASR": -4.38719460351383,
+    "dASRclr": -5.222087336103761
    },
    "35-55": {
-    "dASR": -5.320202071951636,
-    "dASRclr": -6.854354226737896
+    "dASR": -4.092467351348323,
+    "dASRclr": -5.965856316350031
    },
    "55-90": {
-    "dASR": -5.749350275541478,
-    "dASRclr": -7.436188668185875
+    "dASR": -3.991482867386826,
+    "dASRclr": -6.206706221720528
    }
   },
   "twostream_hourly": {
    "0-15": {
-    "dASR": -9.34670547468762,
-    "dASRclr": -11.982454845189626
+    "dASR": -9.156729181102694,
+    "dASRclr": -11.745638207662068
    },
    "15-35": {
-    "dASR": -4.577542247409344,
-    "dASRclr": -5.274154522652788
+    "dASR": -4.484338153791234,
+    "dASRclr": -5.168107135483321
    },
    "35-55": {
-    "dASR": -3.7978882033291717,
-    "dASRclr": -5.501040717889204
+    "dASR": -3.7224263692495727,
+    "dASRclr": -5.39443659412399
    },
    "55-90": {
-    "dASR": -3.193710830189526,
-    "dASRclr": -5.4069760095638175
+    "dASR": -3.1312211648427892,
+    "dASRclr": -5.305481633859851
+   }
+  },
+  "bypass_daily_annualdates": {
+   "0-15": {
+    "dASR": -6.7210496443533545,
+    "dASRclr": -12.435323620968994
+   },
+   "15-35": {
+    "dASR": -4.326539516769811,
+    "dASRclr": -5.516759601591911
+   },
+   "35-55": {
+    "dASR": -3.9909388056499817,
+    "dASRclr": -6.234726789322855
+   },
+   "55-90": {
+    "dASR": -3.941529758139502,
+    "dASRclr": -6.096121564374985
    }
   }
  },
  "by_band_ratios": {
   "0-15": {
-   "bypass_hourly_over_twostream_hourly": 1.0976142980848878,
-   "bypass_hourly_over_twostream_hourly_clr": 1.1026179926012016,
-   "bypass_daily_over_hourly": 0.857544010931853,
-   "twostream_daily_over_hourly": 1.8471522501853048
+   "bypass_hourly_over_twostream_hourly": 0.8769943450726582,
+   "bypass_hourly_over_twostream_hourly_clr": 0.9789325692446788,
+   "bypass_daily_over_hourly": 0.8322751455212353,
+   "twostream_daily_over_hourly": 1.8490133649068867
   },
   "15-35": {
-   "bypass_hourly_over_twostream_hourly": 1.1685738039698477,
-   "bypass_hourly_over_twostream_hourly_clr": 1.1334829620140896,
-   "bypass_daily_over_hourly": 0.9451403131713186,
-   "twostream_daily_over_hourly": 2.2067937490437064
+   "bypass_hourly_over_twostream_hourly": 0.978337148772941,
+   "bypass_hourly_over_twostream_hourly_clr": 1.0104448687314977,
+   "bypass_daily_over_hourly": 0.964505367871101,
+   "twostream_daily_over_hourly": 2.2081762783443333
   },
   "35-55": {
-   "bypass_hourly_over_twostream_hourly": 1.4008316693703693,
-   "bypass_hourly_over_twostream_hourly_clr": 1.2460104511584074,
-   "bypass_daily_over_hourly": 0.9594691923792017,
-   "twostream_daily_over_hourly": 1.7908306737044417
+   "bypass_hourly_over_twostream_hourly": 1.0994085430824383,
+   "bypass_hourly_over_twostream_hourly_clr": 1.1059276000849603,
+   "bypass_daily_over_hourly": 0.9415611453002044,
+   "twostream_daily_over_hourly": 1.7916715274682484
   },
   "55-90": {
-   "bypass_hourly_over_twostream_hourly": 1.8002100319145964,
-   "bypass_hourly_over_twostream_hourly_clr": 1.3752952953800428,
-   "bypass_daily_over_hourly": 0.8905815718921826,
-   "twostream_daily_over_hourly": 1.3675739357014516
+   "bypass_hourly_over_twostream_hourly": 1.274736806266838,
+   "bypass_hourly_over_twostream_hourly_clr": 1.169866686958073,
+   "bypass_daily_over_hourly": 1.110937670863409,
+   "twostream_daily_over_hourly": 1.3678129733878983
   }
  },
  "ratios": {
-  "bypass_daily_over_hourly": 0.9042644811549004,
-  "bypass_daily_over_hourly_clr": 0.9817738493731427,
-  "twostream_daily_over_hourly": 1.8749158081845942,
-  "twostream_daily_over_hourly_clr": 2.2340066146469013,
-  "bypass_hourly_over_twostream_hourly": 1.249654888244666,
-  "bypass_hourly_over_twostream_hourly_clr": 1.1770019624298274,
-  "bypass_daily_over_sweep_stored": 0.9800396000171603,
-  "chain_over_bypass_daily": 0.8344462467853798,
-  "chain_over_bypass_hourly": 0.7545601024010354,
-  "chain_clr_over_bypass_daily_clr": 0.9112166054987432,
-  "chain_clr_over_bypass_hourly_clr": 0.8946086343932295,
-  "chain_over_twostream_hourly": 0.9429397204398496,
-  "chain_clr_over_twostream_hourly_clr": 1.0529561182874991,
-  "chain_state_over_bypass_daily": 1.054945733901368,
-  "chain_state_over_bypass_hourly": 0.9539499567128961,
-  "chain_state_clr_over_bypass_daily_clr": 0.9926534128421386,
-  "chain_state_clr_over_bypass_hourly_clr": 0.9745611622194138,
-  "chain_state_over_twostream_hourly": 1.1921082265470582,
-  "chain_state_clr_over_twostream_hourly_clr": 1.1470604004401435
+  "bypass_daily_over_hourly": 0.9284837294659787,
+  "bypass_daily_over_hourly_clr": 1.0861954513638723,
+  "twostream_daily_over_hourly": 1.87623330938028,
+  "twostream_daily_over_hourly_clr": 2.235424528123955,
+  "bypass_hourly_over_twostream_hourly": 0.9878136180863129,
+  "bypass_hourly_over_twostream_hourly_clr": 1.0384083971953149,
+  "bypass_daily_over_sweep_stored": 0.7793980009926212,
+  "chain_over_bypass_daily": 1.049258998475551,
+  "chain_over_bypass_hourly": 0.9742199080803172,
+  "chain_clr_over_bypass_daily_clr": 0.9522263896906143,
+  "chain_clr_over_bypass_hourly_clr": 1.0343039731505872,
+  "chain_over_twostream_hourly": 0.9623476922125332,
+  "chain_clr_over_twostream_hourly_clr": 1.0740299309720474,
+  "chain_state_over_bypass_daily": 1.3265220000253688,
+  "chain_state_over_bypass_hourly": 1.2316540938022233,
+  "chain_state_clr_over_bypass_daily_clr": 1.0373283035238103,
+  "chain_state_clr_over_bypass_hourly_clr": 1.1267412848585652,
+  "chain_state_over_twostream_hourly": 1.2166446866295932,
+  "chain_state_clr_over_twostream_hourly_clr": 1.1700176116637724
  },
  "chain_state": {
   "cur": -6.380926030144246,

@@ -38,12 +38,25 @@ RATIO_LABEL = f"\\alpha_{{{RATIO_PAIR[0]:.0f}}}/\\alpha_{{{RATIO_PAIR[1]:.0f}}}"
 #    corrected to 215 K below 2.05 um, Lund Myhre 65 wt % / 223 K above);
 #    SULFATE_OPTICS=pw75 restores Palmer-Williams 75 wt % at 215 K throughout.
 #    The Pinatubo test keeps the volcanic Palmer-Williams optics ('sulfate_volcanic').
+#    Round 42: the solution density of each sulfate population is the one Paper 1's code computes for its member
+#    (65 wt % / 223 K: 1621 kg m-3), and the post-Hunga Tonga composite takes Paper 1's 72 wt % / 213 K member
+#    ('sulfate_ht': Lund Myhre above 2.05 um, 1718 kg m-3); see analyze_extinction_to_albedo.MATERIALS.
 # The single-column tests against RRTMG and the exact column (VM runs, stored) define their layer by an optical
 # depth of 0.01 at 449 nm; the chain is evaluated on that same layer whatever the anchor of the product.
 STORED_COLUMN_ANCHOR_NM = 449.0
 UNIAXIAL_CONVENTION = os.environ.get("UNIAXIAL_CONVENTION", "polarizability")
 SULFATE_OPTICS = os.environ.get("SULFATE_OPTICS", "lm65")
 
+
+
+# round 42: the sweep of the paper's model comparison (Sect. 6.3).  validate_srf_model.py writes one record set per sweep
+# (env SWEEP_SET, SWEEP_TARGET); the consumers of the paper's sweep numbers (tables, derived numbers, error budget) read
+# the set named here.  '_rerun2611_az' = the model group's rerun of 20-21 Nov 2026 (corrected radiation code), the
+# matched zero-aerosol control subtracted from the model forcing.  '' = the July 2026 sweep, raw target (the earlier set;
+# the 28 cases and the one-scenario test run with the model's code use the July aerosol fields and read that set).
+SWEEP_TAG = os.environ.get("PAPER_SWEEP_TAG", "_rerun2611_az")
+SWEEP_ENV = {"": {}, "_az": {"SWEEP_TARGET": "matched_zero"}, "_rerun2611": {"SWEEP_SET": "rerun2611"},
+             "_rerun2611_az": {"SWEEP_SET": "rerun2611", "SWEEP_TARGET": "matched_zero"}}[SWEEP_TAG]
 
 
 def record_meta() -> dict:

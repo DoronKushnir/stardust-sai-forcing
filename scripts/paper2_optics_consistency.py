@@ -64,8 +64,36 @@ def main() -> None:
                           max_abs_diff_member_vs_pw75_above_4um=float(np.max(np.abs(s1 - spw)[lam_s > 4e-6])),
                           volcanic_is_pw75=bool(np.max(np.abs(sv - spw)) == 0.0))
     print("sulfate  :", {k: (f"{v:.2e}" if isinstance(v, float) else v) for k, v in rec["sulfate"].items()})
+    # round 42: the post-Hunga Tonga member (72 wt %, 213 K) and the solution densities, against Paper 1's code
+    # (calibrated_background_thresholds.member_ri; sage3.sulfate_background.sulfate_solution_density_kg_m3 at the
+    # member's weight per cent and temperature, as restored_results_adopted_round81.py calls it)
+    from sage3.sulfate_background import sulfate_solution_density_kg_m3
+    h2 = ea.MATERIALS["sulfate_ht"]["loader"]()(lam_s)
+    h1r = cbt.member_ri("LM72T213")
+    h1 = h1r[0](lam_s)
+    sw = lam_s < 4e-6
+    rec["sulfate_post_hunga_tonga"] = dict(
+        member="LM72T213 above 2.05 um, Palmer-Williams at 215 K below",
+        member_wt_percent_and_temperature=[float(h1r[1]), float(h1r[2])],
+        max_abs_diff_paper2_vs_paper1_member=float(np.max(np.abs(h2 - h1))),
+        max_abs_diff_vs_quiet_member_below_2um=float(np.max(np.abs(h1 - s1)[below])),
+        max_abs_diff_vs_quiet_member_2_to_4um=float(np.max(np.abs(h1 - s1)[(lam_s > 2.05e-6) & sw])),
+        max_abs_diff_vs_quiet_member_above_4um=float(np.max(np.abs(h1 - s1)[~sw])))
+    q1r = cbt.member_ri("LM65T223")
+    rho1 = dict(quiet=sulfate_solution_density_kg_m3(float(q1r[1]), float(q1r[2])),
+                post_hunga_tonga=sulfate_solution_density_kg_m3(float(h1r[1]), float(h1r[2])),
+                volcanic_75wt_215K=sulfate_solution_density_kg_m3(75.0, 215.0))
+    rho2 = dict(quiet=ea.MATERIALS["sulfate"]["rho_kg_m3"], post_hunga_tonga=ea.MATERIALS["sulfate_ht"]["rho_kg_m3"],
+                volcanic_75wt_215K=ea.MATERIALS["sulfate_volcanic"]["rho_kg_m3"])
+    rec["sulfate_density_kg_m3"] = dict(paper1_function_at_member=rho1, paper2=rho2,
+                                        max_rel_diff_quiet_and_post_hunga_tonga=float(max(abs(rho2[k] / rho1[k] - 1) for k in ("quiet", "post_hunga_tonga"))),
+                                        rel_diff_volcanic=float(rho2["volcanic_75wt_215K"] / rho1["volcanic_75wt_215K"] - 1))
+    print("post-HT  :", {k: (f"{v:.2e}" if isinstance(v, float) else v) for k, v in rec["sulfate_post_hunga_tonga"].items()})
+    print("density  :", rec["sulfate_density_kg_m3"])
     rec["consistent"] = bool(all(v["max_abs_diff_paper2_vs_paper1_adopted"] < 1e-10 for v in rec["uniaxial"].values())
-                             and rec["sulfate"]["max_abs_diff_paper2_vs_paper1_member"] < 1e-10)
+                             and rec["sulfate"]["max_abs_diff_paper2_vs_paper1_member"] < 1e-10
+                             and rec["sulfate_post_hunga_tonga"]["max_abs_diff_paper2_vs_paper1_member"] < 1e-10
+                             and rec["sulfate_density_kg_m3"]["max_rel_diff_quiet_and_post_hunga_tonga"] < 1e-12)
     with open(OUT, "w") as fh:
         json.dump(rec, fh, indent=1)
     print("consistent with Paper 1:", rec["consistent"], "->", OUT)

@@ -94,6 +94,7 @@ from sage3.materials import (AluminaRefractiveIndex, CalciteRefractiveIndex,
 from sage3.psd import LognormalPSD
 from sage3.refractive_index import (sulfuric_acid_at_temperature,
                                     sulfuric_acid_background_member)
+from sage3.sulfate_background import sulfate_solution_density_kg_m3
 
 _H = 6.62607015e-34
 _C = 2.99792458e8
@@ -154,7 +155,14 @@ MATERIALS = {
                     rho_kg_m3=3980.0),
     "sulfate": dict(loader=(lambda: sulfuric_acid_background_member("LM65T223")) if SULFATE_OPTICS == "lm65"
                     else (lambda: sulfuric_acid_at_temperature(215.0)),
-                    rho_kg_m3=1753.0),
+                    # round 42 (consistency with Paper 1): the solution density of the member, from the same function
+                    # that Paper 1's adopted code calls (65 wt %, 223 K: 1621 kg m-3; was 1753, the 75 wt % value)
+                    rho_kg_m3=sulfate_solution_density_kg_m3(65.0, 223.0) if SULFATE_OPTICS == "lm65" else 1753.0),
+    # round 42: the post-Hunga Tonga composite of Paper 1 is fitted with its 72 wt % / 213 K member (Lund Myhre above
+    # 2.05 um, the same Palmer-Williams 215 K table below), with that member's solution density
+    "sulfate_ht": dict(loader=(lambda: sulfuric_acid_background_member("LM72T213")) if SULFATE_OPTICS == "lm65"
+                       else (lambda: sulfuric_acid_at_temperature(215.0)),
+                       rho_kg_m3=sulfate_solution_density_kg_m3(72.0, 213.0) if SULFATE_OPTICS == "lm65" else 1753.0),
     # the volcanic (Pinatubo) sulfate: Palmer & Williams 75 wt % corrected to 215 K at all wavelengths
     "sulfate_volcanic": dict(loader=lambda: sulfuric_acid_at_temperature(215.0), rho_kg_m3=1753.0),
 }
@@ -167,6 +175,8 @@ def cache_material(material: str) -> str:
         return f"{material}-cm"
     if material == "sulfate" and SULFATE_OPTICS == "lm65":
         return "sulfate-lm65"
+    if material == "sulfate_ht":
+        return "sulfate-lm72" if SULFATE_OPTICS == "lm65" else "sulfate"
     if material == "sulfate_volcanic":
         return "sulfate"                 # Palmer-Williams 75 wt % at 215 K: the tables cached as 'sulfate' until round 40
     return material

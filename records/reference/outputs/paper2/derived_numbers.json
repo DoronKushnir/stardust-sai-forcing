@@ -1,0 +1,560 @@
+{
+ "particle": {
+  "phi_km": {
+   "rule": "Phi(anchor) x k_m(anchor), block A1 [m2 g-1]",
+   "silica": 0.997712350924351,
+   "calcite": 1.056590207885253,
+   "dolomite": 1.0824285152073478,
+   "alumina": 0.9188864268107636,
+   "relative_to_silica": {
+    "silica": 1.0,
+    "calcite": 1.0590128576702027,
+    "dolomite": 1.084910409502809,
+    "alumina": 0.9209933363653788
+   },
+   "alumina_below_each_other_pct": {
+    "silica": 7.900666363462117,
+    "calcite": 13.032846608535309,
+    "dolomite": 15.108811907570308
+   },
+   "alumina_max_abs_difference_pct": 15.108811907570308
+  },
+  "k_m_max_over_min": 2.2515658587289518,
+  "phi_max_over_min": 2.073677152277156,
+  "injected_psd_vs_single_ratio_curve": {
+   "rule": "exact / fit - 1 per cent (the record stores fit / exact - 1): the injected size distribution against the low-index single-ratio curve; 'conversion' from srf_master_full.json master/nominal_vs_fit, 'phi' from block A3 nominal_vs_master",
+   "conversion": {
+    "silica": -10.782309151732605,
+    "calcite": 12.047763922120636,
+    "dolomite": 24.228086332538833,
+    "alumina": 46.00915872721749
+   },
+   "phi": {
+    "silica": -11.213349685886985,
+    "calcite": 5.240661915991973,
+    "dolomite": 14.286850385713713,
+    "alumina": 31.260846776652706
+   }
+  },
+  "sulfate_background_vs_single_ratio_curve": {
+   "rule": "exact / fit - 1 per cent (negative: below the curve)",
+   "conversion": {
+    "calibrated quiet (2-comp)": -19.847484798992376,
+    "post-Hunga Tonga (2-comp)": -9.709237988389386
+   },
+   "phi": {
+    "calibrated quiet (2-comp)": -13.730740730410783,
+    "post-Hunga Tonga (2-comp)": -3.8918431313643587
+   }
+  },
+  "ignored_coagulation_error_pct": {
+   "rule": "(raw drift of Phi over N = 1-12) - 1, block A2",
+   "silica": 82.45529131902639,
+   "calcite": 55.33987800783387,
+   "dolomite": 42.63297774990533,
+   "alumina": 17.142376536952387
+  }
+ },
+ "shortwave": {
+  "relative_to_silica": {
+   "rule": "global shortwave conversion per unit tau over that of silica (srf_geometry.json)",
+   "silica": 1.0,
+   "calcite": 1.4811429826905849,
+   "dolomite": 1.7238222702302202,
+   "alumina": 2.5391603158630276
+  },
+  "broadband_over_spectral_minus_1_pct": {
+   "rule": "global broadband over spectral conversion - 1",
+   "silica": 60.289899660165936,
+   "calcite": 46.60815667672813,
+   "dolomite": 42.86519244182154,
+   "alumina": 32.25481684413252
+  },
+  "one_line_estimate": {
+   "rule": "(S0/4) Phi (1 - A)^2 with the insolation-weighted global all-sky albedo of the closure block; the text rounds the factors (340, 0.26, 0.5) and quotes 44",
+   "mean_insolation": 340.25,
+   "one_minus_A_squared": 0.49664012271411484,
+   "estimate_W_m2_per_tau": 44.04265057749726,
+   "estimate_over_broadband_minus_1_pct": 4.586893281143434,
+   "rounded_44_over_broadband_minus_1_pct": 4.485612106223313
+  },
+  "one_minus_A_prefactor_sensitivity_pct": {
+   "rule": "0.03 / (1 - A): the change of the (1 - A) prefactor alone for an albedo error of 0.03, at the global albedo and at 0.35-0.4 (the text quotes 4-5)",
+   "at_global_albedo": 4.2569676851992355,
+   "at_A_0p40": 5.0
+  },
+  "tau_per_wm2_net": {
+   "rule": "1 / |net conversion per unit tau| (srf_geometry.json per_tg)",
+   "silica": 0.05344339370246719,
+   "calcite": 0.027091016088274907,
+   "dolomite": 0.023803685472104222,
+   "alumina": 0.020664460151450452
+  },
+  "burden_for_1_wm2_tg": {
+   "rule": "1 / |net per Tg|",
+   "silica": 7.1215989820886385,
+   "calcite": 4.6016747188433005,
+   "dolomite": 4.452918015661489,
+   "alumina": 6.200007361641611
+  }
+ },
+ "longwave": {
+  "rule": "carried-down (above-layer-masked) FDH factor of lw_above_layer.json, per unit tau [W m-2]; 'at_equator' and 'at_60N' interpolated in latitude, 'at_node_59p5N' the 1-deg band 59-60 N that the text quotes as 60 N (as srf_geometry.json 'ranges' does); the local ratio is against the zonal spectral shortwave conversion of srf_geometry.json",
+  "silica": {
+   "at_equator": 8.171523014141842,
+   "at_60N": 6.044868331456791,
+   "at_60S": 5.589002113648316,
+   "at_node_59p5N": 6.077138365112696,
+   "at_node_59p5S": 5.620956771859646,
+   "global_mean": 7.5604254455860875,
+   "lw_over_sw_local_min_le60_pct": 26.169515377632386,
+   "lw_over_sw_local_max_le60_pct": 32.31534513688648,
+   "lw_over_sw_lat_of_max": -59.5,
+   "toa_over_carried_minus_1_max_le60_pct": 7.315115074666267,
+   "toa_over_carried_minus_1_global_pct": 6.607457399885397,
+   "exact_below_compact_form_pct": 3.8457973831593772,
+   "eq8_global": 8.881289382128784,
+   "eq8_over_fresh_minus_1_pct": 17.470762010011498
+  },
+  "calcite": {
+   "at_equator": 2.0109446778632414,
+   "at_60N": 1.852834442693475,
+   "at_60S": 1.8393190178564238,
+   "at_node_59p5N": 1.8545594079376446,
+   "at_node_59p5S": 1.8408514341108764,
+   "global_mean": 1.9997041431541325,
+   "lw_over_sw_local_min_le60_pct": 4.538589858266821,
+   "lw_over_sw_local_max_le60_pct": 7.251448168052618,
+   "lw_over_sw_lat_of_max": -59.5,
+   "toa_over_carried_minus_1_max_le60_pct": 5.454544443758502,
+   "toa_over_carried_minus_1_global_pct": 5.443209733041665,
+   "exact_below_compact_form_pct": 2.4261855684666767,
+   "eq8_global": 2.424575236783765,
+   "eq8_over_fresh_minus_1_pct": 21.24669767196079
+  },
+  "dolomite": {
+   "at_equator": 3.311313622074882,
+   "at_60N": 3.0058385207570613,
+   "at_60S": 2.949091141348335,
+   "at_node_59p5N": 3.0103913972145753,
+   "at_node_59p5S": 2.9538693834159835,
+   "global_mean": 3.277633305027603,
+   "lw_over_sw_local_min_le60_pct": 6.375023751878166,
+   "lw_over_sw_local_max_le60_pct": 10.103475191377873,
+   "lw_over_sw_lat_of_max": -59.5,
+   "toa_over_carried_minus_1_max_le60_pct": 4.613407456323126,
+   "toa_over_carried_minus_1_global_pct": 4.711370470896226,
+   "exact_below_compact_form_pct": 2.5491622841400274,
+   "eq8_global": 3.9848002553047293,
+   "eq8_over_fresh_minus_1_pct": 21.57553589635528
+  },
+  "alumina": {
+   "at_equator": 19.233727385840872,
+   "at_60N": 15.430922455621364,
+   "at_60S": 14.51783210521475,
+   "at_node_59p5N": 15.499217180352789,
+   "at_node_59p5S": 14.587766657223781,
+   "global_mean": 18.316079070300955,
+   "lw_over_sw_local_min_le60_pct": 24.917212980357114,
+   "lw_over_sw_local_max_le60_pct": 33.949331157080294,
+   "lw_over_sw_lat_of_max": -59.5,
+   "toa_over_carried_minus_1_max_le60_pct": 3.8706521377624092,
+   "toa_over_carried_minus_1_global_pct": 3.3001196720065185,
+   "exact_below_compact_form_pct": 0.9117693973483609,
+   "eq8_global": 21.209315795028534,
+   "eq8_over_fresh_minus_1_pct": 15.79615764718383
+  },
+  "silica_over_calcite_global": 3.7807720064334274,
+  "diffusivity": {
+   "rule": "D_phys / D_model - 1 on the longwave factor: the factor and the net at D_phys, and the difference per unit tau",
+   "D_phys": 1.83,
+   "D_model": 1.66,
+   "silica": {
+    "lw_at_D_phys": 8.334685882784663,
+    "net_at_D_phys": -17.93712614815286,
+    "difference_W_m2_per_tau": 0.7742604371985765
+   },
+   "calcite": {
+    "lw_at_D_phys": 2.204493121669917,
+    "net_at_D_phys": -36.70781691051928,
+    "difference_W_m2_per_tau": 0.20478897851578498
+   },
+   "dolomite": {
+    "lw_at_D_phys": 3.6132945471087434,
+    "net_at_D_phys": -41.6746401111236,
+    "difference_W_m2_per_tau": 0.3356612420811406
+   },
+   "alumina": {
+    "lw_at_D_phys": 20.191822107620933,
+    "net_at_D_phys": -46.51652042714848,
+    "difference_W_m2_per_tau": 1.8757430373199804
+   }
+  },
+  "convention_undercount_alumina_pct": 42.92681252755227,
+  "threshold_share_of_smallest_burden_pct": 2.6632223542356597
+ },
+ "separation": {
+  "C_spec_silica_zonal_half_range_over_midpoint_pct": 31.877446659222304,
+  "rule": "(max - min) / (max + min) of the annual zonal C_spec between 60 S and 60 N",
+  "phi_n8_over_fresh": 1.7232566669140734
+ },
+ "above_layer": {
+  "rule": "reduction of the global annual conversion, 1 - adopted / variant, per cent.  'no_column_terms' = the kernel without the four above-layer terms and the solves without the ozone transmission, measured solar spectrum; 'no_ozone_in_solves' = the column terms in the kernel only; 'planck_no_column_terms' = the first with the 6000-K Planck weight (record of round 33b: silica only is current, the other materials are on the earlier optical convention and are not quoted)",
+  "column_terms_and_ozone_in_solves_pct": {
+   "silica": 11.322564086008846,
+   "calcite": 9.73958561969045,
+   "dolomite": 9.26795126383534,
+   "alumina": 8.077139763549301,
+   "silica_N8": 7.963710350885355
+  },
+  "column_terms_in_kernel_pct": {
+   "silica": 4.974570922208377,
+   "calcite": 3.5937349573445854,
+   "dolomite": 3.1646324789337488,
+   "alumina": 2.2085880935826863,
+   "silica_N8": 2.7110620408001163
+  },
+  "ozone_in_solves_pct": {
+   "silica": 6.680309918520599,
+   "calcite": 6.374949449215361,
+   "dolomite": 6.302778562361356,
+   "alumina": 6.00109105243577,
+   "silica_N8": 5.399019066574695
+  },
+  "measured_spectrum_silica_pct": 3.0000950930907044,
+  "total_silica_pct": 13.98297148954314,
+  "total_silica_N8_pct": 6.377126717592985
+ },
+ "fig3": {
+  "rule": "ratios on the day-91 MODTRAN columns (lederer_fig3.json columns/bands); the runs are those of the model group's code",
+  "twostream_hourly_deficit_55_75_pct": 18.060252885390092,
+  "published_excess_pct": {
+   "0-15": -6.4291449295904135,
+   "55-75": 17.21034938065047,
+   "global_le80": 1.3790664816465625
+  },
+  "published_over_twostream_hourly_global": 1.0915299510473797,
+  "kernel_over_published": {
+   "0-15": 1.0351886441089289,
+   "15-35": 1.015533934064394,
+   "35-55": 0.950893385645137,
+   "55-75": 0.8413355257490257,
+   "global_le80": 0.965817120700787
+  },
+  "run_over_published_curve": {
+   "0-15": {
+    "twostream_hourly": 1.001338136854555,
+    "twostream_daily": 0.9995769029031731,
+    "bypass_daily": 0.9120984581007189
+   },
+   "15-35": {
+    "twostream_hourly": 0.9983947613138593,
+    "twostream_daily": 0.998574404747287,
+    "bypass_daily": 0.8934274564980023
+   },
+   "35-55": {
+    "twostream_hourly": 1.0008712979482626,
+    "twostream_daily": 0.9998154401040126,
+    "bypass_daily": 0.8694159445671983
+   },
+   "55-75": {
+    "twostream_hourly": 1.0011454378186808,
+    "twostream_daily": 0.9969868448024584,
+    "bypass_daily": 0.8273245988231822
+   },
+   "global_le80": {
+    "twostream_hourly": 1.0002763806444854,
+    "twostream_daily": 0.9990042604096241,
+    "bypass_daily": 0.8776048501707299
+   }
+  }
+ },
+ "model_code": {
+  "rule": "model_scenario_fixed_mu0.json: global mean of the modified scheme over that of the native two-stream aerosol at each fixed solar cosine, all sky and clear sky; modtran_latitude_cloudy_sap_o3b_rab_o3m.json rrtmg/bands: each scheme over MODTRAN",
+  "code_versions": {
+   "climlab_rrtmg": "0.5.1",
+   "climlab_stardust_extension": "0.2.1",
+   "climate_runs_ext": "?",
+   "stardust_2d_inputs": "0.1.0"
+  },
+  "modified_over_native_fixed_mu0": {
+   "0.05": 3.855322639424688,
+   "0.10": 3.3361649215077795,
+   "0.20": 2.3056046407894613,
+   "0.30": 1.6527357765052528,
+   "0.50": 0.933308939321336,
+   "0.70": 0.5628170464208719,
+   "0.90": 0.3419686156891465,
+   "1.00": 0.2598082100928049
+  },
+  "modified_over_native_fixed_mu0_clear": {
+   "0.05": 2.4126026984776514,
+   "0.10": 2.160383918727494,
+   "0.20": 1.7065669909659003,
+   "0.30": 1.3692787350871467,
+   "0.50": 0.9337263495828892,
+   "0.70": 0.6831334882599482,
+   "0.90": 0.5294735576493168,
+   "1.00": 0.473721997399135
+  },
+  "overcast_columns_over_modtran": {
+   "tau_c=0": {
+    "0-15": {
+     "twostream_hourly_over_modtran": 0.9663806364292346,
+     "twostream_daily_over_modtran": 2.543840090133105,
+     "bypass_daily_over_modtran": 0.9264359479462532,
+     "bypass_hourly_over_modtran": 0.9308218801026849
+    },
+    "15-35": {
+     "twostream_hourly_over_modtran": 0.9606864289002631,
+     "twostream_daily_over_modtran": 2.4555522814127517,
+     "bypass_daily_over_modtran": 0.9466955898966621,
+     "bypass_hourly_over_modtran": 0.9344205399820296
+    },
+    "35-55": {
+     "twostream_hourly_over_modtran": 0.9015156005038923,
+     "twostream_daily_over_modtran": 1.9939527871743845,
+     "bypass_daily_over_modtran": 1.0408600667658467,
+     "bypass_hourly_over_modtran": 1.0469660993230707
+    },
+    "55-75": {
+     "twostream_hourly_over_modtran": 0.8117159108776106,
+     "twostream_daily_over_modtran": 1.6152789215049,
+     "bypass_daily_over_modtran": 1.161115439845358,
+     "bypass_hourly_over_modtran": 1.1672617507896874
+    },
+    "global_le80": {
+     "twostream_hourly_over_modtran": 0.9203085559380016,
+     "twostream_daily_over_modtran": 2.208169931550529,
+     "bypass_daily_over_modtran": 1.004544353011492,
+     "bypass_hourly_over_modtran": 1.0041180307767668
+    }
+   },
+   "tau_c=5": {
+    "0-15": {
+     "twostream_hourly_over_modtran": 1.0163583255526552,
+     "twostream_daily_over_modtran": 1.3280887688796834,
+     "bypass_daily_over_modtran": 0.0627272908167947,
+     "bypass_hourly_over_modtran": 0.5389552265848202
+    },
+    "15-35": {
+     "twostream_hourly_over_modtran": 1.0184893960614365,
+     "twostream_daily_over_modtran": 1.2768365480334083,
+     "bypass_daily_over_modtran": 0.1603487812429212,
+     "bypass_hourly_over_modtran": 0.6277893904207489
+    },
+    "35-55": {
+     "twostream_hourly_over_modtran": 1.070934661438714,
+     "twostream_daily_over_modtran": 1.3902297691316403,
+     "bypass_daily_over_modtran": 0.8201434999218872,
+     "bypass_hourly_over_modtran": 1.2619894922677937
+    },
+    "55-75": {
+     "twostream_hourly_over_modtran": 1.0443041884839266,
+     "twostream_daily_over_modtran": 1.8706622432837965,
+     "bypass_daily_over_modtran": 2.2330551219330856,
+     "bypass_hourly_over_modtran": 2.4417306063200255
+    },
+    "global_le80": {
+     "twostream_hourly_over_modtran": 1.030543571365003,
+     "twostream_daily_over_modtran": 1.380544668899346,
+     "bypass_daily_over_modtran": 0.4828608790068842,
+     "bypass_hourly_over_modtran": 0.9184611405124293
+    }
+   },
+   "tau_c=20": {
+    "0-15": {
+     "twostream_hourly_over_modtran": 1.3497465567438582,
+     "twostream_daily_over_modtran": 2.604601907959961,
+     "bypass_daily_over_modtran": -0.4300152306870187,
+     "bypass_hourly_over_modtran": -0.06964522136599739
+    },
+    "15-35": {
+     "twostream_hourly_over_modtran": 1.3604460079625298,
+     "twostream_daily_over_modtran": 2.5838684407133887,
+     "bypass_daily_over_modtran": -0.2911231008649633,
+     "bypass_hourly_over_modtran": 0.06484643808235545
+    },
+    "35-55": {
+     "twostream_hourly_over_modtran": 1.4928059726478071,
+     "twostream_daily_over_modtran": 3.0597316987081458,
+     "bypass_daily_over_modtran": 0.9398849439398056,
+     "bypass_hourly_over_modtran": 1.238800826728133
+    },
+    "55-75": {
+     "twostream_hourly_over_modtran": 1.2414819000938915,
+     "twostream_daily_over_modtran": 2.9871765219151123,
+     "bypass_daily_over_modtran": 2.475187885356014,
+     "bypass_hourly_over_modtran": 2.4621994966875236
+    },
+    "global_le80": {
+     "twostream_hourly_over_modtran": 1.3575941379428667,
+     "twostream_daily_over_modtran": 2.7413640490753552,
+     "bypass_daily_over_modtran": 0.37333164433204463,
+     "bypass_hourly_over_modtran": 0.6529585099082812
+    }
+   }
+  }
+ },
+ "sweep": {
+  "closure_ladder": {
+   "rule": "median shortwave and net ratio of chain to model over the 452 cases, one record per step.  'frozen' records are states of the chain before the present kernel (rounds 21-32); the present code no longer produces them, and rerunning those variants overwrites them with a different state (they are kept as committed).  'regenerated' records are written by validate_srf_model.py with the flags or SWEEP_CLOUD setting of their name",
+   "steps": [
+    {
+     "step": "gray surface, cloud as a lift, daytime-mean angle",
+     "state": "frozen",
+     "sw": 1.0224239897952463,
+     "net": 1.0122445579942485,
+     "record": "validate_srf_model_spectral_cloudlift_lwabove_lwbands.json",
+     "anchor_nm": null
+    },
+    {
+     "step": "cloud layer at the daytime-mean albedo",
+     "state": "frozen",
+     "sw": 0.9639137550769524,
+     "net": 0.9430958139420611,
+     "record": "validate_srf_model_spectral_layermumean_lwabove_lwbands.json",
+     "anchor_nm": null
+    },
+    {
+     "step": "cloud-state average, per-bin evaluation, Lambertian-scene bracket",
+     "state": "frozen",
+     "sw": 0.8958321527417136,
+     "net": 0.8591568746406265,
+     "record": "validate_srf_model_spectral_eq3_lwabove_lwbands.json",
+     "anchor_nm": null
+    },
+    {
+     "step": "adding kernel, scattering cloud with solved spread, gases below the layer",
+     "state": "frozen",
+     "sw": 0.7539814914726484,
+     "net": 0.6942754676013345,
+     "record": "validate_srf_model_spectral_gas_lwabove_lwbands.json",
+     "anchor_nm": null
+    },
+    {
+     "step": "measured solar spectrum",
+     "state": "regenerated",
+     "sw": 0.7303340652606166,
+     "net": 0.6676669071943331,
+     "record": "validate_srf_model_spectral_notop_lwabove_lwbands.json",
+     "anchor_nm": 448.0
+    },
+    {
+     "step": "four above-layer terms (the scene solved to the model's reported albedo pair)",
+     "state": "regenerated",
+     "sw": 0.632727176972662,
+     "net": 0.5448674116261312,
+     "record": "validate_srf_model_spectral_lwabove_lwbands.json",
+     "anchor_nm": 448.0
+    },
+    {
+     "step": "model cloud cover, pressure and spread, depths scaled to the all-sky albedo",
+     "state": "regenerated",
+     "sw": 0.6248047398374353,
+     "net": 0.5346916350266795,
+     "record": "validate_srf_model_spectral_lwabove_lwbands_modelcloud.json",
+     "anchor_nm": 448.0
+    },
+    {
+     "step": "model cloud depths",
+     "state": "regenerated",
+     "sw": 0.7397954876355641,
+     "net": 0.6766268954464411,
+     "record": "validate_srf_model_spectral_lwabove_lwbands_modelcloud_noscale.json",
+     "anchor_nm": 448.0
+    },
+    {
+     "step": "model surface as well (the comparison of the paper)",
+     "state": "regenerated",
+     "sw": 0.8069589776657143,
+     "net": 0.7572255403305843,
+     "record": "validate_srf_model_spectral_lwabove_lwbands_modelstate.json",
+     "anchor_nm": 448.0
+    }
+   ],
+   "paper_sweep": {
+    "rule": "the same scene steps on the sweep of the paper (paper2_config.SWEEP_TAG): the records of the steps with this tag",
+    "tag": "_rerun2611_az",
+    "steps": [
+     {
+      "step": "four above-layer terms (the scene solved to the model's reported albedo pair)",
+      "sw": 0.9047025625324758,
+      "net": 0.8608082836397822,
+      "record": "validate_srf_model_spectral_lwabove_lwbands_rerun2611_az.json",
+      "anchor_nm": 448.0
+     },
+     {
+      "step": "model cloud cover, pressure and spread, depths scaled to the all-sky albedo",
+      "sw": 0.8928512198454068,
+      "net": 0.8472478364700138,
+      "record": "validate_srf_model_spectral_lwabove_lwbands_modelcloud_rerun2611_az.json",
+      "anchor_nm": 448.0
+     },
+     {
+      "step": "model cloud depths",
+      "sw": 1.062325266837108,
+      "net": 1.0755894478944938,
+      "record": "validate_srf_model_spectral_lwabove_lwbands_modelcloud_noscale_rerun2611_az.json",
+      "anchor_nm": 448.0
+     },
+     {
+      "step": "model surface as well (the comparison of the paper)",
+      "sw": 1.1550300712685155,
+      "net": 1.2066747956594246,
+      "record": "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json",
+      "anchor_nm": 448.0
+     }
+    ]
+   }
+  },
+  "allsky_over_clear_closure": {
+   "rule": "median all-sky shortwave closure over the median clear-sky closure of the same sweep (seasonal_diagnosis_modelstate.json all_cases r_cur, r_clr)",
+   "clear": 1.0295758781606594,
+   "allsky": 1.1550300712685155,
+   "value": 1.1218503616576376,
+   "cloudy_difference_pct": -12.185036165763762
+  },
+  "equinox_clear_sky": {
+   "rule": "mean of the MAM and SON median clear-sky closures of the sweep, against the kernel-to-model ratio on the day-91 clear-sky columns (lederer_fig3.json columns/bands/global_le80/kernel_over_run/bypass_daily, the modified scheme run with the current code)",
+   "sweep": 1.029803225620424,
+   "columns": 0.965817120700787,
+   "difference_pct": 6.213430228972861
+  },
+  "expected_model": {
+   "rule": "expected over actual model forcing, and its distance from 1",
+   "value": 0.9497735700244416,
+   "unexplained_pct": 5.022642997555837
+  }
+ },
+ "heating": {
+  "retained_fraction_of_net_silica_pct": 47.590773165997476,
+  "rule": "column heating per Tg over |net forcing per Tg| (q_profile.json per_tg, srf_geometry.json per_tg)",
+  "alumina_over_silica": {
+   "q_hat_global": 1.5196551583674935,
+   "column_heating_per_tg": 0.6749325819078487,
+   "rate_at_equator_per_tg": 0.7109140850378252,
+   "rate_global_per_tg": 0.6749325819078483
+  },
+  "four_over_D_phys": 2.1052631578947367,
+  "carbonate_column_cooling_W_m2_per_tg": {
+   "calcite": 0.007585168586325664,
+   "dolomite": 0.00445650837624642
+  },
+  "lofting_perturbation_pct": {
+   "rule": "heating tendency of the 10-Tg shell at the equator over a background upwelling of 20-30 m/day",
+   "tendency_m_day": 12.836419540624602,
+   "over_30": 42.788065135415344,
+   "over_20": 64.182097703123
+  }
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

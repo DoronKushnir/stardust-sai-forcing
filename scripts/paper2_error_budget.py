@@ -42,8 +42,8 @@ def main() -> None:
     ar = J("above_layer_rayleigh.json"); gas = J("gas_product_test.json"); csa = J("cloud_state_average.json"); airs = J("airs_lw_scene.json")
     led = J("lederer_fig3.json")["columns"]["bands"]["global_le80"]
     mlc = J("modtran_latitude_cloudy_sap_o3b_rab_o3m.json")["bands"]; mon = J("modtran_latitude_cloudy_o3b_rab_o3m_b0.1.json")["bands"]
-    sw = J("validate_srf_model_spectral_lwabove_lwbands_modelstate.json")
-    sd = json.load(open(_PARENT / "outputs" / "validate_srf_model" / "seasonal_diagnosis_modelstate.json"))
+    sw = J("validate_srf_model_spectral_lwabove_lwbands_modelstate" + __import__("paper2_config").SWEEP_TAG + ".json")
+    sd = json.load(open(_PARENT / "outputs" / "validate_srf_model" / ("seasonal_diagnosis_modelstate" + __import__("paper2_config").SWEEP_TAG + ".json")))
     pc = 100.0
     coag = {m: A["A2"][m]["conditioned_median"] * pc for m in MATS}
     psd = {m: A["A3"][f"{m} alone"]["median"] * pc for m in MATS + ("sulfate",)}

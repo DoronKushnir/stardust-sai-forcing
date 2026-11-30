@@ -110,7 +110,8 @@ def all_keys() -> list[tuple]:
     keys += [("sulfate", rm, sg) for rm in SULF_RMED for sg in SULF_SIGMA]
     keys += [(m, ea.NOMINAL_RMED_NM * N ** (1 / 3), ea.NOMINAL_SIGMA) for m in (["silica"] if QUICK else SAI)
              for fn in ea.COAG_EQUILIBRIUM_FN.values() for N in fn]
-    keys += [("sulfate", rm, sg) for comps in (blockA.CAL_QUIET, blockA.CAL_POSTHT, [(60.0, 1.6, 0.5), (1500.0, 1.8, 0.5)]) for rm, sg, _ in comps]
+    keys += [("sulfate", rm, sg) for comps in (blockA.CAL_QUIET, [(60.0, 1.6, 0.5), (1500.0, 1.8, 0.5)]) for rm, sg, _ in comps]
+    keys += [("sulfate_ht", rm, sg) for rm, sg, _ in blockA.CAL_POSTHT]      # round 42: Paper 1's post-HT member
     seen, out = set(), []
     for m, rm, sg in keys:
         k = f"{m}|{rm:.3f}|{sg:.3f}"
@@ -174,7 +175,7 @@ def main() -> None:
     geom = ss.month_geometry(lat)
     aux = ss.load_scene_aux()
     print("Block-A (r, lambda) tables ...")
-    tabs_a = {m: ea.build_tables(m) for m in SAI + ["sulfate"]}
+    tabs_a = {m: ea.build_tables(m) for m in SAI + ["sulfate", "sulfate_ht"]}
 
     def gmean(y):
         return ss.gmean(lat, y)
@@ -368,12 +369,13 @@ def main() -> None:
             R["mixtures"]["agglomerate"][f"{mat} {scen}"] = rec
             print(f"  agglomerate {mat:8s} {scen}: ratio {rec['colour']:.2f}  SRF/tau {srf:7.2f}"
                   f"  (x{rec['ratio_to_fresh']:.3f} fresh; fit {rec['fit_error'] * 100:+.1f}%)")
-    for name, comps in (("calibrated quiet (2-comp)", blockA.CAL_QUIET),
-                        ("post-Hunga Tonga (2-comp)", blockA.CAL_POSTHT)):
-        spx = blockA.two_component_spectrum(tabs_a["sulfate"], tab_coarse, comps)
+    tab_coarse_ht = blockA.build_tables_range("sulfate_ht", blockA.COARSE_RAD_RANGE_M, blockA.COARSE_N_RAD, "coarse")
+    for name, comps, smat, tco in (("calibrated quiet (2-comp)", blockA.CAL_QUIET, "sulfate", tab_coarse),
+                                   ("post-Hunga Tonga (2-comp)", blockA.CAL_POSTHT, "sulfate_ht", tab_coarse_ht)):   # round 42
+        spx = blockA.two_component_spectrum(tabs_a[smat], tco, comps)
         parts = []
-        for (rmed, sg, frac), tab_a in zip(comps, (tabs_a["sulfate"], tab_coarse)):
-            c = component("sulfate", rmed, sg, tab_a)
+        for (rmed, sg, frac), tab_a in zip(comps, (tabs_a[smat], tco)):
+            c = component(smat, rmed, sg, tab_a)
             parts.append((c, frac / c["k525"]))          # number weight per unit total k(525)
         srf = mixture_srf(parts)
         rec = dict(colour=float(ea.colour_ratio(spx)), k_ext_channels=_channels(spx), srf_sw_glob=srf,

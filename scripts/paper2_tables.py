@@ -33,7 +33,7 @@ def J(name):
 def generated() -> dict:
     """table -> ordered list of (row label, list of values at full precision)."""
     A = J("block_a_calibrated.json"); M = J("srf_master_full.json")["master"]
-    S = J("validate_srf_model_spectral_lwabove_lwbands_modelstate.json")["by_injection_band"]
+    S = J("validate_srf_model_spectral_lwabove_lwbands_modelstate" + __import__("paper2_config").SWEEP_TAG + ".json")["by_injection_band"]
     a1 = A["A1"]
     phi_rows = [("silica", "silica"), ("calcite", "calcite"), ("dolomite", "dolomite"), ("alumina", "alumina"),
                 ("sulfate, calibrated quiet", "calibrated quiet (2-comp)"), ("sulfate, post--Hunga Tonga", "post-Hunga Tonga (2-comp)")]

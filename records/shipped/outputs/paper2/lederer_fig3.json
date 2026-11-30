@@ -389,34 +389,34 @@
     "exact_complete_over_modtran": 1.0074490222597867,
     "model_over_modtran_columns": 1.031648786757731,
     "kernel_over_model": 0.9389192119623699,
-    "earlier_scene_over_kernel": 1.0185421658200924,
+    "earlier_scene_over_kernel": 1.055771140822735,
     "run": {
-     "twostream_hourly": -0.30718313677973635,
-     "twostream_daily": -0.8086097226044264,
-     "bypass_daily": -0.32294321227008926,
-     "bypass_hourly": -0.3335760343760656
+     "twostream_hourly": -0.3071831367798615,
+     "twostream_daily": -0.8086097226045509,
+     "bypass_daily": -0.2944859300650877,
+     "bypass_hourly": -0.2958800850664695
     },
     "run_over_modtran_columns": {
-     "twostream_hourly": 0.9760530414929368,
-     "twostream_daily": 2.5693011257148988,
-     "bypass_daily": 1.0261295846840017,
-     "bypass_hourly": 1.059914637030912
+     "twostream_hourly": 0.9760530414933344,
+     "twostream_daily": 2.569301125715294,
+     "bypass_daily": 0.9357085507040959,
+     "bypass_hourly": 0.9401383812074122
     },
     "kernel_over_run": {
-     "twostream_hourly": 0.9923998232748844,
-     "twostream_daily": 0.3770032465988138,
-     "bypass_daily": 0.943969339099405,
-     "bypass_hourly": 0.9138800730197426
+     "twostream_hourly": 0.9923998232744802,
+     "twostream_daily": 0.3770032465987558,
+     "bypass_daily": 1.0351886441089289,
+     "bypass_hourly": 1.030310947033663
     },
-    "exact_complete_over_run_twostream_hourly": 1.0321662649796446,
+    "exact_complete_over_run_twostream_hourly": 1.0321662649792243,
     "run_over_digitized": {
-     "twostream_hourly": 1.0013381368541472,
-     "twostream_daily": 0.9995769029030193,
-     "bypass_daily": 1.000237960097239
+     "twostream_hourly": 1.001338136854555,
+     "twostream_daily": 0.9995769029031731,
+     "bypass_daily": 0.9120984581007189
     },
-    "bypass_daily_over_bypass_hourly": 0.9681247421570186,
-    "bypass_hourly_over_twostream_hourly": 1.08591909657871,
-    "twostream_daily_over_hourly": 2.632337605121321
+    "bypass_daily_over_bypass_hourly": 0.9952881080148784,
+    "bypass_hourly_over_twostream_hourly": 0.9632041920273373,
+    "twostream_daily_over_hourly": 2.632337605120654
    },
    "15-35": {
     "modtran_columns": -0.3072057143365428,
@@ -429,34 +429,34 @@
     "exact_complete_over_modtran": 1.0089826307491883,
     "model_over_modtran_columns": 1.05580897780329,
     "kernel_over_model": 0.9190616253413963,
-    "earlier_scene_over_kernel": 1.046838715147146,
+    "earlier_scene_over_kernel": 1.0819037982841846,
     "run": {
-     "twostream_hourly": -0.297876426389087,
-     "twostream_daily": -0.7613838567872745,
-     "bypass_daily": -0.3275201586142053,
-     "bypass_hourly": -0.3278264970392027
+     "twostream_hourly": -0.29787642638925643,
+     "twostream_daily": -0.7613838567872122,
+     "bypass_daily": -0.2935383395804828,
+     "bypass_hourly": -0.2897322610388028
     },
     "run_over_modtran_columns": {
-     "twostream_hourly": 0.9696317890192772,
-     "twostream_daily": 2.478416973563132,
-     "bypass_daily": 1.0661265182567798,
-     "bypass_hourly": 1.0671236951018102
+     "twostream_hourly": 0.9696317890198286,
+     "twostream_daily": 2.478416973562929,
+     "bypass_daily": 0.9555106753610467,
+     "bypass_hourly": 0.943121327233523
     },
     "kernel_over_run": {
-     "twostream_hourly": 1.000744330145552,
-     "twostream_daily": 0.3915214935745405,
-     "bypass_daily": 0.9101673193314354,
-     "bypass_hourly": 0.9093168108289004
+     "twostream_hourly": 1.000744330144983,
+     "twostream_daily": 0.39152149357457255,
+     "bypass_daily": 1.015533934064394,
+     "bypass_hourly": 1.0288745330744322
     },
-    "exact_complete_over_run_twostream_hourly": 1.0405832834438236,
+    "exact_complete_over_run_twostream_hourly": 1.0405832834432318,
     "run_over_digitized": {
-     "twostream_hourly": 0.9983947613132915,
-     "twostream_daily": 0.9985744047473687,
-     "bypass_daily": 0.9968561608705357
+     "twostream_hourly": 0.9983947613138593,
+     "twostream_daily": 0.998574404747287,
+     "bypass_daily": 0.8934274564980023
     },
-    "bypass_daily_over_bypass_hourly": 0.9990655470873645,
-    "bypass_hourly_over_twostream_hourly": 1.1005452865578387,
-    "twostream_daily_over_hourly": 2.5560393147484346
+    "bypass_daily_over_bypass_hourly": 1.0131365369118155,
+    "bypass_hourly_over_twostream_hourly": 0.9726592485039045,
+    "twostream_daily_over_hourly": 2.556039314746772
    },
    "35-55": {
     "modtran_columns": -0.3744996281002449,
@@ -469,34 +469,34 @@
     "exact_complete_over_modtran": 1.0194226879751351,
     "model_over_modtran_columns": 1.1884255291316586,
     "kernel_over_model": 0.8395498266754525,
-    "earlier_scene_over_kernel": 1.0460801799964052,
+    "earlier_scene_over_kernel": 1.0763771491976248,
     "run": {
-     "twostream_hourly": -0.3403446378758795,
-     "twostream_daily": -0.7527669392668065,
-     "bypass_daily": -0.4513089873601809,
-     "bypass_hourly": -0.4508955903741237
+     "twostream_hourly": -0.3403446378759966,
+     "twostream_daily": -0.7527669392669262,
+     "bypass_daily": -0.3929506514418641,
+     "bypass_hourly": -0.39525583111749685
     },
     "run_over_modtran_columns": {
-     "twostream_hourly": 0.9087983333985503,
-     "twostream_daily": 2.0100605789261508,
-     "bypass_daily": 1.2050986262645256,
-     "bypass_hourly": 1.2039947613871311
+     "twostream_hourly": 0.9087983333988632,
+     "twostream_daily": 2.0100605789264705,
+     "bypass_daily": 1.049268469064221,
+     "bypass_hourly": 1.0554238281157813
     },
     "kernel_over_run": {
-     "twostream_hourly": 1.0978700227893248,
-     "twostream_daily": 0.49637431700302187,
-     "bypass_daily": 0.82793426633627,
-     "bypass_hourly": 0.828693345683382
+     "twostream_hourly": 1.0978700227889469,
+     "twostream_daily": 0.49637431700294293,
+     "bypass_daily": 0.950893385645137,
+     "bypass_hourly": 0.9453476607406228
     },
-    "exact_complete_over_run_twostream_hourly": 1.1217259654987406,
+    "exact_complete_over_run_twostream_hourly": 1.1217259654983545,
     "run_over_digitized": {
-     "twostream_hourly": 1.0008712979479182,
-     "twostream_daily": 0.9998154401038536,
-     "bypass_daily": 0.9985356382478683
+     "twostream_hourly": 1.0008712979482626,
+     "twostream_daily": 0.9998154401040126,
+     "bypass_daily": 0.8694159445671983
     },
-    "bypass_daily_over_bypass_hourly": 1.000916835282674,
-    "bypass_hourly_over_twostream_hourly": 1.3248206088634225,
-    "twostream_daily_over_hourly": 2.211778460694696
+    "bypass_daily_over_bypass_hourly": 0.9941678793982232,
+    "bypass_hourly_over_twostream_hourly": 1.161339968756925,
+    "twostream_daily_over_hourly": 2.2117784606942865
    },
    "55-75": {
     "modtran_columns": -0.33307268911027066,
@@ -509,34 +509,34 @@
     "exact_complete_over_modtran": 1.0009315478659597,
     "model_over_modtran_columns": 1.4370331302295432,
     "kernel_over_model": 0.6862279570662693,
-    "earlier_scene_over_kernel": 1.2515055809550388,
+    "earlier_scene_over_kernel": 1.2764620165664453,
     "run": {
-     "twostream_hourly": -0.2729189191647635,
-     "twostream_daily": -0.543096632084074,
-     "bypass_daily": -0.47118805377102324,
-     "bypass_hourly": -0.4613051541378315
+     "twostream_hourly": -0.2729189191647866,
+     "twostream_daily": -0.5430966320841883,
+     "bypass_daily": -0.390395662597676,
+     "bypass_hourly": -0.39246220400372467
     },
     "run_over_modtran_columns": {
-     "twostream_hourly": 0.8193974711460297,
-     "twostream_daily": 1.6305648882075423,
-     "bypass_daily": 1.4146703382666916,
-     "bypass_hourly": 1.3849984379388933
+     "twostream_hourly": 0.8193974711460991,
+     "twostream_daily": 1.6305648882078858,
+     "bypass_daily": 1.1721034938065047,
+     "bypass_hourly": 1.178307969506896
     },
     "kernel_over_run": {
-     "twostream_hourly": 1.2034846871259395,
-     "twostream_daily": 0.6047795560457623,
-     "bypass_daily": 0.6970756949652401,
-     "bypass_hourly": 0.712009690539069
+     "twostream_hourly": 1.2034846871258376,
+     "twostream_daily": 0.6047795560456349,
+     "bypass_daily": 0.8413355257490257,
+     "bypass_hourly": 0.8369054056442026
     },
-    "exact_complete_over_run_twostream_hourly": 1.2215458103208838,
+    "exact_complete_over_run_twostream_hourly": 1.2215458103207804,
     "run_over_digitized": {
-     "twostream_hourly": 1.0011454378185962,
-     "twostream_daily": 0.9969868448022484,
-     "bypass_daily": 0.9985394431959256
+     "twostream_hourly": 1.0011454378186808,
+     "twostream_daily": 0.9969868448024584,
+     "bypass_daily": 0.8273245988231822
     },
-    "bypass_daily_over_bypass_hourly": 1.0214237789119496,
-    "bypass_hourly_over_twostream_hourly": 1.6902644768988608,
-    "twostream_daily_over_hourly": 1.9899559684105368
+    "bypass_daily_over_bypass_hourly": 0.994734419302122,
+    "bypass_hourly_over_twostream_hourly": 1.4380175812097462,
+    "twostream_daily_over_hourly": 1.9899559684107875
    },
    "global_le80": {
     "modtran_columns": -0.32853359401803905,
@@ -549,34 +549,34 @@
     "exact_complete_over_modtran": 1.0094662788904956,
     "model_over_modtran_columns": 1.1542337896665125,
     "kernel_over_model": 0.8482998762055589,
-    "earlier_scene_over_kernel": 1.079562412098416,
+    "earlier_scene_over_kernel": 1.111905890578691,
     "run": {
-     "twostream_hourly": -0.30513527400175017,
-     "twostream_daily": -0.732135469956121,
-     "bypass_daily": -0.37893903335960655,
-     "bypass_hourly": -0.3801293680525901
+     "twostream_hourly": -0.30513527400187057,
+     "twostream_daily": -0.7321354699561803,
+     "bypass_daily": -0.33306429069409066,
+     "bypass_hourly": -0.33292294032733966
     },
     "run_over_modtran_columns": {
-     "twostream_hourly": 0.928779520748176,
-     "twostream_daily": 2.22849499499257,
-     "bypass_daily": 1.1534255256063701,
-     "bypass_hourly": 1.157048700571297
+     "twostream_hourly": 0.9287795207485426,
+     "twostream_daily": 2.2284949949927504,
+     "bypass_daily": 1.0137906648164656,
+     "bypass_hourly": 1.0133604185058152
     },
     "kernel_over_run": {
-     "twostream_hourly": 1.0542183144796675,
-     "twostream_daily": 0.43937113751051526,
-     "bypass_daily": 0.8488943231697871,
-     "bypass_hourly": 0.8462361008684625
+     "twostream_hourly": 1.0542183144792514,
+     "twostream_daily": 0.4393711375104797,
+     "bypass_daily": 0.965817120700787,
+     "bypass_hourly": 0.9662271813715573
     },
-    "exact_complete_over_run_twostream_hourly": 1.08687396345402,
+    "exact_complete_over_run_twostream_hourly": 1.0868739634535913,
     "run_over_digitized": {
-     "twostream_hourly": 1.0002763806440909,
-     "twostream_daily": 0.9990042604095432,
-     "bypass_daily": 0.9984821035673371
+     "twostream_hourly": 1.0002763806444854,
+     "twostream_daily": 0.9990042604096241,
+     "bypass_daily": 0.8776048501707299
     },
-    "bypass_daily_over_bypass_hourly": 0.9968686063403055,
-    "bypass_hourly_over_twostream_hourly": 1.245773269892126,
-    "twostream_daily_over_hourly": 2.399379987617956
+    "bypass_daily_over_bypass_hourly": 1.00042457382664,
+    "bypass_hourly_over_twostream_hourly": 1.0910667126780589,
+    "twostream_daily_over_hourly": 2.3993799876172037
    }
   },
   "run_note": "'run' = the RRTMG variants computed with the model group's code on the Fig.-3 configuration (outputs/paper2/model_fig3_test.json), normalised to S0 = 1361 W m-2 and unit distance factor"

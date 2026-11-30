@@ -21,10 +21,13 @@ import numpy as np
 
 _PARENT = Path(__file__).resolve().parent.parent
 D = _PARENT / "outputs" / "validate_srf_model"
-OUT = _PARENT / "outputs" / "paper2" / "sweep_lw_steps.json"
-STEPS = [("transparent_above", "per_case_spectral_modelstate.csv"),
-         ("above_layer_masking", "per_case_spectral_lwabove_modelstate.csv"),
-         ("masking_and_16_bands", "per_case_spectral_lwabove_lwbands_modelstate.csv")]
+import os as _os
+_SET = _os.environ.get("SWEEP_SET", ""); _TGT = _os.environ.get("SWEEP_TARGET", "raw")       # round 42: the sweep set of validate_srf_model.py
+SET_TAG = ("_" + _SET if _SET else "") + ("_az" if _TGT == "matched_zero" else "")
+OUT = _PARENT / "outputs" / "paper2" / f"sweep_lw_steps{SET_TAG}.json"
+STEPS = [("transparent_above", f"per_case_spectral_modelstate{SET_TAG}.csv"),
+         ("above_layer_masking", f"per_case_spectral_lwabove_modelstate{SET_TAG}.csv"),
+         ("masking_and_16_bands", f"per_case_spectral_lwabove_lwbands_modelstate{SET_TAG}.csv")]
 
 
 def main() -> None:
