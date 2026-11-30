@@ -14,10 +14,10 @@
  },
  "mmin_3sigma_source": "outputs/paper1/restored_results_adopted_round81.json materials.base (Paper 1 adopted model)",
  "deployment_burden_tg": {
-  "silica": 26.341643813769647,
-  "calcite": 18.425288364610978,
-  "dolomite": 17.991347942771636,
-  "alumina": 23.03703045343437
+  "silica": 26.349916233727964,
+  "calcite": 17.02619645972021,
+  "dolomite": 16.47579665794751,
+  "alumina": 22.94002723807396
  },
  "alumina_cauchy_coefficients": {
   "o": [
@@ -706,10 +706,10 @@
    ]
   },
   "background_fraction_at_deployment": {
-   "silica": 0.02978644994033245,
-   "calcite": 0.05298396526408238,
-   "dolomite": 0.05935706105169773,
-   "alumina": 0.07325115774920989
+   "silica": 0.02977737709563008,
+   "calcite": 0.0570892534208819,
+   "dolomite": 0.06446512803619339,
+   "alumina": 0.07353812626113895
   },
   "sigma_M_per_sounding_tg": {
    "silica": 0.03953036933629458,
@@ -734,13 +734,13 @@
     "dphi_mix_rel": 0.00046066031224456234
    },
    "silica fresh deployment Tg": {
-    "burden_tg": 26.341643813769647,
-    "f_sulf": 0.02978644994033245,
-    "df_sulf": 0.0014559797497864526,
+    "burden_tg": 26.349916233727964,
+    "f_sulf": 0.02977737709563008,
+    "df_sulf": 0.0014555362636313024,
     "phi_sulf": 0.2661812798194246,
     "phi_sai": 0.2606354655973532,
     "contrast": 0.005545814222071399,
-    "dphi_mix_rel": 3.096078566702576e-05
+    "dphi_mix_rel": 3.095136109536789e-05
    },
    "silica N=8 1 Tg": {
     "burden_tg": 1.0,
@@ -752,13 +752,13 @@
     "dphi_mix_rel": 0.010885658979391949
    },
    "silica N=8 deployment Tg": {
-    "burden_tg": 26.341643813769647,
-    "f_sulf": 0.02978644994033245,
-    "df_sulf": 0.0014559797497864526,
+    "burden_tg": 26.349916233727964,
+    "f_sulf": 0.02977737709563008,
+    "df_sulf": 0.0014555362636313024,
     "phi_sulf": 0.2661812798194246,
     "phi_sai": 0.4491418037248925,
     "contrast": 0.1829605239054679,
-    "dphi_mix_rel": 0.0006003867147720892
+    "dphi_mix_rel": 0.000600201593637571
    },
    "calcite fresh 1 Tg": {
     "burden_tg": 1.0,
@@ -770,13 +770,13 @@
     "dphi_mix_rel": 0.018713408899783558
    },
    "calcite fresh deployment Tg": {
-    "burden_tg": 18.425288364610978,
-    "f_sulf": 0.05298396526408238,
-    "df_sulf": 0.007031932830486229,
+    "burden_tg": 17.02619645972021,
+    "f_sulf": 0.0570892534208819,
+    "df_sulf": 0.007576779000917615,
     "phi_sulf": 0.2661812798194246,
     "phi_sai": 0.3518373005703924,
     "contrast": 0.08565602075096784,
-    "dphi_mix_rel": 0.0017343198492021559
+    "dphi_mix_rel": 0.001870591902168702
    },
    "dolomite fresh 1 Tg": {
     "burden_tg": 1.0,
@@ -788,13 +788,13 @@
     "dphi_mix_rel": 0.04881403972652789
    },
    "dolomite fresh deployment Tg": {
-    "burden_tg": 17.991347942771636,
-    "f_sulf": 0.05935706105169773,
-    "df_sulf": 0.013644219272678157,
+    "burden_tg": 16.47579665794751,
+    "f_sulf": 0.06446512803619339,
+    "df_sulf": 0.014818394421533395,
     "phi_sulf": 0.2661812798194246,
     "phi_sai": 0.3969578523422012,
     "contrast": 0.13077657252277664,
-    "dphi_mix_rel": 0.004584700922274574
+    "dphi_mix_rel": 0.004987805782959596
    },
    "alumina fresh 1 Tg": {
     "burden_tg": 1.0,
@@ -806,13 +806,13 @@
     "dphi_mix_rel": 0.016081799685909323
    },
    "alumina fresh deployment Tg": {
-    "burden_tg": 23.03703045343437,
-    "f_sulf": 0.07325115774920989,
-    "df_sulf": 0.0024179420623737795,
+    "burden_tg": 22.94002723807396,
+    "f_sulf": 0.07353812626113895,
+    "df_sulf": 0.0024274145848142536,
     "phi_sulf": 0.2661812798194246,
     "phi_sai": 0.5404738100823501,
     "contrast": 0.2742925302629255,
-    "dphi_mix_rel": 0.0012744945081350912
+    "dphi_mix_rel": 0.0012796810294739838
    }
   },
   "blind_mixture": {
