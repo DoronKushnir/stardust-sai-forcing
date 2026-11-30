@@ -1,0 +1,45 @@
+{
+ "note": "Paper 2's optical constants against Paper 1's adopted model; max |difference| of the complex index over 0.25-60 um (4000 log-spaced wavelengths)",
+ "anchor_nm": 448.0,
+ "ratio_pair_nm": [
+  448.0,
+  1544.0
+ ],
+ "uniaxial_convention": "polarizability",
+ "sulfate_optics": "lm65",
+ "uniaxial": {
+  "calcite": {
+   "max_abs_diff_paper2_vs_paper1_adopted": 0.0,
+   "max_abs_diff_adopted_vs_ray_mean": 5.7441812576697355,
+   "max_abs_diff_adopted_vs_ray_mean_solar": 0.022627712166700186,
+   "max_abs_diff_adopted_vs_ray_mean_window": 3.1624119562971518,
+   "n_adopted_at_anchor": 1.568713436885535,
+   "n_ray_mean_at_anchor": 1.546150360865925
+  },
+  "dolomite": {
+   "max_abs_diff_paper2_vs_paper1_adopted": 0.0,
+   "max_abs_diff_adopted_vs_ray_mean": 3.3469043295983534,
+   "max_abs_diff_adopted_vs_ray_mean_solar": 0.02702494882796258,
+   "max_abs_diff_adopted_vs_ray_mean_window": 1.9418807607167838,
+   "n_adopted_at_anchor": 1.6165249488279627,
+   "n_ray_mean_at_anchor": 1.5895000000000001
+  },
+  "alumina": {
+   "max_abs_diff_paper2_vs_paper1_adopted": 0.0,
+   "max_abs_diff_adopted_vs_ray_mean": 10.24953057193668,
+   "max_abs_diff_adopted_vs_ray_mean_solar": 0.004144758664236026,
+   "max_abs_diff_adopted_vs_ray_mean_window": 0.1794011715020398,
+   "n_adopted_at_anchor": 1.7550705380947214,
+   "n_ray_mean_at_anchor": 1.7511443840219798
+  }
+ },
+ "sulfate": {
+  "member": "LM65T223 above 2.05 um, Palmer-Williams at 215 K below",
+  "max_abs_diff_paper2_vs_paper1_member": 0.0,
+  "max_abs_diff_member_vs_pw75_below_2um": 0.00037921232804616345,
+  "max_abs_diff_member_vs_pw75_2_to_4um": 0.08773020507097355,
+  "max_abs_diff_member_vs_pw75_above_4um": 0.31904378182835924,
+  "volcanic_is_pw75": true
+ },
+ "consistent": true
+}

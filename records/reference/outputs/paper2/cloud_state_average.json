@@ -1,0 +1,65 @@
+{
+ "note": "annual global SRF per unit tau_meas(449) on the observed scene: at the cloud-fraction-mean albedo (the chain until round 21) vs the cloud-state average (the chain since round 22); C = SRF/SRF(broadband); round 25: both evaluated with the Eq. 3 bracket (kernel='eq3'), the product now uses the adding kernel (srf_kernel_global, kernel_over_eq3_state_average)",
+ "product_uses_state_average": true,
+ "silica": {
+  "srf_kernel_global": -26.271812030937525,
+  "kernel_over_eq3_state_average": 0.7812840559398824,
+  "srf_mean_albedo_global": -32.84561262991232,
+  "srf_state_average_global": -33.62645356858411,
+  "state_over_mean_global": 1.0237730666640295,
+  "C_spec_mean": 0.7799758956000653,
+  "C_spec_state": 0.7985183145625018,
+  "state_over_mean_zonal_range_le60": [
+   1.0104729148286262,
+   1.0380733718797046
+  ]
+ },
+ "calcite": {
+  "srf_kernel_global": -38.9123100321892,
+  "kernel_over_eq3_state_average": 0.8119521794734624,
+  "srf_mean_albedo_global": -46.84754842042821,
+  "srf_state_average_global": -47.92438645515206,
+  "state_over_mean_global": 1.0229860061205314,
+  "C_spec_mean": 0.8211863502376184,
+  "C_spec_state": 0.8400621447102771,
+  "state_over_mean_zonal_range_le60": [
+   1.0108141314690693,
+   1.0371980962945913
+  ]
+ },
+ "dolomite": {
+  "srf_kernel_global": -45.28793465823234,
+  "kernel_over_eq3_state_average": 0.8219612295305553,
+  "srf_mean_albedo_global": -53.86955528686778,
+  "srf_state_average_global": -55.09740974534471,
+  "state_over_mean_global": 1.022793105529428,
+  "C_spec_mean": 0.8325962384926653,
+  "C_spec_state": 0.8515736924200334,
+  "state_over_mean_zonal_range_le60": [
+   1.0109981923720799,
+   1.0370623539238022
+  ]
+ },
+ "alumina": {
+  "srf_kernel_global": -66.70834253476941,
+  "kernel_over_eq3_state_average": 0.8502726966358586,
+  "srf_mean_albedo_global": -76.76563360748473,
+  "srf_state_average_global": -78.45523300783844,
+  "state_over_mean_global": 1.0220098411353302,
+  "C_spec_mean": 0.8701120643794322,
+  "C_spec_state": 0.8892630926863578,
+  "state_over_mean_zonal_range_le60": [
+   1.011248519625607,
+   1.0361086452596746
+  ]
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

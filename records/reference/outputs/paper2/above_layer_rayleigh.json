@@ -1,0 +1,77 @@
+{
+ "z_layer_km": 20.0,
+ "H_rayleigh_km": 8.0,
+ "f_rayleigh_above": 0.0820849986238988,
+ "tau_rayleigh_above_solar_weighted": 0.00928732201811703,
+ "tau_rayleigh_above_550nm": 0.007984819512294015,
+ "o3_above_du": 165.0,
+ "o3_profile": {
+  "shape": "Lacis & Hansen 1974",
+  "b_km": 20.0,
+  "c_km": 5.0
+ },
+ "pipeline_applies": true,
+ "central (ozone above the scattering altitude, Lacis-Hansen profile)": {
+  "delta_A_allsky_global": 0.003373547117759868,
+  "delta_A_clearsky_global": 0.005098904162551805,
+  "delta_A_allsky_range_le60": [
+   0.0022383003192821826,
+   0.015118624426886051
+  ],
+  "r_above_global": 0.007464871367837635,
+  "rbar_above": 0.009082652495788107,
+  "silica_conversion": {
+   "glob_with_toa_albedo": -25.969559268702156,
+   "glob_with_below_layer_albedo": -26.271812030937525,
+   "rel_change_global": 0.011638732837473853,
+   "rel_change_zonal_median_le60": 0.011607415730708004,
+   "rel_change_zonal_max_abs": 0.0160427467928681,
+   "sign": "positive = |K_SW| larger with the (darker) below-layer albedo"
+  }
+ },
+ "no_o3_upper_bound": {
+  "delta_A_allsky_global": 0.004315240478298631,
+  "delta_A_clearsky_global": 0.006235026377100829,
+  "delta_A_allsky_range_le60": [
+   0.00306552469460708,
+   0.01889695436987271
+  ],
+  "r_above_global": 0.008817325005958594,
+  "rbar_above": 0.009082652495788107,
+  "silica_conversion": {
+   "glob_with_toa_albedo": -25.969559268702156,
+   "glob_with_below_layer_albedo": -26.357411355532875,
+   "rel_change_global": 0.014934873665651605,
+   "rel_change_zonal_median_le60": 0.014739713282742484,
+   "rel_change_zonal_max_abs": 0.02186308150857963,
+   "sign": "positive = |K_SW| larger with the (darker) below-layer albedo"
+  }
+ },
+ "full_o3_column_lower_bound": {
+  "delta_A_allsky_global": 0.003107903912488115,
+  "delta_A_clearsky_global": 0.004777756992981443,
+  "delta_A_allsky_range_le60": [
+   0.002001386863477672,
+   0.013736521088660747
+  ],
+  "r_above_global": 0.007079681415576125,
+  "rbar_above": 0.009082652495788107,
+  "silica_conversion": {
+   "glob_with_toa_albedo": -25.969559268702156,
+   "glob_with_below_layer_albedo": -26.247511186788675,
+   "rel_change_global": 0.01070298941967418,
+   "rel_change_zonal_median_le60": 0.010706085035412705,
+   "rel_change_zonal_max_abs": 0.0142807544868917,
+   "sign": "positive = |K_SW| larger with the (darker) below-layer albedo"
+  }
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

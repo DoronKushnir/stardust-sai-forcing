@@ -1,0 +1,287 @@
+{
+ "note": "error budget of the conversion assembled from the records; 'combined' = combined figures of the text with their rules, 'rows' = numeric cells of the manuscript table in table order (per cent unless a ratio)",
+ "combined": {
+  "particle_known_composition": {
+   "rule": "ADOPTED (round 41): three-channel conditioning, hypot(coagulation-state term, size-distribution term), each the median absolute estimator error with noise at 1 % per channel (multiband_conditioning.json budget_conditioning a/b, K3 monthly), per cent",
+   "per_material": {
+    "silica": 0.9087199663536499,
+    "calcite": 1.0971681367036135,
+    "dolomite": 1.0807729439363845,
+    "alumina": 1.3209706316920107
+   },
+   "range": [
+    0.9087199663536499,
+    1.3209706316920107
+   ],
+   "at_single_sounding_errors": {
+    "per_material": {
+     "silica": 2.933559042036064,
+     "calcite": 3.0372139343729754,
+     "dolomite": 3.08950268945666,
+     "alumina": 3.104553581716606
+    },
+    "range": [
+     2.933559042036064,
+     3.104553581716606
+    ]
+   },
+   "single_ratio_same_estimator": {
+    "rule": "the adopted rule with one colour ratio (K2 of the same record) at 1 % per channel; the like-for-like comparison",
+    "per_material": {
+     "silica": 4.542417506935187,
+     "calcite": 4.469496081150826,
+     "dolomite": 4.503186008138284,
+     "alumina": 4.863756322130124
+    },
+    "range": [
+     4.469496081150826,
+     4.863756322130124
+    ],
+    "at_single_sounding_errors": {
+     "per_material": {
+      "silica": 4.9343210996010605,
+      "calcite": 4.652575356071519,
+      "dolomite": 4.686651075776689,
+      "alumina": 5.135883954166987
+     },
+     "range": [
+      4.652575356071519,
+      5.135883954166987
+     ]
+    }
+   },
+   "single_ratio": {
+    "rule": "hypot(A2 conditioned_median, A3 '<material> alone' median): binned half-spreads at the colour ratio of the product",
+    "ratio_pair_nm": [
+     448.0,
+     1544.0
+    ],
+    "per_material": {
+     "silica": 10.513956484166965,
+     "calcite": 10.434689306771388,
+     "dolomite": 11.077011391572878,
+     "alumina": 11.35201113426949
+    },
+    "range": [
+     10.434689306771388,
+     11.35201113426949
+    ]
+   }
+  },
+  "composition_blind_low_index": {
+   "rule": "ADOPTED (round 41): three-channel estimator over the pooled low-index family, median absolute error with noise at 1 % per channel",
+   "value": 3.4248457705699344,
+   "p90": 12.627429533447728,
+   "at_single_sounding_errors": {
+    "value": 5.018423581103115,
+    "p90": 12.413221703362066
+   },
+   "single_ratio_same_estimator": {
+    "value": 6.71105781635935,
+    "p90": 17.35820757154708,
+    "at_single_sounding_errors": {
+     "value": 6.745826273248423,
+     "p90": 17.821330535341104
+    }
+   },
+   "alumina_with_low_index_family": {
+    "rule": "the same estimator with the low-index family applied to alumina populations: median absolute error and median bias at 1 % per channel",
+    "value": 13.542921311358253,
+    "bias": -13.189499734689846
+   },
+   "single_ratio": {
+    "rule": "block A3 'pooled low-index' median half-spread",
+    "value": 14.064505226521574,
+    "p90": 29.95270025781545
+   }
+  },
+  "blind_full_contamination": {
+   "rule": "ADOPTED (round 41): three-channel estimator, low-index family, on the calibrated quiet background alone (sulfate share 1 of the mixed extinction), noise-free error at the 1 % kernel; max over the sulfate share for fresh silica alongside",
+   "value": 2.988831825500804,
+   "max_over_share": 16.519406368063372,
+   "at_single_sounding_errors": {
+    "value": 7.068411368338312,
+    "max_over_share": 8.416946192286655
+   },
+   "single_ratio_same_estimator": {
+    "value": 12.871540413437788,
+    "max_over_share": 14.67867408455994
+   },
+   "single_ratio": {
+    "rule": "block A4 'blind_mixture', silica fresh: |master-curve error| at full sulfate share; max over the share",
+    "value": 15.916145387898318,
+    "max_over_share": 15.916145387898318
+   }
+  },
+  "blind_no_contamination": 12.629544696433449,
+  "alumina_above_low_index_curve": {
+   "rule": "1/(1+offset)-1 of A3 alumina_vs_low_index_curve (offset = curve/exact - 1)",
+   "median": 16.72066959106877,
+   "injected_psd": 31.260846776652706
+  },
+  "albedo_local_monthly": 7.746760315017884,
+  "albedo_global": {
+   "rule": "sigma_A (0.0015, Seidel et al. 2014) x dlnSRF_dA",
+   "value": 0.4926742641397314
+  },
+  "finite_tau_closure_residual_at_3p7_wm2": {
+   "rule": "second-order term (A_b rbar)^2 at 3.7 W m-2",
+   "value": 0.02315826644725483
+  },
+  "finite_tau_closure_at_sounding": 0.007695861986732399,
+  "saturation_at_sounding": {
+   "rule": "saturation_coeff_per_tau x 1e-3",
+   "value": 0.08
+  },
+  "saturation_at_scenario": [
+   6.4,
+   12.0
+  ],
+  "unmix_bias_per_wm2": 1.355359612582327,
+  "unmix_residual_per_wm2": {
+   "rule": "ADOPTED (round 41): unmix_bias_per_wm2 x the largest particle budget (the error of rbar = Phi tau), the particle budget being particle_known_composition (three channels, 1 % per channel)",
+   "value": 0.017903902436027155,
+   "at_single_sounding_errors": 0.042077865397564945,
+   "single_ratio": 0.15386057412973758
+  },
+  "longwave_residual_of_lw": 5.516787422553682,
+  "longwave_residual_of_net": {
+   "silica": 2.229084403612131,
+   "calcite": 0.298866536243605,
+   "dolomite": 0.43041838812089256,
+   "alumina": 2.0880592766595223
+  },
+  "diffusivity_systematic_of_lw": 10.240963855421704,
+  "diffusivity_systematic_of_net": {
+   "silica": 4.13791053734479,
+   "calcite": 0.5547941511672515,
+   "dolomite": 0.7989974631675306,
+   "alumina": 3.8761217249059374
+  },
+  "lw_over_sw": {
+   "silica": 28.777708354044922,
+   "calcite": 5.1390013635785925,
+   "dolomite": 7.237321219796016,
+   "alumina": 27.45695421941316
+  },
+  "layer_in_window_olr_per_wm2": {
+   "rule": "longwave forcing of the layer per W m-2 of net forcing (lw_per_tau x tau_per_wm2) over the global OLR: the relative depression of the outgoing longwave radiation to which a concurrent window temperature would be fitted",
+   "value": {
+    "silica": 0.16796317309756267,
+    "calcite": 0.022519816512469905,
+    "dolomite": 0.032432346712028264,
+    "alumina": 0.15733682455236492
+   }
+  },
+  "per_tg_agreement": {
+   "rule": "half the range of the four materials over the midpoint, srf_geometry.json per_tg, per cent",
+   "sw_per_tg_spectral": 10.23078552926354,
+   "net_per_tg_spectral": 23.05652120901366
+  }
+ },
+ "rows": {
+  "coagulation state": [
+   0.4858549878524354,
+   0.8314691317669265,
+   2.0031694234966926,
+   2.313736957244017,
+   3.0514329425197992,
+   3.6042324265874393
+  ],
+  "size distribution": [
+   0.6179764917829234,
+   1.0264611501228593,
+   1.8229837429845555,
+   4.095916513126017,
+   1.5676340787533827,
+   2.200452018996385,
+   1.2546343262534565,
+   3.722404414224462,
+   3.27175020993062,
+   13.690546420109115
+  ],
+  "sulfate background": [
+   0.04606603122445623,
+   1.6081799685909324,
+   1.8713408899783557,
+   4.881403972652789,
+   0.45847009222745744
+  ],
+  "geometry--PSD coupling": [
+   5.566353034416638
+  ],
+  "albedo, global and zonal": [
+   0.4926742641397314
+  ],
+  "above-layer Rayleigh in the TOA albedo": [
+   1.1638732837473853,
+   -0.09357434177996726,
+   0.32961408281777516
+  ],
+  "albedo, local monthly": [
+   7.746760315017884
+  ],
+  "gases below the layer": [
+   0.5929863242465361,
+   1.470384071424391,
+   1.5513168702681268,
+   2.8823291154187913
+  ],
+  "finite-tau closure": [
+   0.02315826644725483
+  ],
+  "in-layer saturation": [
+   6.4,
+   12.0,
+   0.08
+  ],
+  "layer in concurrent albedo": [
+   0.017903902436027155,
+   1.355359612582327
+  ],
+  "longwave offset and adjustment": [
+   5.1390013635785925,
+   28.777708354044922,
+   5.516787422553682,
+   2.229084403612131,
+   0.298866536243605,
+   10.240963855421704,
+   0.43453617375552867,
+   -0.17713846317327642,
+   0.8479956616241235
+  ],
+  "spectral scene": [
+   -2.2376927052843554,
+   1.6277003799308964,
+   1.020792001445825,
+   0.0911272510735861,
+   2.6099992151199958,
+   -1.3926244069509486,
+   0.4091332640065337,
+   -3.085562721082802,
+   1.6893416189992516,
+   2.200984113533022,
+   2.377306666402945,
+   0.9791363808863756,
+   0.9865890591188382
+  ],
+  "model checks": [
+   0.9791363808863756,
+   1.0094662788904956,
+   0.9307820861133783,
+   0.9993925763496945,
+   0.8069589776657143,
+   5.144992373092781,
+   0.9056886461787859
+  ]
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "script": "scripts/restored_results_adopted_round81.py",
+ "round": 81,
+ "baseline": {
+  "band": 0.11859110800888374,
+  "window": 0.16760959715506799
+ },
+ "coating": {
+  "0.1": {
+   "band": 0.1467019756611158,
+   "window": 0.20074705192869788,
+   "peak_um": 8.81999999999999
+  },
+  "0.3": {
+   "band": 0.19975548764304676,
+   "window": 0.26195201276819624,
+   "peak_um": 8.849999999999989
+  },
+  "1": {
+   "band": 0.3096366541946421,
+   "window": 0.45334522939261845,
+   "peak_um": 8.899999999999988
+  },
+  "3": {
+   "band": 0.3609198783803301,
+   "window": 0.8392178514041504,
+   "peak_um": 8.929999999999987
+  }
+ },
+ "composite": {
+  "0": {
+   "band": 0.41044582373842153,
+   "window": 27.055265545355912
+  },
+  "0.25": {
+   "band": 0.47031509281655204,
+   "window": 2.3709780822724738
+  },
+  "0.5": {
+   "band": 0.5039600722778013,
+   "window": 1.0721874143164811
+  },
+  "0.75": {
+   "band": 0.36509386054479226,
+   "window": 0.5550236635426261
+  },
+  "1": {
+   "band": 0.11859190687613338,
+   "window": 0.16761072631868074
+  }
+ },
+ "materials": {
+  "silica": {
+   "base": 0.11859110800888374,
+   "k_x0.8": 0.18582942464050933,
+   "k_x1.2": 0.17291129617752757,
+   "shift_-0.05um": 0.1443836608724072,
+   "shift_+0.05um": 0.13765217846925595,
+   "envelope": [
+    0.11859110800888374,
+    0.18582942464050933
+   ],
+   "ratio_to_base": {
+    "base": 1.0,
+    "k_x0.8": 1.5669760385963232,
+    "k_x1.2": 1.4580460464588514,
+    "shift_-0.05um": 1.2174914569614386,
+    "shift_+0.05um": 1.1607293394960467
+   }
+  },
+  "calcite": {
+   "base": 0.41044307195415375,
+   "k_x0.8": 0.3534259020073079,
+   "k_x1.2": 0.47472729994346347,
+   "shift_-0.05um": 0.3320304856243942,
+   "shift_+0.05um": 0.32359105240322755,
+   "envelope": [
+    0.32359105240322755,
+    0.47472729994346347
+   ],
+   "ratio_to_base": {
+    "base": 1.0,
+    "k_x0.8": 0.86108385341874,
+    "k_x1.2": 1.1566215448180113,
+    "shift_-0.05um": 0.8089562434165822,
+    "shift_+0.05um": 0.7883944802931708
+   }
+  },
+  "dolomite": {
+   "base": 0.7829046054925461,
+   "k_x0.8": 0.6899866540094691,
+   "k_x1.2": 0.32358381619645515,
+   "shift_-0.05um": 0.505457603455565,
+   "shift_+0.05um": 0.46183884480497145,
+   "envelope": [
+    0.32358381619645515,
+    0.7829046054925461
+   ],
+   "ratio_to_base": {
+    "base": 1.0,
+    "k_x0.8": 0.8813163815473791,
+    "k_x1.2": 0.4133119334415972,
+    "shift_-0.05um": 0.6456183804635663,
+    "shift_+0.05um": 0.5899043658255354
+   }
+  },
+  "alumina": {
+   "base": 0.18031488916757968,
+   "k_x0.8": 0.36532034095262633,
+   "k_x1.2": 0.17001315924221844,
+   "shift_-0.05um": 0.17341112176853102,
+   "shift_+0.05um": 0.1802395099999226,
+   "envelope": [
+    0.17001315924221844,
+    0.36532034095262633
+   ],
+   "ratio_to_base": {
+    "base": 1.0,
+    "k_x0.8": 2.0260131741705907,
+    "k_x1.2": 0.9428681127059502,
+    "shift_-0.05um": 0.9617127158443777,
+    "shift_+0.05um": 0.9995819581621626
+   }
+  }
+ },
+ "agglomeration_state": {
+  "note": "sigma(a_agg) = value / M, M the per-shell silica mass in Tg; a from the monomer (0) to the 8 Tg/yr equilibrium spectrum (1)",
+  "band": {
+   "sigma_a_times_M_shell_tg": 1.0024890149616146,
+   "readability_sigma_per_tg_shell": 0.9975171648522155,
+   "silica_sigma_with_agg_free_tg": 0.16284262921228834
+  },
+  "window": {
+   "sigma_a_times_M_shell_tg": 1.078884171137846,
+   "readability_sigma_per_tg_shell": 0.9268835587284121,
+   "silica_sigma_with_agg_free_tg": 0.1893392160979688
+  }
+ },
+ "channels": {
+  "single_element": {
+   "triplet": {
+    "six_free": {
+     "mmin_tg": 461168.8072949524,
+     "unidentifiable": true
+    },
+    "coarse_fixed": {
+     "mmin_tg": 21.55064081649283,
+     "unidentifiable": false
+    },
+    "amplitudes_tied": {
+     "mmin_tg": 22422.448375426375,
+     "unidentifiable": true
+    }
+   },
+   "baseline (+1021, 1250)": {
+    "six_free": {
+     "mmin_tg": 46.03070745069745,
+     "unidentifiable": false
+    },
+    "coarse_fixed": {
+     "mmin_tg": 11.898250674726654,
+     "unidentifiable": false
+    },
+    "amplitudes_tied": {
+     "mmin_tg": 23.873347575729973,
+     "unidentifiable": false
+    }
+   },
+   "extended (+869)": {
+    "six_free": {
+     "mmin_tg": 16.8803807750187,
+     "unidentifiable": false
+    },
+    "coarse_fixed": {
+     "mmin_tg": 9.065711569540364,
+     "unidentifiable": false
+    },
+    "amplitudes_tied": {
+     "mmin_tg": 14.910789962082236,
+     "unidentifiable": false
+    }
+   }
+  },
+  "continuum": {
+   "ace_sd_3p8_um": 0.0038627280453916125,
+   "ace_sd_4p0_um": 0.003590758169805142,
+   "triplet + 3.8": {
+    "mmin_tg": 997773.4044277964,
+    "unidentifiable": true
+   },
+   "extended + 3.8": {
+    "mmin_tg": 6.119279904889697,
+    "unidentifiable": false
+   },
+   "extended + window": {
+    "mmin_tg": 0.15043281579409543,
+    "unidentifiable": false
+   },
+   "extended + band": {
+    "mmin_tg": 0.11850937508807687,
+    "unidentifiable": false
+   }
+  },
+  "log16": {
+   "16 vis/NIR": {
+    "mmin_tg": 1.7222465122704729,
+    "unidentifiable": false
+   },
+   "15 vis/NIR + 4.0": {
+    "mmin_tg": 1.8214796191359883,
+    "unidentifiable": false
+   }
+  },
+  "check_triplet_band": {
+   "mmin_tg": 0.11859110800888374,
+   "unidentifiable": false
+  }
+ }
+}

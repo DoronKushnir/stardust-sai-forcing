@@ -1,0 +1,57 @@
+{
+ "scene": "piecewise",
+ "sigma": 1.6,
+ "tau525_anomaly_peak": 0.17671628296375275,
+ "color_ratio_prepeak": 5.242981433868408,
+ "color_ratio_late1991": 1.10917067527771,
+ "rmed_nm_late1991": 329.7258290281123,
+ "reff_um_late1991": 0.5727904922429721,
+ "peak_heating_K_day": 0.43699058882864206,
+ "peak_heating_z_km": 24.5,
+ "peak_heating_year": 1991.7916666666667,
+ "published_heating_K_day": [
+  0.2,
+  0.3
+ ],
+ "peak_over_published": [
+  1.4566352960954736,
+  2.1849529441432103
+ ],
+ "radiative_only_peak_dT_30hPa_K": 18.635644933505468,
+ "radiative_only_peak_year": 1992.0416666666667,
+ "radiative_only_peak_dT_tau_r_range_K": [
+  11.633910731985104,
+  32.914347705205714
+ ],
+ "observed_peak_dT_K": [
+  2.5,
+  3.0
+ ],
+ "tau_r_d": 50.0,
+ "tau_r_range_d": [
+  30.0,
+  100.0
+ ],
+ "peak_heating_30hPa_mean_K_day": 0.42256822790081794,
+ "tau_eff_d": 6.507824816032926,
+ "exported_fraction": 0.8698435036793415,
+ "overshoot_radiative_over_observed": 6.776598157638352,
+ "sigma_bracket_rel": {
+  "1.4": -0.12953062083924216,
+  "1.8": 0.16135572262521825
+ },
+ "far_ir_tail_rel": {
+  "Im frozen at 24.5 um": -0.027039335379385392,
+  "Im ~ (24.5/lam)^2 far wing": -0.01689959688419312
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ },
+ "optics": "sulfate_volcanic: Palmer-Williams 75 wt % at 215 K"
+}

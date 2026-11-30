@@ -1,0 +1,32 @@
+{
+ "note": "longwave term of the chain over the model's OLR change, medians over the cases of the 2-D sweep on the model's own surface and clouds; 'change' = median over cases of the per-case relative change of the predicted longwave term",
+ "n_cases": 452,
+ "files": {
+  "transparent_above": "per_case_spectral_modelstate.csv",
+  "above_layer_masking": "per_case_spectral_lwabove_modelstate.csv",
+  "masking_and_16_bands": "per_case_spectral_lwabove_lwbands_modelstate.csv"
+ },
+ "closure_median": {
+  "transparent_above": 1.1732416213081733,
+  "above_layer_masking": 1.0983196094554128,
+  "masking_and_16_bands": 1.0551678742255368
+ },
+ "change_above_layer_masking": -0.06481526205703791,
+ "change_16_bands": -0.0399767845509339,
+ "closure_final_by_injection_band": {
+  "0-15": 1.0730217052746922,
+  "15-35": 1.0622822098012206,
+  "35-55": 1.0329083291756616,
+  "55-90": 1.025835950384525
+ },
+ "residual_final": 0.05516787422553682,
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

@@ -1,0 +1,932 @@
+{
+ "note": "operational scene, silica, monthly zonal; tau_c = solved optical depth of the Henyey-Greenstein cloud (g = 0.85), r_c = its spherical albedo (scattering form) or the solved Lambertian reflectance; ranges/medians within 60 deg over lit cells with cloud fraction > 1e-3; srf per unit tau449, W/m2",
+ "months": {
+  "M01": {
+   "lognormal": {
+    "srf_global": -26.64871833470986,
+    "srf_clear_global": -43.523349645383455,
+    "srf_cloudy_global": -19.5689802949387,
+    "r_cloud_range": [
+     0.21058661072179022,
+     0.4558391905963541
+    ],
+    "r_cloud_median": 0.3338946479553314,
+    "tau_cloud_range": [
+     2.242757406949505,
+     9.411065098434042
+    ],
+    "tau_cloud_median": 4.6246988665765665,
+    "sigma_median": 0.8437614440917969,
+    "sigma_range": [
+     0.3388080596923828,
+     1.2063617706298828
+    ],
+    "n_fallback": 14
+   },
+   "scattering": {
+    "srf_global": -26.08382436414776,
+    "srf_clear_global": -43.523349645383455,
+    "srf_cloudy_global": -18.72419996275944,
+    "r_cloud_range": [
+     0.21388264579666574,
+     0.4558878952251118
+    ],
+    "r_cloud_median": 0.3316449550560415,
+    "tau_cloud_range": [
+     1.9215719375881173,
+     6.823574898695969
+    ],
+    "tau_cloud_median": 3.814821112213166
+   },
+   "lambertian": {
+    "srf_global": -28.99467268815559,
+    "srf_clear_global": -43.523349645383455,
+    "srf_cloudy_global": -22.98032576897762,
+    "r_cloud_range": [
+     0.2040840916197066,
+     0.6981254383037505
+    ],
+    "r_cloud_median": 0.31920686490796474
+   },
+   "modis_tau": {
+    "srf_global": -27.04764537974729,
+    "srf_clear_global": -43.523349645383455,
+    "srf_cloudy_global": -17.13492353436317,
+    "r_cloud_range": [
+     0.2378004696695132,
+     0.5303626705659873
+    ],
+    "r_cloud_median": 0.3705547221566222,
+    "tau_cloud_range": [
+     2.242757406949505,
+     9.411065098434042
+    ],
+    "tau_cloud_median": 4.6246988665765665,
+    "f_solved_median": 0.6198273773051464,
+    "f_solved_range": [
+     0.3673992509436187,
+     0.8075682907226869
+    ]
+   }
+  },
+  "M02": {
+   "lognormal": {
+    "srf_global": -26.581360860721254,
+    "srf_clear_global": -42.81448338042373,
+    "srf_cloudy_global": -19.62721330708476,
+    "r_cloud_range": [
+     0.21341194240665629,
+     0.4412934917251698
+    ],
+    "r_cloud_median": 0.33791955421607406,
+    "tau_cloud_range": [
+     2.202494531978081,
+     9.212941532225125
+    ],
+    "tau_cloud_median": 4.656088509748882,
+    "sigma_median": 0.8510169982910156,
+    "sigma_range": [
+     0.4742145538330078,
+     1.1508235931396484
+    ],
+    "n_fallback": 19
+   },
+   "scattering": {
+    "srf_global": -25.997505204701685,
+    "srf_clear_global": -42.81448338042373,
+    "srf_cloudy_global": -18.784081586670414,
+    "r_cloud_range": [
+     0.2190181173016926,
+     0.4380457529176138
+    ],
+    "r_cloud_median": 0.33488267719637327,
+    "tau_cloud_range": [
+     1.9864123581710154,
+     6.302170446199797
+    ],
+    "tau_cloud_median": 3.8763959427903725
+   },
+   "lambertian": {
+    "srf_global": -28.894368840922418,
+    "srf_clear_global": -42.81448338042373,
+    "srf_cloudy_global": -22.85165619659194,
+    "r_cloud_range": [
+     0.187311430821419,
+     0.6029441182573918
+    ],
+    "r_cloud_median": 0.31635880000528227
+   },
+   "modis_tau": {
+    "srf_global": -26.998649148135893,
+    "srf_clear_global": -42.81448338042373,
+    "srf_cloudy_global": -17.186953284858614,
+    "r_cloud_range": [
+     0.23499718157316915,
+     0.5254172860141793
+    ],
+    "r_cloud_median": 0.3719330807471233,
+    "tau_cloud_range": [
+     2.202494531978081,
+     9.212941532225125
+    ],
+    "tau_cloud_median": 4.656088509748882,
+    "f_solved_median": 0.604432040841379,
+    "f_solved_range": [
+     0.36573175747946707,
+     0.7884001919956326
+    ]
+   }
+  },
+  "M03": {
+   "lognormal": {
+    "srf_global": -26.198972659570696,
+    "srf_clear_global": -41.993077081669426,
+    "srf_cloudy_global": -19.52282745340977,
+    "r_cloud_range": [
+     0.20837628494227545,
+     0.42247311781036484
+    ],
+    "r_cloud_median": 0.33292583893847305,
+    "tau_cloud_range": [
+     2.12725845667869,
+     9.509680719619409
+    ],
+    "tau_cloud_median": 4.563658677738672,
+    "sigma_median": 0.7812366485595703,
+    "sigma_range": [
+     0.4529399871826172,
+     1.0685749053955078
+    ],
+    "n_fallback": 37
+   },
+   "scattering": {
+    "srf_global": -25.626772308178264,
+    "srf_clear_global": -41.993077081669426,
+    "srf_cloudy_global": -18.737405676021606,
+    "r_cloud_range": [
+     0.21638783569182946,
+     0.4125354960749647
+    ],
+    "r_cloud_median": 0.33248319609503396,
+    "tau_cloud_range": [
+     1.9529336671754933,
+     5.614078445706803
+    ],
+    "tau_cloud_median": 3.8306553609523055
+   },
+   "lambertian": {
+    "srf_global": -28.65112094474794,
+    "srf_clear_global": -41.993077081669426,
+    "srf_cloudy_global": -22.724736697909304,
+    "r_cloud_range": [
+     0.165219394119149,
+     0.515363414104022
+    ],
+    "r_cloud_median": 0.31988099215932375
+   },
+   "modis_tau": {
+    "srf_global": -26.54588616180898,
+    "srf_clear_global": -41.993077081669426,
+    "srf_cloudy_global": -17.36993697743372,
+    "r_cloud_range": [
+     0.22961876815042545,
+     0.5327855514367666
+    ],
+    "r_cloud_median": 0.36786466991883765,
+    "tau_cloud_range": [
+     2.12725845667869,
+     9.509680719619409
+    ],
+    "tau_cloud_median": 4.563658677738672,
+    "f_solved_median": 0.6191815274126046,
+    "f_solved_range": [
+     0.3998914906354486,
+     0.7598809840959007
+    ]
+   }
+  },
+  "M04": {
+   "lognormal": {
+    "srf_global": -25.902539354807004,
+    "srf_clear_global": -41.40014441240613,
+    "srf_cloudy_global": -19.387589129029188,
+    "r_cloud_range": [
+     0.2111388585928761,
+     0.41636062798092677
+    ],
+    "r_cloud_median": 0.3253276192302202,
+    "tau_cloud_range": [
+     2.1591832453722737,
+     9.22666438768268
+    ],
+    "tau_cloud_median": 4.52835673817831,
+    "sigma_median": 0.6610908508300781,
+    "sigma_range": [
+     0.2318859100341797,
+     1.2763080596923828
+    ],
+    "n_fallback": 14
+   },
+   "scattering": {
+    "srf_global": -25.362567456267875,
+    "srf_clear_global": -41.40014441240613,
+    "srf_cloudy_global": -18.677324180657212,
+    "r_cloud_range": [
+     0.21936986076159953,
+     0.4180396855977084
+    ],
+    "r_cloud_median": 0.3285912844170308,
+    "tau_cloud_range": [
+     1.9909327039927975,
+     5.755888019838239
+    ],
+    "tau_cloud_median": 3.757621810548205
+   },
+   "lambertian": {
+    "srf_global": -28.653113676087276,
+    "srf_clear_global": -41.40014441240613,
+    "srf_cloudy_global": -22.959373155842336,
+    "r_cloud_range": [
+     0.15717838385396138,
+     0.5521276828898498
+    ],
+    "r_cloud_median": 0.3269950702459665
+   },
+   "modis_tau": {
+    "srf_global": -26.298350565057106,
+    "srf_clear_global": -41.40014441240613,
+    "srf_cloudy_global": -17.43078703038466,
+    "r_cloud_range": [
+     0.2319238512899169,
+     0.5257632362244974
+    ],
+    "r_cloud_median": 0.3662988765883072,
+    "tau_cloud_range": [
+     2.1591832453722737,
+     9.22666438768268
+    ],
+    "tau_cloud_median": 4.52835673817831,
+    "f_solved_median": 0.6383653802292898,
+    "f_solved_range": [
+     0.43304613422050986,
+     0.7659792439035831
+    ]
+   }
+  },
+  "M05": {
+   "lognormal": {
+    "srf_global": -25.729202319840486,
+    "srf_clear_global": -41.17600462714109,
+    "srf_cloudy_global": -19.042962401735878,
+    "r_cloud_range": [
+     0.2420446363919488,
+     0.4465409632333808
+    ],
+    "r_cloud_median": 0.3155846542113019,
+    "tau_cloud_range": [
+     2.5349218773717213,
+     8.171845609406768
+    ],
+    "tau_cloud_median": 4.7280474901256095,
+    "sigma_median": 0.725372314453125,
+    "sigma_range": [
+     0.0,
+     1.4068851470947266
+    ],
+    "n_fallback": 13
+   },
+   "scattering": {
+    "srf_global": -25.168969658594026,
+    "srf_clear_global": -41.17600462714109,
+    "srf_cloudy_global": -18.276417710444353,
+    "r_cloud_range": [
+     0.24621876909453758,
+     0.44812567359024374
+    ],
+    "r_cloud_median": 0.2972764503871397,
+    "tau_cloud_range": [
+     2.3681453535385795,
+     6.596755460748782
+    ],
+    "tau_cloud_median": 3.182190601999865
+   },
+   "lambertian": {
+    "srf_global": -28.681179311659083,
+    "srf_clear_global": -41.17600462714109,
+    "srf_cloudy_global": -22.857796366287545,
+    "r_cloud_range": [
+     0.183657091597679,
+     0.623162433169282
+    ],
+    "r_cloud_median": 0.331482364581716
+   },
+   "modis_tau": {
+    "srf_global": -26.209929238381648,
+    "srf_clear_global": -41.17600462714109,
+    "srf_cloudy_global": -17.00908550639245,
+    "r_cloud_range": [
+     0.256750071899869,
+     0.49764082995615155
+    ],
+    "r_cloud_median": 0.3750312839767132,
+    "tau_cloud_range": [
+     2.5349218773717213,
+     8.171845609406768
+    ],
+    "tau_cloud_median": 4.7280474901256095,
+    "f_solved_median": 0.6128218256084912,
+    "f_solved_range": [
+     0.4710029330884443,
+     0.8713004424690016
+    ]
+   }
+  },
+  "M06": {
+   "lognormal": {
+    "srf_global": -26.08015653622776,
+    "srf_clear_global": -41.915933898980846,
+    "srf_cloudy_global": -18.985526379372505,
+    "r_cloud_range": [
+     0.23774391323069177,
+     0.46111744031949736
+    ],
+    "r_cloud_median": 0.3080654412223066,
+    "tau_cloud_range": [
+     2.89864946579754,
+     8.327222673865396
+    ],
+    "tau_cloud_median": 4.793019717019833,
+    "sigma_median": 0.8238487243652344,
+    "sigma_range": [
+     0.0,
+     1.4540233612060547
+    ],
+    "n_fallback": 13
+   },
+   "scattering": {
+    "srf_global": -25.407299863443427,
+    "srf_clear_global": -41.915933898980846,
+    "srf_cloudy_global": -18.030038178497552,
+    "r_cloud_range": [
+     0.23929610015595032,
+     0.46418284467366094
+    ],
+    "r_cloud_median": 0.28550198570573937,
+    "tau_cloud_range": [
+     2.264538997665058,
+     7.072439679228636
+    ],
+    "tau_cloud_median": 2.979881404400439
+   },
+   "lambertian": {
+    "srf_global": -28.95731015543457,
+    "srf_clear_global": -41.915933898980846,
+    "srf_cloudy_global": -22.753246998033017,
+    "r_cloud_range": [
+     0.2129765022259107,
+     0.7196908329590133
+    ],
+    "r_cloud_median": 0.3397606326177629
+   },
+   "modis_tau": {
+    "srf_global": -26.546009631770463,
+    "srf_clear_global": -41.915933898980846,
+    "srf_cloudy_global": -16.461794392660256,
+    "r_cloud_range": [
+     0.28054789571179434,
+     0.502002315717191
+    ],
+    "r_cloud_median": 0.37779278557955986,
+    "tau_cloud_range": [
+     2.89864946579754,
+     8.327222673865396
+    ],
+    "tau_cloud_median": 4.793019717019833,
+    "f_solved_median": 0.5799243099908635,
+    "f_solved_range": [
+     0.45010628643045847,
+     0.9201132795710247
+    ]
+   }
+  },
+  "M07": {
+   "lognormal": {
+    "srf_global": -26.489340395998898,
+    "srf_clear_global": -42.71318206815988,
+    "srf_cloudy_global": -19.222227000876856,
+    "r_cloud_range": [
+     0.25640425751032997,
+     0.4471542265662396
+    ],
+    "r_cloud_median": 0.313007334101077,
+    "tau_cloud_range": [
+     3.2635007303735613,
+     8.342458012804792
+    ],
+    "tau_cloud_median": 4.605996360973107,
+    "sigma_median": 0.8859958648681641,
+    "sigma_range": [
+     0.0,
+     1.4297046661376953
+    ],
+    "n_fallback": 12
+   },
+   "scattering": {
+    "srf_global": -25.78323796031417,
+    "srf_clear_global": -42.71318206815988,
+    "srf_cloudy_global": -18.21928124208237,
+    "r_cloud_range": [
+     0.2606016128117184,
+     0.4509482294380959
+    ],
+    "r_cloud_median": 0.30235841092699806,
+    "tau_cloud_range": [
+     2.593398128555528,
+     6.67955535632786
+    ],
+    "tau_cloud_median": 3.2737155160165603
+   },
+   "lambertian": {
+    "srf_global": -29.410364280192848,
+    "srf_clear_global": -42.71318206815988,
+    "srf_cloudy_global": -23.028596808222826,
+    "r_cloud_range": [
+     0.23321022678273035,
+     0.6726499265058101
+    ],
+    "r_cloud_median": 0.31985284588010476
+   },
+   "modis_tau": {
+    "srf_global": -27.02288392385726,
+    "srf_clear_global": -42.71318206815988,
+    "srf_cloudy_global": -16.419960581196676,
+    "r_cloud_range": [
+     0.30179905984600125,
+     0.5024255872765767
+    ],
+    "r_cloud_median": 0.3697458364196272,
+    "tau_cloud_range": [
+     3.2635007303735613,
+     8.342458012804792
+    ],
+    "tau_cloud_median": 4.605996360973107,
+    "f_solved_median": 0.5703474125153193,
+    "f_solved_range": [
+     0.44573658545940953,
+     0.9034257113186456
+    ]
+   }
+  },
+  "M08": {
+   "lognormal": {
+    "srf_global": -26.577861924186482,
+    "srf_clear_global": -43.05130128151151,
+    "srf_cloudy_global": -19.352012930871325,
+    "r_cloud_range": [
+     0.27267181136137086,
+     0.43164151368291065
+    ],
+    "r_cloud_median": 0.3166060246658592,
+    "tau_cloud_range": [
+     3.4569719928174263,
+     8.496051689814601
+    ],
+    "tau_cloud_median": 4.515096097829298,
+    "sigma_median": 0.8210906982421875,
+    "sigma_range": [
+     0.5651721954345703,
+     1.3509578704833984
+    ],
+    "n_fallback": 14
+   },
+   "scattering": {
+    "srf_global": -25.903847969218543,
+    "srf_clear_global": -43.05130128151151,
+    "srf_cloudy_global": -18.420209499098835,
+    "r_cloud_range": [
+     0.2799652346747479,
+     0.43285807503587154
+    ],
+    "r_cloud_median": 0.31312977308056944,
+    "tau_cloud_range": [
+     2.889242595956698,
+     6.155725894222522
+    ],
+    "tau_cloud_median": 3.4764600723374053
+   },
+   "lambertian": {
+    "srf_global": -29.496789990144205,
+    "srf_clear_global": -43.05130128151151,
+    "srf_cloudy_global": -23.041676376912715,
+    "r_cloud_range": [
+     0.233979316071318,
+     0.6032607427408132
+    ],
+    "r_cloud_median": 0.3040839250564295
+   },
+   "modis_tau": {
+    "srf_global": -27.12843334410847,
+    "srf_clear_global": -43.05130128151151,
+    "srf_cloudy_global": -16.670408288921738,
+    "r_cloud_range": [
+     0.3121225737256917,
+     0.5066500925736498
+    ],
+    "r_cloud_median": 0.36571610820849987,
+    "tau_cloud_range": [
+     3.4569719928174263,
+     8.496051689814601
+    ],
+    "tau_cloud_median": 4.515096097829298,
+    "f_solved_median": 0.5653667843345878,
+    "f_solved_range": [
+     0.42195298349827187,
+     0.8244468799756093
+    ]
+   }
+  },
+  "M09": {
+   "lognormal": {
+    "srf_global": -26.430060314832513,
+    "srf_clear_global": -42.747908225402924,
+    "srf_cloudy_global": -19.32926841268591,
+    "r_cloud_range": [
+     0.28327732011532397,
+     0.41957604713915764
+    ],
+    "r_cloud_median": 0.3305603946049334,
+    "tau_cloud_range": [
+     3.2862884953304374,
+     8.454372549196504
+    ],
+    "tau_cloud_median": 4.575697505953973,
+    "sigma_median": 0.8034839630126953,
+    "sigma_range": [
+     0.5394687652587891,
+     1.0940608978271484
+    ],
+    "n_fallback": 33
+   },
+   "scattering": {
+    "srf_global": -25.843446337975045,
+    "srf_clear_global": -42.747908225402924,
+    "srf_cloudy_global": -18.50971251818814,
+    "r_cloud_range": [
+     0.28921918115264583,
+     0.41446069963186016
+    ],
+    "r_cloud_median": 0.33296907985038665,
+    "tau_cloud_range": [
+     3.0423191630151867,
+     5.663277493637659
+    ],
+    "tau_cloud_median": 3.839888255248146
+   },
+   "lambertian": {
+    "srf_global": -29.094320269181253,
+    "srf_clear_global": -42.747908225402924,
+    "srf_cloudy_global": -22.683323735331577,
+    "r_cloud_range": [
+     0.23038926732827353,
+     0.5626810485724945
+    ],
+    "r_cloud_median": 0.30656800920966815
+   },
+   "modis_tau": {
+    "srf_global": -26.788161053237378,
+    "srf_clear_global": -42.747908225402924,
+    "srf_cloudy_global": -16.96557190343245,
+    "r_cloud_range": [
+     0.30304634870366337,
+     0.5055113299971172
+    ],
+    "r_cloud_median": 0.36841218885758964,
+    "tau_cloud_range": [
+     3.2862884953304374,
+     8.454372549196504
+    ],
+    "tau_cloud_median": 4.575697505953973,
+    "f_solved_median": 0.5605395713356283,
+    "f_solved_range": [
+     0.4089543277467261,
+     0.8159886850195812
+    ]
+   }
+  },
+  "M10": {
+   "lognormal": {
+    "srf_global": -26.134264378259353,
+    "srf_clear_global": -42.607272437643715,
+    "srf_cloudy_global": -19.15754020669021,
+    "r_cloud_range": [
+     0.26015526660438465,
+     0.45317274293971954
+    ],
+    "r_cloud_median": 0.3344910755617473,
+    "tau_cloud_range": [
+     2.844447064939569,
+     8.495242807065582
+    ],
+    "tau_cloud_median": 4.569878469927701,
+    "sigma_median": 0.8188190460205078,
+    "sigma_range": [
+     0.3719615936279297,
+     1.1672229766845703
+    ],
+    "n_fallback": 35
+   },
+   "scattering": {
+    "srf_global": -25.61045298294861,
+    "srf_clear_global": -42.607272437643715,
+    "srf_cloudy_global": -18.401670178885603,
+    "r_cloud_range": [
+     0.2641973520254425,
+     0.45365557346039576
+    ],
+    "r_cloud_median": 0.33786262735011835,
+    "tau_cloud_range": [
+     2.645946554363409,
+     6.758109332032895
+    ],
+    "tau_cloud_median": 3.9340742375898072
+   },
+   "lambertian": {
+    "srf_global": -28.564962389937616,
+    "srf_clear_global": -42.607272437643715,
+    "srf_cloudy_global": -22.389382998062302,
+    "r_cloud_range": [
+     0.22641516339027473,
+     0.5643901028629719
+    ],
+    "r_cloud_median": 0.32184975874146404
+   },
+   "modis_tau": {
+    "srf_global": -26.513722654944566,
+    "srf_clear_global": -42.607272437643715,
+    "srf_cloudy_global": -16.96121285637516,
+    "r_cloud_range": [
+     0.27716431775965755,
+     0.5066280453841903
+    ],
+    "r_cloud_median": 0.36815491246706533,
+    "tau_cloud_range": [
+     2.844447064939569,
+     8.495242807065582
+    ],
+    "tau_cloud_median": 4.569878469927701,
+    "f_solved_median": 0.5806971498841895,
+    "f_solved_range": [
+     0.38872682847896084,
+     0.8662631300081794
+    ]
+   }
+  },
+  "M11": {
+   "lognormal": {
+    "srf_global": -26.128220033767253,
+    "srf_clear_global": -42.73900303806924,
+    "srf_cloudy_global": -19.22906679655069,
+    "r_cloud_range": [
+     0.2287058203383813,
+     0.4659473292392773
+    ],
+    "r_cloud_median": 0.3311334775286854,
+    "tau_cloud_range": [
+     2.4399772830730138,
+     10.099081394845774
+    ],
+    "tau_cloud_median": 4.635657498636121,
+    "sigma_median": 0.8160438537597656,
+    "sigma_range": [
+     0.3416461944580078,
+     1.2159175872802734
+    ],
+    "n_fallback": 18
+   },
+   "scattering": {
+    "srf_global": -25.60644681337849,
+    "srf_clear_global": -42.73900303806924,
+    "srf_cloudy_global": -18.447724627562426,
+    "r_cloud_range": [
+     0.23189574652347175,
+     0.46701565787860233
+    ],
+    "r_cloud_median": 0.33335475979221396,
+    "tau_cloud_range": [
+     2.1587911311575048,
+     7.159492381307415
+    ],
+    "tau_cloud_median": 3.847213787644653
+   },
+   "lambertian": {
+    "srf_global": -28.421880697161175,
+    "srf_clear_global": -42.73900303806924,
+    "srf_cloudy_global": -22.51811724764424,
+    "r_cloud_range": [
+     0.21837930580185455,
+     0.6789236053222976
+    ],
+    "r_cloud_median": 0.32313225340027213
+   },
+   "modis_tau": {
+    "srf_global": -26.529015816816397,
+    "srf_clear_global": -42.73900303806924,
+    "srf_cloudy_global": -16.937272498228182,
+    "r_cloud_range": [
+     0.25084281102806866,
+     0.546762486917848
+    ],
+    "r_cloud_median": 0.3710440913976788,
+    "tau_cloud_range": [
+     2.4399772830730138,
+     10.099081394845774
+    ],
+    "tau_cloud_median": 4.635657498636121,
+    "f_solved_median": 0.6068638929639093,
+    "f_solved_range": [
+     0.38809568329800437,
+     0.8752465797379738
+    ]
+   }
+  },
+  "M12": {
+   "lognormal": {
+    "srf_global": -26.361047258328746,
+    "srf_clear_global": -43.31065598409068,
+    "srf_cloudy_global": -19.407593703081712,
+    "r_cloud_range": [
+     0.2142488304058876,
+     0.5287150124017329
+    ],
+    "r_cloud_median": 0.3322936100308669,
+    "tau_cloud_range": [
+     2.317571301259359,
+     9.589392650515643
+    ],
+    "tau_cloud_median": 4.743872593272139,
+    "sigma_median": 0.7990608215332031,
+    "sigma_range": [
+     0.0,
+     1.163595199584961
+    ],
+    "n_fallback": 12
+   },
+   "scattering": {
+    "srf_global": -25.812784395734724,
+    "srf_clear_global": -43.31065598409068,
+    "srf_cloudy_global": -18.57540630408247,
+    "r_cloud_range": [
+     0.2164089887220231,
+     0.5287150124017329
+    ],
+    "r_cloud_median": 0.32943454743864764,
+    "tau_cloud_range": [
+     1.9532006432278337,
+     9.344587272887539
+    ],
+    "tau_cloud_median": 3.7733341882586187
+   },
+   "lambertian": {
+    "srf_global": -28.706771393439126,
+    "srf_clear_global": -43.31065598409068,
+    "srf_cloudy_global": -22.84119039471817,
+    "r_cloud_range": [
+     0.21586268869869857,
+     0.7586876119787029
+    ],
+    "r_cloud_median": 0.3239826928068579
+   },
+   "modis_tau": {
+    "srf_global": -26.76457406429242,
+    "srf_clear_global": -43.31065598409068,
+    "srf_cloudy_global": -17.0041571632445,
+    "r_cloud_range": [
+     0.24287823392246424,
+     0.5347256965718645
+    ],
+    "r_cloud_median": 0.37570113507848946,
+    "tau_cloud_range": [
+     2.317571301259359,
+     9.589392650515643
+    ],
+    "tau_cloud_median": 4.743872593272139,
+    "f_solved_median": 0.6222670817569127,
+    "f_solved_range": [
+     0.3809519772478666,
+     0.8393132830104211
+    ]
+   }
+  }
+ },
+ "forms": {
+  "lognormal": {
+   "srf_global_annual": -26.271812030937525,
+   "srf_clear_state_global_annual": -42.49935967340688,
+   "srf_cloudy_state_global_annual": -19.31940066802729,
+   "cloudy_over_clear": 0.454580982313388,
+   "r_cloud_range": [
+    0.20837628494227545,
+    0.5287150124017329
+   ],
+   "r_cloud_median": 0.3238229370644938,
+   "cloud_fraction_median": 0.6825887668463919,
+   "sigma_median": 0.80548095703125,
+   "sigma_p10_p90": [
+    0.5063678741455078,
+    1.1118312835693362
+   ],
+   "sigma_range": [
+    0.0,
+    1.4540233612060547
+   ],
+   "n_fallback_single_tau": 234,
+   "tau_cloud_range": [
+    2.12725845667869,
+    10.099081394845774
+   ],
+   "tau_cloud_median": 4.623927858409058,
+   "tau_cloud_p10_p90": [
+    3.219981975857436,
+    7.934789653711745
+   ]
+  },
+  "scattering": {
+   "srf_global_annual": -25.68392960957522,
+   "srf_clear_state_global_annual": -42.49935967340688,
+   "srf_cloudy_state_global_annual": -18.483622638745864,
+   "cloudy_over_clear": 0.4349153206256804,
+   "r_cloud_range": [
+    0.21388264579666574,
+    0.5287150124017329
+   ],
+   "r_cloud_median": 0.325302343603082,
+   "cloud_fraction_median": 0.6825887668463919,
+   "tau_cloud_range": [
+    1.9215719375881173,
+    9.344587272887539
+   ],
+   "tau_cloud_median": 3.6969782210061757,
+   "tau_cloud_p10_p90": [
+    2.6867952764088994,
+    5.756013796087186
+   ]
+  },
+  "lambertian": {
+   "srf_global_annual": -28.877237886421923,
+   "srf_clear_state_global_annual": -42.49935967340688,
+   "srf_cloudy_state_global_annual": -22.802451895377796,
+   "cloudy_over_clear": 0.5365363636206965,
+   "r_cloud_range": [
+    0.15717838385396138,
+    0.7586876119787029
+   ],
+   "r_cloud_median": 0.32215108365119705,
+   "cloud_fraction_median": 0.6825887668463919
+  },
+  "modis_tau": {
+   "srf_global_annual": -26.699438415179824,
+   "srf_clear_state_global_annual": -42.49935967340688,
+   "srf_cloudy_state_global_annual": -16.962672001457634,
+   "cloudy_over_clear": 0.3991277076127734,
+   "r_cloud_range": [
+    0.22961876815042545,
+    0.546762486917848
+   ],
+   "r_cloud_median": 0.3705319064264082,
+   "cloud_fraction_median": 0.6054640049218103,
+   "tau_cloud_range": [
+    2.12725845667869,
+    10.099081394845774
+   ],
+   "tau_cloud_median": 4.623927858409058,
+   "tau_cloud_p10_p90": [
+    3.219981975857436,
+    7.932559652848442
+   ]
+  }
+ },
+ "scattering_over_lambertian": 0.8894178075684933,
+ "modis_tau_over_scattering": 1.0395386851249588,
+ "lognormal_over_single": 1.022889115112009,
+ "lognormal_over_lambertian": 0.9097757941485993,
+ "modis_cloud_tau_climatology": {
+  "zonal_range_le60": [
+   2.12725845667869,
+   10.099081394845774
+  ],
+  "median": 4.623927858409058,
+  "p10_p90": [
+   3.219981975857436,
+   7.932559652848442
+  ]
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

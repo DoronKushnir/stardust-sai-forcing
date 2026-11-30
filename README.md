@@ -1,0 +1,122 @@
+# stardust-sai-forcing
+
+Code, records and reproduction scripts for
+
+> Kushnir, D. et al. (2026), *A dedicated solar-occultation satellite for monitoring stratospheric aerosol
+> injection, Part 2: from measured extinction to radiative forcing and stratospheric heating*, Atmos. Chem.
+> Phys. (in preparation).
+
+Part 1 (the satellite design and its detection thresholds) is in the companion repository
+`stardust-sai-monitor`.
+
+The paper converts the extinction that a solar-occultation instrument measures into the top-of-atmosphere
+forcing and the stratospheric heating of an injected aerosol layer, and validates the conversion against
+MODTRAN and against a two-dimensional model sweep. Every number, table and figure of the paper traces to a
+script in `scripts/` and to a stored record. This repository ships the scripts, the records, and a driver
+that reruns the steps and compares the result with the records.
+
+## What can be regenerated here
+
+Not every step can be rerun from public material. The repository separates three cases.
+
+| Case | Records | How they are obtained here |
+|---|---|---|
+| Steps that need nothing outside this repository (joins, error budget, tables, four figures) | `records/reference/` | rerun by `python reproduce.py` in seconds and compared |
+| The particle calculation and the multi-channel conditioning | `records/reference/` | rerun by `python reproduce.py --tier particle` (about 10 min); needs one solar spectrum file (see below) |
+| The scene, geometry, longwave and heating chain | `records/reference/` | rerun by `python reproduce.py --tier full` after the external data are in place (CERES, surface reflectivity, AIRS, HITRAN; about a day of computing) |
+| The model sweep, the runs of the model group's radiation code, the MODTRAN comparisons, the AIRS and EPIC reductions | `records/shipped/` | not regenerated: the derived records are shipped |
+
+`data/PROVENANCE.md` lists every input: what is shipped, what must be downloaded and from where, and which
+records are shipped because their inputs are not public.
+
+MODTRAN is licensed software. This repository contains no MODTRAN code, input deck, data file or raw output,
+only our derived records of the comparisons (`records/shipped/outputs/paper2/modtran_*.json`,
+`fig3_*.json`, `lederer_fig3.json`) and one transmittance table computed with it
+(`CSVFiles/gas_transmittance_modtran6.npz`). The solar spectrum of the paper is a file of the MODTRAN
+distribution and is not shipped (`data/PROVENANCE.md`). The model output and the code of the model group are
+not shipped either.
+
+## Install
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Python 3.10 or later. Run everything from the repository root.
+
+## Reproduce
+
+```bash
+python reproduce.py                  # joins, budget, tables, figures from the records (seconds)
+python reproduce.py --tier particle  # + particle factors and channel conditioning (about 10 min)
+python reproduce.py --tier full      # + scene, geometry, longwave, heating (external data, about a day)
+python reproduce.py --list           # the steps of each tier and what they write
+pytest -q                            # the manuscript tables against the records
+```
+
+The driver copies `records/shipped/` and `records/reference/` into `outputs/`, reruns the steps of the tier,
+and compares every regenerated record with `records/reference/` (`tools/compare_records.py`, relative
+tolerance 1e-6). It then checks that the numbers of the four manuscript tables (`manuscript_tables/`) follow
+from the records (`scripts/paper2_tables.py`). Logs go to `logs/`, figures to `figures/`; the figures of the
+paper are in `records/reference/figures/` for comparison.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `scripts/` | the analysis scripts of the paper; `paper2_config.py` holds the configuration (anchor channel 448 nm, color ratio 448/1544 nm, optics conventions of Part 1) |
+| `sage3/` | the forward-model package shared with Part 1 (Mie optics, materials, atmosphere, trace gases) |
+| `CSVFiles/`, `external/`, `GloSSAC/` | shipped input data (optical constants, digitized curves, gas tables, the GloSSAC subset) |
+| `records/shipped/` | records of the steps that are not regenerated here |
+| `records/reference/` | records, generated tables and figures of the paper for every other step |
+| `manuscript_tables/` | the four tables of the manuscript |
+| `reproduce.py`, `tools/compare_records.py` | the driver and the record comparison |
+| `data/PROVENANCE.md` | sources and licenses of all data |
+| `external_data/` | external data placed by the user (not tracked) |
+
+The directory names of the inputs are those of the working repository of the paper, so that the scripts run
+unchanged.
+
+## Script behind each result
+
+| Result | Script | Record |
+|---|---|---|
+| Particle factor, color ratio, master curve, sulfate partition (with the particle-factor and master-fit tables) | `paper2_block_a_calibrated.py`, `paper2_srf_master_full.py`, `paper2_master_curves_figure.py` | `block_a_calibrated.json`, `srf_master_full.json` |
+| One ratio against three channels | `analyze_multiband_conditioning.py` | `multiband_conditioning.json` |
+| Spectral scene and geometry | `analyze_spectral_scene_correction.py`, `analyze_srf_geometry.py`, `analyze_srf_maps.py`, `paper2_cloud_state_average.py`, `paper2_cloud_tau_stats.py`, `paper2_gas_product_test.py`, `paper2_above_layer_rayleigh.py`, `paper2_geometry_audit.py`, `paper2_scene_verification.py`, `paper2_epic_band_test.py` | `spectral_scene*.json`, `srf_geometry.json`, `srf_maps.json`, and the records named after the scripts |
+| Longwave factor | `analyze_srf_lw.py`, `analyze_lw_above_layer.py`, `paper2_airs_lw_scene.py`, `derive_diffusivity.py` | `srf_lw.json`, `lw_above_layer.json`, `airs_lw_scene.json`, `diffusivity.json` |
+| Validation against MODTRAN | `paper2_modtran_fixed_angle.py`, `paper2_modtran_cloudy_compare.py`, `paper2_modtran_latitude_cloudy.py`, `paper2_fig3_decomposition.py`, `paper2_fig3_spectral_bands.py`, `reproduce_lederer_fig3.py`, `paper2_column_adding.py` and the figure scripts | `modtran_*.json`, `fig3_*.json`, `lederer_fig3.json`, `rrtmg_column_*.json` |
+| Validation against the model sweep (with the validation table) | `validate_srf_model.py`, `validate_srf_model_seasons.py`, `paper2_model_scenario_compare.py`, `paper2_model_cases_compare.py`, `paper2_sweep_lw_steps.py` | `validate_srf_model_*.json`, `model_*.json`, `sweep_lw_steps.json` |
+| Heating | `analyze_q_profile.py`, `analyze_q_maps.py`, `validate_q_lbl.py`, `validate_q_pinatubo.py`, `validate_q_rrtmg.py` | `q_profile.json`, `q_maps.json`, `validate_q_*.json` |
+| Error budget (with the budget table) | `paper2_error_budget.py` | `error_budget.json` |
+| Part-1 numbers quoted in the paper | `paper2_part1_numbers.py`, `paper2_optics_consistency.py` | `part1_numbers.json`, `optics_consistency.json` |
+| The four tables | `paper2_tables.py` | `outputs/paper2/tables/*.tex` |
+
+## Status of the regeneration test
+
+State of this snapshot (30 November 2026), tested on macOS with Python 3.14, numpy 2.5, scipy 1.18,
+miepython 3.3:
+
+- `python reproduce.py` (no external data): all steps run; the 44 compared records and generated tables agree
+  with the reference to the tolerance; the four manuscript tables pass.
+- `python reproduce.py --tier particle` (from empty caches, with the solar spectrum file in place): the particle
+  record, the master-curve record and the multi-channel conditioning record are regenerated. They agree with
+  the reference except for one block of the particle record, the sulfate partition at the deployment burden,
+  which depends on the forcing per teragram of the geometry record. The reference copy of that block predates
+  the final geometry record; it will be refreshed with the next update of the records.
+- Steps of tier `full` tested one at a time with the external data in place, from empty caches: the heating
+  profile, the heating map, the Pinatubo test (on the shipped GloSSAC subset), the geometry audit and the
+  column-test figure regenerate their records to the tolerance.
+- Not rerun in this repository: the remaining steps of tier `full` (spectral scene 50 min, geometry 20 min,
+  gas product test 15 min, line-by-line validation, cloud statistics, per-cell maps 7 h, master curve 13 h on
+  one core). They ran in the working repository of the paper with the same scripts; their records are the
+  reference copies. `fetch/fetch_hitran.py` has not been exercised here.
+- The scripts that drive MODTRAN and the model group's code are included where they are ours
+  (`paper2_modtran_*.py`, `paper2_rrtmg_column_test.py`); they need the licensed software or the model data and
+  were not run here. The three drivers of the model group's own radiation code are not included.
+
+## License
+
+Code: MIT (`LICENSE`). Derived data and figures: CC BY 4.0 (`data/LICENSE`); third-party sources keep their
+own terms (`data/PROVENANCE.md`).

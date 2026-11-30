@@ -1,0 +1,51 @@
+quantity,value,unit
+mass closure of the 1-Tg layer (global_mass_kg / 1e9),1.0000000000000002,Tg
+mean particle mass,0.24627176180886085,pg
+particles per Tg,4.060554862867839e+24,
+kappa = N0/n_air (paper 1: 4.9e-19),5.043428707236359e-19,per Tg
+N0(20 km) per Tg (paper 1: 8.9e5 m^-3),932344.8347053552,m^-3
+N0(20 km) per Tg,0.9323448347053552,cm^-3
+ratio to the paper-1 quoted N0,1.0475784659610732,
+number density at 20 km,0.09323448347053553,cm^-3
+one particle per,10.725645306074178,cm^3
+column mass (0.1 Tg / 4 pi R^2),0.19605364715087692,mg m^-2
+limb chord through a 1-km shell,225.76093550479453,km
+"mass concentration at 20 km, 0.1 Tg",22.9610205056279,ng m^-3
+"silica mass inside a chord x chord x 1 km box, 0.1 Tg",1170.2772931308425,kg
+peak density of the 10-Tg shell (Notes: ~15 cm^-3),14.957468400417694,cm^-3
+same per Tg,1.4957468400417695,cm^-3 / Tg
+ratio to the 16-24 km layer's N0(20 km) per Tg,1.604285007396929,
+conc_1D(20 km) per kg total (pulsed-script definition),2.3121137297251284e-19,m^-3 per kg
+"  x mean particle mass -> N0 per Tg, consistency with [1]",1.006973417909894,
+"Notes convention: M_min^1D(B+, elevated) at 17 km",0.13851704547008956,Tg
+  rho_det at 17 km (Notes 06b2 quotes 32 ng m^-3 at ~17 km),32.02671626323539,ng m^-3
+  rho_det at 17 km in particles,0.13004623846436897,cm^-3
+"Notes convention: M_min^1D(B+, elevated) at 20 km",0.12845574584795152,Tg
+  rho_det at 20 km (Notes 06b2 quotes 32 ng m^-3 at ~17 km),29.70042936371304,ng m^-3
+  rho_det at 20 km in particles,0.12060022288208773,cm^-3
+paper-1 baseline 0.101 Tg: rho_det,23.352348670223797,ng m^-3
+paper-1 baseline 0.101 Tg: rho_det in particles,0.09482349295226254,cm^-3
+paper-1 baseline: mass in a chord x chord x 1 km box at threshold,1190.2225070239663,kg
+equatorial-injection enhancement f at 20 km (Notes: 9.2),9.178024157949563,
+M_min(core) = M_min^1D(20 km) / f  (Notes: 0.014 Tg),0.013996013045649845,Tg
+  WRONG conversion: M_min(core) x N0_1D(20 km) per Tg (no f),0.0130491104695804,cm^-3
+  RIGHT conversion: M_min(core) x f x N0_1D(20 km) per Tg,0.11976505112956148,cm^-3
+  ratio of the two = f,9.178024157949563,
+  Notes Sec. 06c2 'threshold ~0.01 cm^-3' / wrong conversion,0.7663357608406817,
+"archived +-41 field: best-bin M_min (B+, elevated; paper 1 band: 0.026 Tg)",0.03330379103088073,Tg
+  at lat / z,41.000000000000014,deg / 20.5 km
+  local density there at the threshold mass,0.11815629955728864,cm^-3
+lofting at the 0.01 cm^-3 quoted in the Notes,3.3000000000000003,mm/day
+lofting at the corrected ~0.1 cm^-3 threshold,31.291752674246645,mm/day
+  over 180 d,5.632515481364396,m
+"T, p at 20 km (US standard)",216.65,"K, 5530 Pa"
+air mean free path at 20 km,0.8816043751180201,um
+Knudsen number at r_med,3.2895685638732104,
+Brownian kernel at r_med (monodisperse),2.6609546299457297e-09,cm^3/s
+PSD-averaged Brownian kernel,2.9361050202586667e-09,cm^3/s
+"number density at the 0.1-Tg threshold, 20 km (item 2)",0.09323448347053553,cm^-3
+  self-coagulation halving time 2/(K N) at the threshold,231.51432797936056,yr
+  same at the paper-1 local threshold density (item 4),227.63471491237448,yr
+  mass fraction coagulated in 1 yr at the threshold (~K N t / 2),0.004319387092487639,
+density for which the halving time is 1 yr,21.58511878518383,cm^-3
+  equivalent 16-24 km layer mass (per item 1's N0),23.151432797936057,Tg

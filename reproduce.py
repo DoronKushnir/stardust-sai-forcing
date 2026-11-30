@@ -1,0 +1,123 @@
+#!/usr/bin/env python
+"""reproduce.py -- regenerate the records, tables and figures of the paper and compare them with the reference.
+
+    python reproduce.py                 # tier 'joins': no external data (seconds)
+    python reproduce.py --tier particle # + the particle calculation and the three-channel conditioning
+                                        #   (needs the solar spectrum file, see data/PROVENANCE.md; ~10 min)
+    python reproduce.py --tier full     # + every step that needs CERES, the surface LER climatology, AIRS, HITRAN
+                                        #   (see data/PROVENANCE.md; about a day of computing)
+    python reproduce.py --list          # print the step table
+    python reproduce.py --no-seed ...   # do not copy the reference records into outputs/ first
+
+How it works.  The scripts read and write under outputs/ and figures/, exactly as in the working repository of
+the paper.  This driver first seeds outputs/ with
+  records/shipped/    the records of the steps that cannot be rerun from public material (the two-dimensional
+                      model sweep and the runs made with the model group's code, the MODTRAN comparisons, the
+                      AIRS and EPIC reductions, the check against the Part-1 code), and
+  records/reference/  the records of every other step as used in the paper,
+then reruns the steps of the chosen tier, and finally compares every regenerated record with
+records/reference/ (tools/compare_records.py) and checks the manuscript tables against the records
+(scripts/paper2_tables.py --check).  In tier 'full' the reference records of the rerun steps are overwritten by
+the rerun, so the comparison is a true regeneration test; in the lower tiers the records of the slower steps
+are the seeded reference copies.
+"""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PY = sys.executable
+W = "scripts/paper2_make_figures.py"       # figure wrapper: journal style, figure written to figures/
+
+# (tier, command, environment, what it writes)
+STEPS = [
+    ("particle", ["scripts/paper2_block_a_calibrated.py"], {}, "block_a_calibrated.json; Figs. ext2alb_details, ext2alb_master"),
+    ("full", ["scripts/analyze_spectral_scene_correction.py"], {}, "spectral_scene.json (about 50 min)"),
+    ("full", [W, "scripts/analyze_srf_lw.py"], {}, "srf_lw.json; Fig. srf_lw"),
+    ("full", [W, "scripts/analyze_lw_above_layer.py"], {}, "lw_above_layer.json; Fig. lw_above_layer"),
+    ("full", [W, "scripts/validate_q_lbl.py"], {}, "validate_q_lbl.json; Fig. validate_q_lbl"),
+    ("full", [W, "scripts/analyze_srf_geometry.py"], {}, "srf_geometry.json; Figs. srf_geometry, srf_scene_factors (about 20 min)"),
+    ("full", [W, "scripts/analyze_q_profile.py"], {}, "q_profile.json; Fig. q_profile"),
+    ("full", [W, "scripts/analyze_q_maps.py"], {}, "q_maps.json; Fig. q_maps"),
+    ("full", [W, "scripts/validate_q_pinatubo.py"], {}, "validate_q_pinatubo.json; Fig. validate_q_pinatubo"),
+    ("full", [W, "scripts/validate_q_pinatubo.py"], {"Q_SCENE": "piecewise"}, "validate_q_pinatubo_piecewise.json"),
+    ("full", ["scripts/paper2_cloud_state_average.py"], {}, "cloud_state_average.json"),
+    ("full", ["scripts/paper2_cloud_tau_stats.py"], {}, "cloud_tau_stats.json"),
+    ("full", ["scripts/paper2_gas_product_test.py"], {}, "gas_product_test.json (about 15 min)"),
+    ("full", ["scripts/paper2_above_layer_rayleigh.py"], {}, "above_layer_rayleigh.json"),
+    ("full", [W, "scripts/analyze_srf_maps.py", "--recompute"], {}, "srf_maps.json, srf_maps_cache.npz; Fig. srf_maps (about 7 h)"),
+    ("full", [W, "scripts/paper2_srf_master_full.py", "--recompute"], {}, "srf_master_full.json (about 13 h on one core; --points-worker i/n runs it in parallel)"),
+    ("full", [W, "scripts/paper2_column_test_figure.py"], {}, "Fig. column_test"),
+    ("full", ["scripts/paper2_geometry_audit.py"], {}, "geometry_audit.json"),
+    ("particle!", ["scripts/paper2_srf_master_full.py"], {}, "srf_master_full.json from the cached points (srf_master_full_points.json)"),
+    ("particle", ["scripts/analyze_multiband_conditioning.py"], {}, "multiband_conditioning.json"),
+    ("joins", ["scripts/paper2_master_curves_figure.py"], {}, "Fig. master_curves"),
+    ("joins", ["scripts/validate_q_rrtmg.py"], {}, "validate_q_rrtmg.json"),
+    ("joins", ["scripts/paper2_model_cases_compare.py"], {}, "model_cases_compare.json"),
+    ("joins", [W, "scripts/paper2_modtran_cloudy_figure.py"], {}, "Fig. modtran_cloudy"),
+    ("joins", [W, "scripts/paper2_modtran_fixed_angle_figure.py"], {}, "Fig. modtran_fixed_angle"),
+    ("joins", ["scripts/paper2_fig3_decomposition.py"], {}, "fig3_decomposition.json"),
+    ("joins", ["scripts/paper2_part1_numbers.py"], {}, "part1_numbers.json"),
+    ("joins", ["scripts/paper2_sweep_lw_steps.py"], {}, "sweep_lw_steps.json"),
+    ("joins", ["scripts/derive_diffusivity.py"], {}, "diffusivity.json"),
+    ("joins", ["scripts/paper2_error_budget.py"], {}, "error_budget.json"),
+    ("joins", ["scripts/paper2_tables.py"], {}, "outputs/paper2/tables/*.tex and the manuscript-table check"),
+]
+ORDER = {"joins": 0, "particle": 1, "full": 2}
+
+
+def seed() -> None:
+    for sub in ("shipped", "reference"):
+        src = ROOT / "records" / sub / "outputs"
+        for p in src.rglob("*"):
+            if p.is_file():
+                d = ROOT / "outputs" / p.relative_to(src); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
+    cache = ROOT / "records" / "shipped" / "CSVFiles"
+    for p in cache.rglob("*"):
+        if p.is_file():
+            d = ROOT / "CSVFiles" / p.relative_to(cache); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if "--list" in args:
+        for tier, cmd, env, what in STEPS:
+            print(f"{tier:9s} {' '.join(cmd):62s} {' '.join(f'{k}={v}' for k, v in env.items()):18s} {what}")
+        return 0
+    tier = args[args.index("--tier") + 1] if "--tier" in args else "joins"
+    if tier not in ORDER:
+        print("unknown tier", tier); return 2
+    (ROOT / "outputs" / "paper2").mkdir(parents=True, exist_ok=True); (ROOT / "figures").mkdir(exist_ok=True)
+    (ROOT / "logs").mkdir(exist_ok=True)
+    if "--no-seed" not in args:
+        seed()
+    failed = []
+    for t, cmd, env, what in STEPS:
+        if t.endswith("!"):
+            if t[:-1] != tier:
+                continue
+        elif ORDER[t] > ORDER[tier]:
+            continue
+        name = Path(cmd[-1] if cmd[-1].endswith(".py") else next(c for c in cmd[::-1] if c.endswith(".py"))).stem
+        log = ROOT / "logs" / (name + ("_" + "_".join(env.values()) if env else "") + ".txt")
+        t0 = time.time()
+        with open(log, "w") as fh:
+            rc = subprocess.call([PY] + cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
+                                 env={**os.environ, "MPLBACKEND": "Agg", **env})
+        print(f"{'ok  ' if rc == 0 else 'FAIL'} {' '.join(cmd)}  ({time.time() - t0:.0f} s)  -> {what}", flush=True)
+        if rc:
+            failed.append(name)
+    rc_cmp = subprocess.call([PY, "tools/compare_records.py"], cwd=ROOT, stdout=open(ROOT / "logs" / "compare_records.txt", "w"))
+    print((ROOT / "logs" / "compare_records.txt").read_text().splitlines()[-1])
+    if failed:
+        print("failed steps:", ", ".join(failed), "(see logs/)")
+    return 1 if (failed or rc_cmp) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,321 @@
+{
+ "central_form": "spectral_obs",
+ "rayleigh_exact": true,
+ "cloud_state_average": true,
+ "kernel": "adding",
+ "ler_variant": "mode",
+ "swir_extension": "anchor",
+ "note": "C = global SRF(spectral scene)/SRF(broadband albedo); central: observed scene (round 11: exact Rayleigh, MODIS cloud layer at its pressure with observed fraction, TEMIS spectral surface LER); legacy forms: ray-cloud (central until round 10), flat lift, grey two-component",
+ "silica": {
+  "C_obs": 0.7035269131470666,
+  "C_obs_gray_surface": 0.7046583503034601,
+  "C_obs_fixed_ac": 0.774954249808469,
+  "C_obs_no_o3": 0.729614211487736,
+  "o3_effect_obs": -0.03575492079228493,
+  "srf_obs_global": -29.626264855491236,
+  "srf_bb_global": -42.111061143297164,
+  "srf_raycloud_global": -33.0303498071378,
+  "C_obs_zonal_range_le60": [
+   0.4801618049563527,
+   0.8467407424042013
+  ],
+  "obs_vs_raycloud_global": -0.10305930671406183,
+  "surface_spectral_effect_global": -0.0016056535140842598,
+  "cloud_form_fixed_ac_vs_solved": 0.10152751135260574,
+  "C_obs_modis_tau": 0.72194642544907,
+  "C_obs_single_tau": 0.6797607126166658,
+  "cloud_form_single_tau_vs_spread": -0.03378150869038998,
+  "cloud_spread": "lognormal",
+  "cloud_form_modis_tau_vs_solved": 0.02618167401671645,
+  "C_obs_modis_tau_zonal_range_le60": [
+   0.550291137047994,
+   0.8557495368047484
+  ],
+  "C_raycloud": 0.784362799473061,
+  "C_flat": 0.7509665186939203,
+  "C_twocomp": 0.8263015895909984,
+  "C_raycloud_no_o3": 0.8333562133368554,
+  "C_flat_no_o3": 0.7919816152257614,
+  "C_clear": 0.805099258644718,
+  "o3_effect_raycloud": -0.05879048248481766,
+  "C_raycloud_zonal_range_le60": [
+   0.7605437735804567,
+   0.7907913291301453
+  ],
+  "sensitivity": {
+   "spectral_raycloud O3 250 DU": {
+    "C": 0.7909643324000118,
+    "rel": 0.008416427871624999
+   },
+   "spectral_raycloud O3 400 DU": {
+    "C": 0.7720830151531798,
+    "rel": -0.01565574543837478
+   },
+   "spectral_raycloud layer 18 km": {
+    "C": 0.785976338927424,
+    "rel": 0.0020571340908148716
+   },
+   "spectral_raycloud layer 22 km": {
+    "C": 0.7831305423060139,
+    "rel": -0.0015710295897191084
+   },
+   "spectral_flatcloud O3 250 DU": {
+    "C": 0.7568653906914521,
+    "rel": 0.007855039939451691
+   },
+   "spectral_flatcloud O3 400 DU": {
+    "C": 0.7399149680997605,
+    "rel": -0.01471643584507687
+   },
+   "spectral_flatcloud layer 18 km": {
+    "C": 0.752759930145402,
+    "rel": 0.0023881376956735867
+   },
+   "spectral_flatcloud layer 22 km": {
+    "C": 0.7495985109788635,
+    "rel": -0.00182166272530504
+   },
+   "spectral_raycloud cloud albedo 0.40": {
+    "C": 0.8088041342253307,
+    "rel": 0.031160752101820233
+   },
+   "spectral_raycloud cloud albedo 0.45": {
+    "C": 0.7971772434577631,
+    "rel": 0.016337393860737626
+   },
+   "spectral_raycloud cloud albedo 0.65": {
+    "C": 0.7788941226443538,
+    "rel": -0.006972126715317328
+   },
+   "spectral_raycloud cloud albedo 0.70": {
+    "C": 0.7780564144456275,
+    "rel": -0.008040137843954631
+   }
+  },
+  "sensitivity_round11": {
+   "O3 250 DU": {
+    "C": 0.7070209004129062,
+    "rel": 0.004966387497828739
+   },
+   "O3 400 DU": {
+    "C": 0.6968750888354279,
+    "rel": -0.009454967801989733
+   },
+   "layer 18 km": {
+    "C": 0.7046065388022617,
+    "rel": 0.0015345904115673381
+   },
+   "layer 22 km": {
+    "C": 0.702708903992565,
+    "rel": -0.0011627261718282211
+   },
+   "cloud pressure -100 hPa": {
+    "C": 0.7040264276299624,
+    "rel": 0.000710014746502452
+   },
+   "cloud pressure +100 hPa": {
+    "C": 0.7039341510870948,
+    "rel": 0.0005788519705756112
+   },
+   "cloud at the surface (observed surface)": {
+    "C": 0.7086284885747655,
+    "rel": 0.007251428953695793
+   },
+   "cloud fraction -0.1": {
+    "C": 0.7165493796451143,
+    "rel": 0.018510260595141492
+   },
+   "cloud fraction +0.1": {
+    "C": 0.6950405425304054,
+    "rel": -0.012062609770960075
+   },
+   "min-LER surface": {
+    "C": 0.7043186258836923,
+    "rel": 0.0011253481875825866
+   },
+   "flat SWIR extension": {
+    "C": 0.7088787572117855,
+    "rel": 0.00760716322958932
+   },
+   "Eq. 3 at the cloud-fraction-mean albedo (rounds 11-21)": {
+    "C": 0.7573516793885969,
+    "rel": 0.07650704647638507
+   },
+   "Eq. 3 with the cloud-state average (rounds 22-24)": {
+    "C": 0.7760005683957012,
+    "rel": 0.10301475877367694
+   },
+   "thin-layer Rayleigh (observed scene)": {
+    "C": 0.7076003716220282,
+    "rel": 0.00579005351300621
+   },
+   "thin-layer Rayleigh, ray-cloud form (round-10 central)": {
+    "C": 0.731973774412605,
+    "rel": 0.040434645404378244,
+    "srf_global": -30.824192369579215
+   },
+   "exact Rayleigh, ray-cloud form": {
+    "C": 0.784362799473061,
+    "rel": 0.11490091539553693,
+    "rel_vs_thin": 0.07157227060832483
+   }
+  }
+ },
+ "calcite": {
+  "C_obs": 0.7556915110279615,
+  "C_obs_gray_surface": 0.7558693957713126,
+  "C_obs_fixed_ac": 0.8295546833567465,
+  "C_obs_no_o3": 0.7799514202839257,
+  "o3_effect_obs": -0.031104384997636014,
+  "srf_obs_global": -43.11115819636429,
+  "srf_bb_global": -57.04862045852614,
+  "srf_raycloud_global": -47.31762280205097,
+  "C_obs_zonal_range_le60": [
+   0.5229293574045326,
+   0.8965527220172118
+  ],
+  "obs_vs_raycloud_global": -0.08889847707024601,
+  "surface_spectral_effect_global": -0.00023533793582108942,
+  "cloud_form_fixed_ac_vs_solved": 0.09774249313494288,
+  "C_obs_modis_tau": 0.7741435969190408,
+  "C_obs_single_tau": 0.7308765310436459,
+  "cloud_form_single_tau_vs_spread": -0.032837447056352276,
+  "cloud_spread": "lognormal",
+  "cloud_form_modis_tau_vs_solved": 0.024417484677019985,
+  "C_obs_modis_tau_zonal_range_le60": [
+   0.5977062229578971,
+   0.9043262725933502
+  ],
+  "C_raycloud": 0.8294262406651968,
+  "C_flat": 0.8045610033861298,
+  "C_twocomp": 0.8619169784634497,
+  "C_raycloud_no_o3": 0.874471836743631,
+  "C_flat_no_o3": 0.8431674945501759,
+  "C_clear": 0.8466813942947301,
+  "o3_effect_raycloud": -0.05151177452000688,
+  "C_raycloud_zonal_range_le60": [
+   0.8152905755366073,
+   0.8323982083343759
+  ]
+ },
+ "dolomite": {
+  "C_obs": 0.771459003745002,
+  "C_obs_gray_surface": 0.7713331691940616,
+  "C_obs_fixed_ac": 0.8457099114441974,
+  "C_obs_no_o3": 0.7951842383093329,
+  "o3_effect_obs": -0.02983614792815048,
+  "srf_obs_global": -49.91393370816847,
+  "srf_bb_global": -64.70069500241003,
+  "srf_raycloud_global": -54.58671884571047,
+  "C_obs_zonal_range_le60": [
+   0.5358624224351979,
+   0.9101513928893704
+  ],
+  "obs_vs_raycloud_global": -0.08560296783453214,
+  "surface_spectral_effect_global": 0.00016313903766373983,
+  "cloud_form_fixed_ac_vs_solved": 0.09624737975543574,
+  "C_obs_modis_tau": 0.7896845670375179,
+  "C_obs_single_tau": 0.7463348448746628,
+  "cloud_form_single_tau_vs_spread": -0.032567069343121924,
+  "cloud_spread": "lognormal",
+  "cloud_form_modis_tau_vs_solved": 0.023624798212271703,
+  "C_obs_modis_tau_zonal_range_le60": [
+   0.6118626696235296,
+   0.9172660520831516
+  ],
+  "C_raycloud": 0.8436805639209467,
+  "C_flat": 0.8214907197285305,
+  "C_twocomp": 0.873156502948036,
+  "C_raycloud_no_o3": 0.8873221212273682,
+  "C_flat_no_o3": 0.8591708036768567,
+  "C_clear": 0.8597214372041888,
+  "o3_effect_raycloud": -0.04918344337685987,
+  "C_raycloud_zonal_range_le60": [
+   0.8303232901182941,
+   0.8475665665482764
+  ]
+ },
+ "alumina": {
+  "C_obs": 0.8225550487574427,
+  "C_obs_gray_surface": 0.8216464626837716,
+  "C_obs_fixed_ac": 0.8982619934521509,
+  "C_obs_no_o3": 0.8445607550476383,
+  "o3_effect_obs": -0.026055800199897172,
+  "srf_obs_global": -72.56991608309113,
+  "srf_bb_global": -88.22499623911584,
+  "srf_raycloud_global": -77.70945832495622,
+  "C_obs_zonal_range_le60": [
+   0.5891830938397223,
+   0.9533255324169992
+  ],
+  "obs_vs_raycloud_global": -0.06613792391105289,
+  "surface_spectral_effect_global": 0.001105811458986139,
+  "cloud_form_fixed_ac_vs_solved": 0.09203875753856416,
+  "C_obs_modis_tau": 0.840574835178198,
+  "C_obs_single_tau": 0.7968025694411827,
+  "cloud_form_single_tau_vs_spread": -0.03130790985376841,
+  "cloud_spread": "lognormal",
+  "cloud_form_modis_tau_vs_solved": 0.021907088708501776,
+  "C_obs_modis_tau_zonal_range_le60": [
+   0.6685317305563311,
+   0.9593205853511211
+  ],
+  "C_raycloud": 0.8808099930584365,
+  "C_flat": 0.8660143842276694,
+  "C_twocomp": 0.9027513730089124,
+  "C_raycloud_no_o3": 0.9200039448754721,
+  "C_flat_no_o3": 0.9002028533301297,
+  "C_clear": 0.8943131417885504,
+  "o3_effect_raycloud": -0.04260193886705632,
+  "C_raycloud_zonal_range_le60": [
+   0.8634604978171109,
+   0.8862410796042068
+  ]
+ },
+ "silica_N8": {
+  "C_obs": 0.8843325400379589,
+  "C_obs_gray_surface": 0.8812149215458344,
+  "C_obs_fixed_ac": 0.9717545389850507,
+  "C_obs_no_o3": 0.9039524781374192,
+  "o3_effect_obs": -0.021704612326398975,
+  "srf_obs_global": -64.8154769886677,
+  "srf_bb_global": -73.29310418215027,
+  "srf_raycloud_global": -66.10669609309319,
+  "C_obs_zonal_range_le60": [
+   0.7016512119940514,
+   1.0040797013376317
+  ],
+  "obs_vs_raycloud_global": -0.019532349682204186,
+  "surface_spectral_effect_global": 0.0035378639375007737,
+  "cloud_form_fixed_ac_vs_solved": 0.0988564764826354,
+  "C_obs_modis_tau": 0.9086675097192567,
+  "C_obs_single_tau": 0.8592499159252851,
+  "cloud_form_single_tau_vs_spread": -0.028363339555046885,
+  "cloud_spread": "lognormal",
+  "cloud_form_modis_tau_vs_solved": 0.027517894660139097,
+  "C_obs_modis_tau_zonal_range_le60": [
+   0.7875427596848324,
+   1.017932555615546
+  ],
+  "C_raycloud": 0.9019497377106965,
+  "C_flat": 0.8922871669943061,
+  "C_twocomp": 0.921406396975948,
+  "C_raycloud_no_o3": 0.9367331961800371,
+  "C_flat_no_o3": 0.9221523379294998,
+  "C_clear": 0.917830888220988,
+  "o3_effect_raycloud": -0.03713272745236995,
+  "C_raycloud_zonal_range_le60": [
+   0.8917141558177238,
+   0.9058771849721587
+  ]
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

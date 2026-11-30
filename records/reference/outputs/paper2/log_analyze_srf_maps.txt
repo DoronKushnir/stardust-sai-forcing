@@ -1,0 +1,94 @@
+scripts/analyze_srf_maps.py:98: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  sw = d.variables["toa_sw_all_mon"][:].filled(np.nan)     # (t, lat, lon)
+scripts/analyze_srf_maps.py:98: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  sw = d.variables["toa_sw_all_mon"][:].filled(np.nan)     # (t, lat, lon)
+scripts/analyze_srf_maps.py:99: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  sw_clr = d.variables["toa_sw_clr_c_mon"][:].filled(np.nan)
+scripts/analyze_srf_maps.py:99: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  sw_clr = d.variables["toa_sw_clr_c_mon"][:].filled(np.nan)
+scripts/analyze_srf_maps.py:100: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  sol = d.variables["solar_mon"][:].filled(np.nan)
+scripts/analyze_srf_maps.py:100: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  sol = d.variables["solar_mon"][:].filled(np.nan)
+scripts/analyze_srf_maps.py:145: RuntimeWarning: divide by zero encountered in divide
+  sw_sec / sol_sec, np.nan)       # (yr, lat, sec)
+.venv/lib/python3.14/site-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+scripts/analyze_srf_maps.py:147: RuntimeWarning: All-NaN slice encountered
+  sig_sector[m] = np.nanmedian(sig, axis=-1)
+scripts/analyze_spectral_scene_correction.py:252: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  f = d.variables["cldarea_total_daynight_mon"][:].filled(np.nan) / 100.0
+scripts/analyze_spectral_scene_correction.py:252: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  f = d.variables["cldarea_total_daynight_mon"][:].filled(np.nan) / 100.0
+scripts/analyze_spectral_scene_correction.py:253: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  p = d.variables["cldpress_total_daynight_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:253: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  p = d.variables["cldpress_total_daynight_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:254: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  t = d.variables["cldtau_total_day_mon"][:].filled(np.nan)                # round 27: MODIS daytime cloud optical depth
+scripts/analyze_spectral_scene_correction.py:254: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  t = d.variables["cldtau_total_day_mon"][:].filled(np.nan)                # round 27: MODIS daytime cloud optical depth
+Loading CERES EBAF (all-sky + clear-sky) ...
+  CERES global albedo (insolation-weighted): 0.290 all-sky, 0.156 clear-sky
+Silica ensemble + beta(mu_0) tables ...
+Zonal spectral SRF (12 months) ...
+
+--- Zonal annual SRF per unit tau_meas(449), silica ---
+   lat  A_CERES   SRF_spec     SRF_bb SRF_North_bb
+   -60    0.502     -16.70     -43.28       -48.95
+   -30    0.253     -30.22     -44.21       -38.79
+     0    0.218     -29.53     -39.42       -39.88
+    30    0.272     -28.82     -41.33       -39.07
+    60    0.439     -23.22     -50.05       -48.64
+global    0.290     -26.27     -42.11       -41.93
+  broadband CERES/North = 1.004 (albedo-model insensitivity; North has no clear-sky pair -> broadband only)
+  spectral global C_map = 0.624 (zonal-correction sanity: ~0.72)
+  zonal modulation (max-min)/2/mean, scattering vs Lambertian cloud: {'le60': 0.2565205354204316, 'le30': 0.09240293979690047, 'global_mean': -26.273762411821973} {'le60': 0.12156975587231533, 'le30': 0.12147226666799565, 'global_mean': -28.879381690309646, 'at_lat': {'-60': -25.790973065186318, '-30': -32.02688203775051, '+0': -29.17185317220404, '+30': -29.902436124861072, '+60': -30.83152728456342}}
+  clear-sky albedo +2 % at fixed all-sky albedo: {'note': 'relative change of the annual zonal SRF_SW per tau (silica) for the clear-sky albedo raised by 2 % at fixed all-sky albedo', 'median_0_45N': 0.0004710148276787507, 'min_0_45N': -0.0002613668075899245, 'max_0_45N': 0.0011992851889732759, 'median_le60': 0.0006514389730509773, 'at_lat': {'-60': 0.0012401263186050393, '-30': 0.00061822923432997, '+0': -0.0003021042823116993, '+30': 0.00030894114945456685, '+60': 0.0006952997216318479}}
+
+Interannual propagation (spectral chain) ...
+--- Albedo interannual variability (1 month x 10-deg sector) ---
+  lat -60: sigma_A = 0.0229 -> SRF error 10.2% (bb  6.1%)
+  lat -30: sigma_A = 0.0255 -> SRF error  7.1% (bb  7.7%)
+  lat  +0: sigma_A = 0.0224 -> SRF error  6.6% (bb  7.1%)
+  lat +30: sigma_A = 0.0256 -> SRF error  7.2% (bb  7.9%)
+  lat +60: sigma_A = 0.0327 -> SRF error  8.5% (bb  7.6%)
+  median over |lat|<=60: spectral 7.7%, broadband 7.5%
+
+Per-cell spectral map (12 months x 180 lat x 360 lon) ...
+  (25159 s; cached in outputs/paper2/srf_maps_cache.npz)
+
+--- Longitude spread of the spectral factor C_spec (annual, per cell) ---
+  lat -60: C mean 0.390, std/mean  3.2%, range 0.365..0.420
+  lat -30: C mean 0.681, std/mean  3.6%, range 0.653..0.749
+  lat  +0: C mean 0.749, std/mean  5.9%, range 0.708..0.970
+  lat +30: C mean 0.694, std/mean  4.2%, range 0.640..0.775
+  lat +60: C mean 0.469, std/mean  6.7%, range 0.403..0.517
+  median over |lat|<=60: 4.1%, max 7.8%; C range over all cells |lat|<=60: 0.369..0.992
+
+--- Longitude structure of SRF per unit tau (annual) ---
+            spectral        broadband
+  lat -60:  12.0%  (range  -21.15 ..  -12.84)     9.2%
+  lat -30:   7.4%  (range  -38.25 ..  -25.58)     7.0%
+  lat  +0:  19.5%  (range  -38.35 ..  -14.97)    23.2%
+  lat +30:  15.1%  (range  -40.19 ..  -14.81)    17.4%
+  lat +60:  13.9%  (range  -30.64 ..  -15.76)     9.9%
+  median over |lat|<=60: spectral 11.9%, broadband 11.7%
+  wrote outputs/paper2/srf_maps.json
+panel (b) within |lat|<=75: longitude spread max 19.5 %, interannual max 10.2 %; latitudes above 20 %: spread [], interannual []
+[paper2] figure -> Papers/paper2/figures/srf_maps.png
+
+Saved -> figures/srf_maps.png
+total runtime: 25408 s

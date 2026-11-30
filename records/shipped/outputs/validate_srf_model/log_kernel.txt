@@ -1,0 +1,49 @@
+scripts/validate_srf_model.py:297: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  f = d.variables["cldarea_total_daynight_mon"][:].filled(np.nan) / 100.0
+scripts/validate_srf_model.py:297: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  f = d.variables["cldarea_total_daynight_mon"][:].filled(np.nan) / 100.0
+scripts/validate_srf_model.py:298: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  p = d.variables["cldpress_total_daynight_mon"][:].filled(np.nan)
+scripts/validate_srf_model.py:298: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  p = d.variables["cldpress_total_daynight_mon"][:].filled(np.nan)
+bins: ['250nm', '315nm', '397nm', '500nm', '630nm', '794nm', '1000nm', '1260nm']
+per-bin optics (SW ensembles + LW cross sections) ...
+LW band-averaging emulation on (16 RRTMG bands)
+452 cases
+above-layer LW masking on (6 altitude nodes)
+  scene DJF ...
+  scene JJA ...
+  scene MAM ...
+  scene SON ...
+  50/452
+  100/452
+  150/452
+  200/452
+  250/452
+  300/452
+  350/452
+  400/452
+  450/452
+
+--- global SARF: prediction vs model, 452 cases ---
+  model forcing range: -5.53 .. -0.14 W/m2
+  net ratio: median 0.822, 10-90% 0.668..0.979
+  SW  ratio (pred_sw / dASR):  median 0.865, 10-90% 0.704..0.982
+  LW  ratio (pred_lw / -dOLR): median 1.055, 10-90% 0.943..1.111
+  burden check (ours/attr): median 1.000
+  aggregated-anomaly consistency (dnet gmean vs forcing attr): median |diff| 0.000 W/m2
+  predicted LW/SW: median -20.7%;  model LW/SW: median -17.2%
+
+  by |injection latitude| (net / SW / LW medians):
+    |lat|  0-15 (n= 80): net 0.832   SW 0.883   LW 1.073
+    |lat| 15-35 (n=108): net 0.824   SW 0.871   LW 1.062
+    |lat| 35-55 (n=168): net 0.809   SW 0.845   LW 1.033
+    |lat| 55-90 (n= 96): net 0.816   SW 0.846   LW 1.026
+saved -> outputs/validate_srf_model/per_case_spectral_lwabove_lwbands.csv
+saved -> outputs/paper2/validate_srf_model_spectral_lwabove_lwbands.json
+  by season (net / SW / LW medians): DJF 0.878/0.910/1.081, MAM 0.817/0.859/1.054, JJA 0.849/0.881/1.054, SON 0.794/0.837/1.044
+saved -> figures/validate_srf_model_spectral_lwabove_lwbands.png

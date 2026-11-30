@@ -1,0 +1,33 @@
+# Lederer et al. (2026), Figure B2(a) — solar-spectrum-weighted volume-normalized backscatter.
+# y = beta_bar * sigma_sca / V  [um^-1]  (Eq. B12: sigma_b/V = (3/2) beta_bar Q_sca / d_eff),
+#   beta_bar from Eq. B11 (phase-function backscatter fraction), <.>_SW = solar Planck weight (Tsw=6000K, 0.25-4 um).
+# x = effective (volume-equivalent) diameter d_eff [nm].
+# SiO2, Kitamura et al. (2007) refractive index. Monomer radius R=250 nm (d0=500 nm).
+# Two datasets below. Values DIGITIZED by eye from the rendered figure (approximate).
+#
+# --- Mie effective-sphere curve (dashed): d_eff_nm, beta_sigma_over_V_um^-1 ---
+type,label,N,d_eff_nm,beta_sigma_over_V
+mie,curve,,300,1.08
+mie,curve,,350,1.18
+mie,curve,,400,1.24
+mie,curve,,450,1.275
+mie,curve,,500,1.288
+mie,curve,,550,1.285
+mie,curve,,600,1.265
+mie,curve,,650,1.235
+mie,curve,,700,1.195
+mie,curve,,750,1.15
+mie,curve,,800,1.10
+mie,curve,,850,1.04
+mie,curve,,900,0.98
+# --- DDA aggregate points (d_eff = d0 * N^(1/3), d0=500 nm) ---
+dda,monomer,1,500,1.285
+dda,dimer,2,630,1.185
+dda,trimer_compact,3,721,1.120
+dda,trimer_linear,3,721,1.105
+dda,tetramer_compact,4,794,1.040
+dda,tetramer_square,4,794,1.065
+dda,pentamer_compact,5,855,0.975
+dda,pentamer_planar,5,855,1.015
+dda,pentamer_cross,5,855,1.040
+dda,pentamer_sqpyr,5,855,1.005

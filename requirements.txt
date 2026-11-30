@@ -1,0 +1,9 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+netCDF4>=1.6
+pyyaml>=6.0
+pandas>=2.0
+miepython>=3.0
+hitran-api>=1.2      # HAPI: only for the line-by-line longwave steps of tier full
+h5py>=3.8            # only for the EPIC reduction (scripts/paper2_epic_band_test.py)

@@ -1,0 +1,102 @@
+scripts/analyze_srf_lw.py:173: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  olr = d.variables["toa_lw_all_mon"][:].filled(np.nan)
+scripts/analyze_srf_lw.py:173: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  olr = d.variables["toa_lw_all_mon"][:].filled(np.nan)
+scripts/analyze_srf_lw.py:174: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  olr_c = d.variables["toa_lw_clr_c_mon"][:].filled(np.nan)
+scripts/analyze_srf_lw.py:174: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  olr_c = d.variables["toa_lw_clr_c_mon"][:].filled(np.nan)
+scripts/paper2_airs_lw_scene.py:148: RuntimeWarning: Mean of empty slice
+  Fm = np.nanmean(F[sel], axis=0)                           # (lat, band)
+scripts/analyze_spectral_scene_correction.py:403: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  sw_all = d.variables["toa_sw_all_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:403: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  sw_all = d.variables["toa_sw_all_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:404: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  sw_clr = d.variables["toa_sw_clr_c_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:404: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  sw_clr = d.variables["toa_sw_clr_c_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:405: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  sol = d.variables["solar_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:405: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  sol = d.variables["solar_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:252: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  f = d.variables["cldarea_total_daynight_mon"][:].filled(np.nan) / 100.0
+scripts/analyze_spectral_scene_correction.py:252: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  f = d.variables["cldarea_total_daynight_mon"][:].filled(np.nan) / 100.0
+scripts/analyze_spectral_scene_correction.py:253: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  p = d.variables["cldpress_total_daynight_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:253: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  p = d.variables["cldpress_total_daynight_mon"][:].filled(np.nan)
+scripts/analyze_spectral_scene_correction.py:254: UserWarning: WARNING: valid_min not used since it
+cannot be safely cast to variable data type
+  t = d.variables["cldtau_total_day_mon"][:].filled(np.nan)                # round 27: MODIS daytime cloud optical depth
+scripts/analyze_spectral_scene_correction.py:254: UserWarning: WARNING: valid_max not used since it
+cannot be safely cast to variable data type
+  t = d.variables["cldtau_total_day_mon"][:].filled(np.nan)                # round 27: MODIS daytime cloud optical depth
+CERES OLR -> window brightness temperature ...
+  global OLR 240.6 W/m2 -> T_win = 281.1 K (Lederer recipe: 290 K)
+  lat -60: OLR  202.3 -> T_win 278.2 K
+  lat -30: OLR  256.8 -> T_win 293.3 K
+  lat  +0: OLR  251.9 -> T_win 294.1 K
+  lat +30: OLR  260.0 -> T_win 293.5 K
+  lat +60: OLR  211.4 -> T_win 279.6 K
+
+LW absorption spectra ...
+  scene: AIRS observed all-sky spectral OLR (effective window T: global 271.2 K)
+
+--- LW forcing per unit tau_meas(449) [W m^-2] ---
+material/state           IRF eq  IRF 60N  SARF eq  SARF 60N  SARF glob
+silica fresh              13.58     7.87     8.78      6.44       8.06
+silica eq 8 Tg/yr         15.97     9.26    10.34      7.60       9.50
+calcite fresh              1.82     1.11     2.12      1.95       2.11
+calcite eq 8 Tg/yr         2.21     1.34     2.57      2.37       2.55
+dolomite fresh             3.47     2.22     3.47      3.14       3.42
+dolomite eq 8 Tg/yr        4.22     2.70     4.22      3.82       4.16
+alumina fresh             28.23    17.76    19.90     16.08      18.92
+alumina eq 8 Tg/yr        32.64    20.53    23.08     18.66      21.95
+
+  T_layer sensitivity (silica, equator): dIRF/dT = -0.112 W/m2/K (-0.8%/K); SARF (FDH) exactly independent of T_layer.
+  9.6-um ozone notch (if applied to the piecewise convention): silica global SARF_LW 7.82 vs 8.04 (-2.7%)
+  single all-sky window fit instead of the two-component convention, global SARF_LW change: {'silica': '+7.9%', 'calcite': '-10.2%', 'dolomite': '-9.0%', 'alumina': '+4.4%'}
+
+SW chain (CERES albedo pair, spectral scene) for the net ...
+
+--- Net (SW spectral + LW, FDH) per unit tau_meas(449), annual ---
+   lat   SW sil     LW     net  LW/SW   SW cal     LW     net  LW/SW   SW dol     LW     net  LW/SW   SW alu     LW     net  LW/SW
+   -60   -16.70   5.91  -10.79  35.4%   -24.37   1.94  -22.43   7.9%   -28.05   3.07  -24.98  11.0%   -41.26  15.01  -26.24  36.4%
+   -30   -30.22   8.85  -21.37  29.3%   -44.74   2.21  -42.53   4.9%   -52.12   3.62  -48.50   6.9%   -76.58  20.56  -56.02  26.9%
+     0   -29.53   8.78  -20.75  29.7%   -44.38   2.12  -42.26   4.8%   -52.03   3.47  -48.56   6.7%   -77.34  19.90  -57.43  25.7%
+    30   -28.82   9.11  -19.71  31.6%   -42.51   2.21  -40.30   5.2%   -49.45   3.63  -45.83   7.3%   -72.45  21.10  -51.35  29.1%
+    60   -23.22   6.44  -16.78  27.7%   -33.27   1.95  -31.32   5.9%   -38.14   3.14  -35.00   8.2%   -54.91  16.08  -38.83  29.3%
+global   -26.27   8.06  -18.21  30.7%   -38.91   2.11  -36.80   5.4%   -45.29   3.42  -41.86   7.6%   -66.71  18.92  -47.79  28.4%
+
+  silica: net global per Tg = -0.137 W/m2/Tg (SW-only -0.197); LW/SW global 30.7%, |lat|<=60 range 27.7%..34.4% (max at -60), tropics 31.0%; eq8 LW x1.18
+
+  calcite: net global per Tg = -0.217 W/m2/Tg (SW-only -0.229); LW/SW global 5.4%, |lat|<=60 range 4.8%..7.6% (max at -60), tropics 5.0%; eq8 LW x1.21
+
+  dolomite: net global per Tg = -0.224 W/m2/Tg (SW-only -0.242); LW/SW global 7.6%, |lat|<=60 range 6.7%..10.5% (max at -60), tropics 7.0%; eq8 LW x1.22
+
+  alumina: net global per Tg = -0.159 W/m2/Tg (SW-only -0.222); LW/SW global 28.4%, |lat|<=60 range 25.7%..35.3% (max at -60), tropics 27.3%; eq8 LW x1.16
+  wrote outputs/paper2/srf_lw.json
+panel (d) silica: shortwave min -31.3 max -11.1, net min -22.5 max -7.8; below -90 at lat []
+panel (d) calcite: shortwave min -46.6 max -17.4, net min -44.0 max -15.7; below -90 at lat []
+panel (d) dolomite: shortwave min -54.5 max -20.3, net min -50.3 max -17.7; below -90 at lat []
+panel (d) alumina: shortwave min -80.4 max -31.8, net min -59.6 max -21.0; below -90 at lat []
+[paper2] figure -> Papers/paper2/figures/srf_lw.png
+
+Saved -> figures/srf_lw.png
