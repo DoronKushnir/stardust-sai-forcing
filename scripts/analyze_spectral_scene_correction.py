@@ -533,7 +533,8 @@ def srf_month(tab: dict, mu_c: np.ndarray, W: np.ndarray,
               kernel: str | None = None,
               cloud_form: str | None = None,
               cloud_spread: str | None = None,
-              gas: bool | str | None = None) -> np.ndarray:
+              gas: bool | str | None = None,
+              tau_layer: float | None = None) -> np.ndarray:
     """SRF per unit tau_meas for one month.
 
     scene: 'broadband'                A_lambda = A_bb (the current chain)
@@ -562,6 +563,11 @@ def srf_month(tab: dict, mu_c: np.ndarray, W: np.ndarray,
           True darkens the reflectors in the albedo solves and in the kernel,
           'kernel_only' in the kernel alone (the scene solved without gas);
           needs aux['lat'] and aux['month'] (aux_month provides them).
+    tau_layer: 'spectral_obs' with the adding kernel only (round 49) -- the layer's optical depth at
+          the anchor; when given, the in-layer saturation factor f_sat(u) = (1 - e^-u)/u,
+          u = tau omega beta(mu0)/mu0 per solar-zenith bin and wavelength, multiplies the kernel
+          (the finite-depth form that the layer-imprint iteration of paper2_layer_imprint.py uses).
+          None (default): the linear kernel, the product as before.
     state_average: 'spectral_obs' only -- evaluate the forcing as the
           cloud-fraction-weighted average over the clear and cloudy states
           (default: the module flag CLOUD_STATE_AVERAGE) instead of at the
@@ -865,6 +871,11 @@ def srf_month(tab: dict, mu_c: np.ndarray, W: np.ndarray,
         # round 33: with the above-layer column inside the kernel the beam is attenuated to the layer by
         # K.t_down (the escape and the ozone below the layer are in the tables); the (1/mu0 + 2) factor otherwise
         t_k = K.t_down(mu_c)[None] if K.top is not None else t_o3
+        if tau_layer is not None:                                        # round 49: the in-layer saturation, per bin and wavelength
+            w_ok = np.divide(spec_w, s_only, out=np.zeros_like(spec_w), where=s_only > 0)       # omega k(lambda)/k(anchor)
+            u_sat = np.clip(float(tau_layer) * w_ok[None, :] * B.T / mu_s[:, None], 1e-12, None)   # (bins, lam)
+            f_sat_bl = (-np.expm1(-u_sat) / u_sat)[None]
+            dR_clr = dR_clr * f_sat_bl; dR_cld = dR_cld * f_sat_bl
 
         def integral_k(dR):
             integ_l = np.einsum("nb,b,nbl->nl", W, mu_c, t_k * dR) if np.ndim(t_k) else np.einsum("nb,b,nbl->nl", W, mu_c, dR)

@@ -16,7 +16,8 @@ Experiment per (material, scene, illumination, tau):
               'none'      no unmixing (A_tot taken as the scene)
               'gray'      Eq. albedo_unmix with r_bar = Phi tau (the paper's inverse)
               'spectral'  the imprint taken from the chain itself: the scene parameter p solving
-                          A_scene(p) + |F_chain(p, tau)| / (S mu0) = A_tot (an option; not in the product)
+                          A_scene(p) + |F_chain(p, tau)| / (S mu0) = A_tot, by the iteration of
+                          paper2_layer_imprint.fixed_point (round 49: the form adopted for a deployment)
   scene     the scene parameter (surface albedo in clear sky, cloud optical depth over the cloud) solved to the
             recovered albedo, as the product solves its scene to the albedo it is given (the solve uses the same
             layer-free column, so the solve itself is exact and the test isolates the unmixing)
@@ -75,6 +76,7 @@ def main() -> None:
     import netCDF4 as nc
     t00 = time.time()
     fa = _load("paper2_modtran_fixed_angle")
+    import paper2_layer_imprint as li
     srfgeo, ext2alb, specscene, rx, ak, ca, gasabs = fa.srfgeo, fa.ext2alb, fa.specscene, fa.rx, fa.ak, fa.ca, fa.gasabs
     A1 = json.load(open(OUT / "block_a_calibrated.json"))["A1"]
     S0 = specscene.S0
@@ -263,10 +265,9 @@ def main() -> None:
                     r = phi * tau
                     A_gray = (A_tot - r) / (1.0 - 2.0 * r + A_tot * r)
                     x_none, c0 = solve(A_tot); x_gray, c1 = solve(A_gray)
-                    try:
-                        x_spec = float(brentq(lambda x: float(fn(x)) - chain_full(x, tau) / insol - A_tot, float(xg[0]), float(xg[-1]), xtol=1e-10)); c2 = False
-                    except ValueError:
-                        x_spec, c2 = float("nan"), True
+                    # round 49: the chain's own imprint through the shared iteration of paper2_layer_imprint (the product's code path)
+                    A_spec, _n = li.fixed_point(A_tot, lambda A: chain_full(solve(float(A))[0], tau), insol)
+                    x_spec, c2 = solve(float(A_spec))
                     Fl = Fk_true_lin(tau)
                     res = {k: (ch["F"](mu0s, wts, kind, x, tau, sat=False) / Fl - 1.0) if np.isfinite(x) else float("nan")
                            for k, x in (("none", x_none), ("gray", x_gray), ("spectral", x_spec))}

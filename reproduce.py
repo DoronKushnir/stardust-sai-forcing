@@ -55,6 +55,8 @@ STEPS = [
     ("full", [W, "scripts/analyze_q_maps.py"], {}, "q_maps.json; Fig. q_maps"),
     ("full", [W, "scripts/validate_q_pinatubo.py"], {}, "validate_q_pinatubo.json; Fig. validate_q_pinatubo"),
     ("full", [W, "scripts/validate_q_pinatubo.py"], {"Q_SCENE": "piecewise"}, "validate_q_pinatubo_piecewise.json"),
+    ("full", ["scripts/paper2_pinatubo_temperature_series.py", "heating"], {}, "pinatubo_heating_series.json: the calculated heating Q(z, t)"),
+    ("full", [W, "scripts/paper2_pinatubo_temperature_series.py"], {}, "pinatubo_temperature_test.json; Fig. pinatubo_temperature_series (needs fetch/fetch_pinatubo_temperature.py)"),
     ("full", ["scripts/paper2_cloud_state_average.py"], {}, "cloud_state_average.json"),
     ("full", ["scripts/paper2_cloud_tau_stats.py"], {}, "cloud_tau_stats.json"),
     ("full", ["scripts/paper2_gas_product_test.py"], {}, "gas_product_test.json (about 15 min)"),

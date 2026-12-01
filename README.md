@@ -124,12 +124,14 @@ unchanged.
 | Part-1 numbers quoted in the paper | `paper2_part1_numbers.py`, `paper2_optics_consistency.py` | `part1_numbers.json`, `optics_consistency.json` |
 | Uncertainty of the delivered product (joint retrieval-to-product experiment, classified budget, partition amplitude, sampling) | `paper2_product_uncertainty.py`, `paper2_product_uncertainty_table.py` | `product_uncertainty.json`, `tables/product_uncertainty.tex` |
 | Closure of the albedo unmixing and of the finite-optical-depth factors on the exact spectral column | `paper2_unmix_closure.py` | `unmix_closure.json` (shipped: the water columns come from the model's reference state) |
+| The unmixing of the product (the layer imprint from the chain itself, iterated on the measured albedo pair) and its test on the operational zonal monthly scenes | `paper2_layer_imprint.py`, `paper2_unmix_closure_scenes.py` | `unmix_closure_scenes.json` (shipped: needs the CERES and surface-reflectivity files; not rerun here) |
 | Local longwave adjustment against a line-by-line full-column adjustment | `paper2_lw_fdh_column.py` | `lw_fdh_column.json` (tier `full`, HITRAN) |
 | Spectral and temperature sensitivity of the heating observable | `paper2_heating_scene_uncertainty.py` | `heating_scene_uncertainty.json` (shipped: AIRS yearly spectra) |
 | Held-out test of the expected model forcing | `paper2_expected_model_heldout.py` | `expected_model_components.json` (shipped: needs the sweep fields), `expected_model_heldout.json` (join) |
 | Kernel against the exact column for calcite, dolomite and alumina | `paper2_modtran_latitude_cloudy.py --material` | `modtran_latitude_cloudy_o3b_rab_o3m_b0.1_<material>.json` (shipped: on the MODTRAN columns) |
 | Tested domain of the conversion with the largest local departures | `paper2_validation_domain.py` | `validation_domain.json`, `tables/validation_domain.tex` |
 | Pinatubo: what the calculation ingests and the range of the export fraction | `paper2_pinatubo_export_range.py` | `pinatubo_export_range.json` |
+| Pinatubo: the calculated heating against observed tropical temperature series (two reanalyses, the microwave lower-stratosphere channel; the QBO regressed out) | `paper2_pinatubo_temperature_series.py`, `fetch/fetch_pinatubo_temperature.py` | `pinatubo_heating_series.json`, `pinatubo_temperature_test.json` (tier `full`, after the fetch), Fig. `pinatubo_temperature_series` |
 | The six tables | `paper2_tables.py` (Tables 1--4), `paper2_product_uncertainty_table.py`, `paper2_validation_domain.py` | `outputs/paper2/tables/*.tex` |
 
 ## The model sweep and the model group's radiation code
@@ -191,6 +193,14 @@ pass their checks; the tested-domain table is generated and has no separate chec
 to tier `full` (HITRAN line data) and was not rerun here. `unmix_closure.json`, `heating_scene_uncertainty.json`,
 `expected_model_components.json` and the three other-material kernel records are shipped and cannot be
 regenerated from this repository (see `data/PROVENANCE.md`, Sect. 3).
+
+Round 49 adds the unmixing of the product as a code path (`scripts/paper2_layer_imprint.py`; the optional `tau_layer`
+argument of `srf_month` leaves the climatological product unchanged), its test on the operational scenes
+(`unmix_closure_scenes.json`, shipped), and the comparison of the Pinatubo heating with observed temperature series.
+The temperature and wind files are public but are not redistributed here; `fetch/fetch_pinatubo_temperature.py`
+downloads them (46 MB) into `external_data/pinatubo_temperature/`, and the two Pinatubo steps then run in tier `full`.
+They were not rerun from this repository; their records are reference copies. `unmix_closure.json` is the rerun on
+the shared iteration and agrees with the earlier record to 0.1 %.
 
 First snapshot of round 48:
 
