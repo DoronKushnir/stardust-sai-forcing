@@ -63,9 +63,11 @@ STEPS = [
     ("full", [W, "scripts/paper2_srf_master_full.py", "--recompute"], {}, "srf_master_full.json (about 13 h on one core; --points-worker i/n runs it in parallel)"),
     ("full", [W, "scripts/paper2_column_test_figure.py"], {}, "Fig. column_test"),
     ("full", ["scripts/paper2_geometry_audit.py"], {}, "geometry_audit.json"),
+    ("full", ["scripts/paper2_lw_fdh_column.py"], {}, "lw_fdh_column.json: the local longwave adjustment against a line-by-line full-column adjustment (HITRAN; the layer spectra are cached, about 40 s per layer)"),
     ("full", ["scripts/paper2_above_layer_decomposition.py"], {}, "spectral_scene_notop.json, _nosolveo3.json, _planck_notop.json: the scene variants behind the above-layer totals (about 15 min each)"),
     ("particle!", ["scripts/paper2_srf_master_full.py"], {}, "JOIN: srf_master_full.json from the cached points (srf_master_full_points.json)"),
     ("particle", ["scripts/analyze_multiband_conditioning.py"], {}, "multiband_conditioning.json"),
+    ("particle", ["scripts/paper2_product_uncertainty.py"], {}, "product_uncertainty.json: the joint retrieval-to-product experiment (about 15 min)"),
     ("joins", ["scripts/paper2_master_curves_figure.py"], {}, "Fig. master_curves"),
     ("joins", ["scripts/validate_q_rrtmg.py"], {}, "JOIN: validate_q_rrtmg.json"),
     ("joins", [W, "scripts/paper2_modtran_cloudy_figure.py"], {}, "Fig. modtran_cloudy"),
@@ -76,8 +78,13 @@ STEPS = [
     ("joins", ["scripts/paper2_sweep_lw_steps.py"], {"SWEEP_SET": "rerun2611", "SWEEP_TARGET": "matched_zero"}, "JOIN: sweep_lw_steps_rerun2611_az.json (the sweep of the paper)"),
     ("joins", ["scripts/derive_diffusivity.py"], {}, "diffusivity.json"),
     ("joins", ["scripts/paper2_derived_numbers.py"], {}, "JOIN: derived_numbers.json"),
+    ("joins", ["scripts/paper2_expected_model_heldout.py"], {}, "JOIN: expected_model_heldout.json from the shipped per-case components and sweep records"),
+    ("joins", ["scripts/paper2_pinatubo_export_range.py"], {}, "JOIN: pinatubo_export_range.json"),
+    ("joins", ["scripts/paper2_validation_domain.py"], {}, "JOIN: validation_domain.json and tables/validation_domain.tex"),
     ("joins", ["scripts/paper2_error_budget.py"], {}, "JOIN: error_budget.json"),
     ("joins", ["scripts/paper2_tables.py"], {}, "JOIN: outputs/paper2/tables/*.tex and the manuscript-table check"),
+    ("joins", ["scripts/paper2_product_uncertainty_table.py"], {}, "JOIN: outputs/paper2/tables/product_uncertainty.tex"),
+    ("joins", ["scripts/paper2_product_uncertainty_table.py", "--check"], {}, "the manuscript copy of the product-uncertainty table against the record"),
 ]
 ORDER = {"joins": 0, "particle": 1, "full": 2}
 

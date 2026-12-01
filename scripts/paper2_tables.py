@@ -76,7 +76,7 @@ def manuscript_rows(name: str) -> list:
         row = row.replace("\\middlehline", "").replace("\\midrule", "").strip()
         if "&" not in row:
             continue
-        cells = row.split("&"); lab = cells[0].strip()
+        cells = row.split("&"); lab = re.sub(r"\s*\{?\((?:[RSBD](?:,\s*)?)+\)\}?\s*$", "", cells[0].strip())   # round 48: the class letter after the term
         rest = " & ".join(cells[1:])
         rest = re.sub(r"\\(?:ref|citet?|citep)(?:\[[^\]]*\])*\{[^}]*\}", " ", rest)
         rest = re.sub(r"\$\^\{?-?\d+\}?\$|\^\{-?\d+\}|_\{?\d+\}?|O\$_3\$|2-D|\\,\\%|~Tg|~km|~hPa|W\\,m", " ", rest)

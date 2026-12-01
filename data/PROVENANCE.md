@@ -41,6 +41,10 @@ wavenumber windows set in `sage3/trace_gases.py` by `python fetch/fetch_hitran.p
 | `model_scenario_test.json`, `model_scenario_fixed_mu0.json`, `model_fig3_test.json`, `model_cases/`, the same with the suffix `_julyfields`, the joins `model_scenario_compare*.json` and `model_cases_compare*.json`, `rrtmg_column*.json`, `rrtmg_column/` | runs of the model group's radiation code and of RRTMG on the sweep's states | the model group's code is not ours to publish |
 | `modtran_*.json`, `fig3_*.json`, `lederer_fig3.json` | MODTRAN 6.0.3 runs (the model group's per-angle columns and our cloudy columns) compared with the chain | MODTRAN is licensed software; only our derived comparison records are shipped, no MODTRAN code, input deck, data file or raw output |
 | `airs_lw_scene.json`, `airs_lw_scene.npz` | the AIRS reduction above | 7.5 GB download |
+| `heating_scene_uncertainty.json` | the yearly zonal AIRS spectra of 2003--2022 (a cache built from the same download) | 7.5 GB download |
+| `unmix_closure.json` | exact doubling--adding columns with the water columns of the model's reference state | the reference state belongs to the model group; everything else in the script is public |
+| `expected_model_components.json` | two passes of the sweep comparison on the rerun sweep fields | the sweep fields belong to the model group; `expected_model_heldout.json` is rejoined here from it |
+| `modtran_latitude_cloudy_o3b_rab_o3m_b0.1_{calcite,dolomite,alumina}.json` | kernel against the exact column on the day-91 columns of the MODTRAN comparison, other materials (no MODTRAN run enters these three) | the column states come with the MODTRAN run directories |
 | `epic_band_test.json`, `scene_verification.json`, `scene_verification_cells.npz` | the EPIC images and the scene verification on them | large download |
 | `optics_consistency.json` | comparison of the optical constants with the Part-1 code | needs the Part-1 code tree |
 | `outputs/paper1/restored_results_adopted_round81.json`, `outputs/particle_number_density.csv` | Part-1 results quoted in this paper | produced by the Part-1 repository |

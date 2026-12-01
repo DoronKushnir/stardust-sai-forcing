@@ -1,0 +1,55 @@
+\begin{table*}[p]
+\centering
+\caption{The tested domain of the conversion. Each row is one test of Sect.~\ref{sec:validation} or of the appendices. Ratios are the tested calculation over the reference. The last two columns give the global or median ratio and the largest local departure with its location. The layer optical depth is at $448$~nm. The quantity is the shortwave forcing unless the test states another.}
+\label{tab:validation_domain}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.6cm}p{1.9cm}p{1.9cm}p{1.9cm}p{0.9cm}p{2.6cm}p{0.9cm}p{2.5cm}}
+\toprule
+test & tested & material & cloud & $\tau_{448}$ & reference (independent?) & global & largest local \\
+\midrule
+MODTRAN columns, day 91, daily integral & adding kernel & silica, $d = 0.5~\mu$m & clear & 0.10 & MODTRAN (model group's runs) (yes) & 0.98 & 0.97 at $0$--$15^\circ$ \\
+MODTRAN columns, day 91, daily integral & exact column & silica, $d = 0.5~\mu$m & clear & 0.10 & MODTRAN (model group's runs) (yes) & 1.01 & 1.02 at $35$--$55^\circ$ \\
+MODTRAN columns, day 91, fixed solar angle (1097 columns) & adding kernel & silica, $d = 0.5~\mu$m & clear & 0.10 & MODTRAN (model group's runs) (yes) & 0.99 & 0.87 at poleward of $75^\circ$ (bin median) \\
+MODTRAN columns, day 91, fixed solar angle (1097 columns) & exact column & silica, $d = 0.5~\mu$m & clear & 0.10 & MODTRAN (model group's runs) (yes) & 1.01 & 0.92 at poleward of $75^\circ$ (bin median) \\
+MODTRAN overcast columns, day 91, daily integral & adding kernel & silica, $d = 0.5~\mu$m & stratus, $\tau_c = 5$ & 0.10 & MODTRAN (run in-house) (yes) & 0.93 & 0.84 at $55$--$75^\circ$ \\
+MODTRAN overcast columns, day 91, daily integral & exact column & silica, $d = 0.5~\mu$m & stratus, $\tau_c = 5$ & 0.10 & MODTRAN (run in-house) (yes) & 1.00 & 1.10 at $55$--$75^\circ$ \\
+MODTRAN overcast columns, day 91, daily integral & adding kernel & silica, $d = 0.5~\mu$m & stratus, $\tau_c = 20$ & 0.10 & MODTRAN (run in-house) (yes) & 0.98 & 0.76 at $55$--$75^\circ$ \\
+MODTRAN overcast columns, day 91, daily integral & exact column & silica, $d = 0.5~\mu$m & stratus, $\tau_c = 20$ & 0.10 & MODTRAN (run in-house) (yes) & 1.00 & 1.21 at $55$--$75^\circ$ \\
+exact column, day 91, daily integral, monitoring burden & adding kernel & four materials, $d = 0.5~\mu$m & clear & 0.006--0.010 & exact doubling--adding column (no (same optics and scene)) & 0.99--0.99 & 0.98 at $55$--$75^\circ$, silica \\
+exact column, day 91, daily integral, monitoring burden & adding kernel & four materials, $d = 0.5~\mu$m & HG cloud, $\tau_c = 5$ & 0.006--0.010 & exact doubling--adding column (no (same optics and scene)) & 1.00--1.02 & 0.88 at $55$--$75^\circ$, silica \\
+exact column, day 91, daily integral, monitoring burden & adding kernel & four materials, $d = 0.5~\mu$m & HG cloud, $\tau_c = 20$ & 0.006--0.010 & exact doubling--adding column (no (same optics and scene)) & 1.22--1.28 & 1.47 at $0$--$15^\circ$, alumina \\
+single column, fixed solar angle & adding kernel & silica, fresh PSD & clear & 0.01 & exact doubling--adding column (no (same optics)) & 1.00 & 0.89 at $\mu_0 = 1$, surface $0.2$ \\
+single overcast column, fixed solar angle & kernel, cloud depth solved to the albedo & silica, fresh PSD & HG cloud, $\tau_c = 0.5$--$50$ & 0.01 & exact doubling--adding column (no (same optics)) & 1.07 & 1.14 at $\tau_c = 5$, $\mu_0 = 0.5$ \\
+MODTRAN equatorial column, fixed solar angle (40 cloudy cases) & exact column & silica, $d = 0.5~\mu$m & stratus, $\tau_c = 1$--$20$ & 0.10 & MODTRAN (run in-house) (yes) & 0.97 & 0.56 at one case (cloud and angle not stored in the summary) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\centering
+\caption{Table~\ref{tab:validation_domain}, continued.}
+\label{tab:validation_domain_b}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{3.6cm}p{1.9cm}p{1.9cm}p{1.9cm}p{0.9cm}p{2.6cm}p{0.9cm}p{2.5cm}}
+\toprule
+test & tested & material & cloud & $\tau_{448}$ & reference (independent?) & global & largest local \\
+\midrule
+MODTRAN equatorial column, fixed solar angle (40 cloudy cases) & kernel, cloud depth solved to the albedo & silica, $d = 0.5~\mu$m & stratus, $\tau_c = 1$--$20$ & 0.10 & MODTRAN (run in-house) (yes) & 0.98 & -0.02 at one case (cloud and angle not stored in the summary) \\
+two-dimensional model sweep (452 cases) & full chain & silica, coagulated, 11 size bins & model clouds (median $\tau_c \approx 1$) & 0.08--0.15 & model, stratosphere-adjusted forcing, matched zero control (yes for the code; its scheme has documented errors) & 1.16 & 1.23 at injections at $0$--$15^\circ$ (band median) \\
+two-dimensional model sweep (452 cases) (net forcing) & full chain & silica, coagulated, 11 size bins & model clouds (median $\tau_c \approx 1$) & 0.08--0.15 & model, stratosphere-adjusted forcing, matched zero control (yes for the code; its scheme has documented errors) & 1.21 & 1.29 at injections at $0$--$15^\circ$ (band median) \\
+two-dimensional model sweep (452 cases) (LW term) & full chain & silica, coagulated, 11 size bins & model clouds (median $\tau_c \approx 1$) & 0.08--0.15 & model, stratosphere-adjusted forcing, matched zero control (yes for the code; its scheme has documented errors) & 1.04 & 1.07 at injections at $0$--$15^\circ$ (band median) \\
+two-dimensional model sweep (452 cases) (clear-sky SW forcing) & full chain & silica, coagulated, 11 size bins & clear & 0.08--0.15 & model clear-sky forcing (yes for the code) & 1.03 & 1.46 at daily-mean cosine 0.00--0.05 (13 cases) \\
+model radiation code on 28 sweep cases & full chain & silica, coagulated & model clouds & 0.08--0.15 & modified scheme, daily call (yes for the code) & 1.18 & 1.26 at injections at $0$--$15^\circ$ \\
+model radiation code on 28 sweep cases (clear-sky SW forcing) & full chain & silica, coagulated & clear & 0.08--0.15 & modified scheme, daily call (yes for the code) & 1.03 & 1.04 at injections at $35$--$55^\circ$ \\
+line-by-line heating column (heating per unit extinction) & heating observable on the observed scene & silica, fresh PSD & clear & thin & line-by-line column (HITRAN) (yes for the gas column; same particle optics) & 1.00 & -- \\
+line-by-line heating column (heating per unit extinction) & heating observable on the observed scene & calcite, fresh PSD & clear & thin & line-by-line column (HITRAN) (yes for the gas column; same particle optics) & 1.03 & -- \\
+line-by-line heating column (heating per unit extinction) & heating observable on the observed scene & dolomite, fresh PSD & clear & thin & line-by-line column (HITRAN) (yes for the gas column; same particle optics) & 1.04 & -- \\
+line-by-line heating column (heating per unit extinction) & heating observable on the observed scene & alumina, fresh PSD & clear & thin & line-by-line column (HITRAN) (yes for the gas column; same particle optics) & 0.99 & -- \\
+EPIC clear-sky reflectance by band (9 scenes) (clear-sky reflectance, 340--443 nm) & spectral scene & none & clear & none & DSCOVR/EPIC (official calibration) (yes) & 1.06 & 1.17 at 443 nm \\
+EPIC clear-sky reflectance by band (9 scenes) (clear-sky reflectance, 340--443 nm) & spectral scene & none & clear & none & DSCOVR/EPIC (official calibration) (yes) & 1.00 & 1.08 at 443 nm \\
+AIRS spectral OLR against CERES (broadband OLR) & longwave scene & none & all sky & none & CERES EBAF (partly (the AIRS spectral fluxes use CERES-based angular models)) & 1.00 & 1.01 at latitude +60 \\
+\bottomrule
+\end{tabular}
+\end{table*}

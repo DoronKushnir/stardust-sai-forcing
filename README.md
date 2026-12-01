@@ -59,7 +59,7 @@ pytest -q                            # the manuscript tables against the records
 
 The driver copies `records/shipped/` and `records/reference/` into `outputs/`, reruns the steps of the tier,
 and compares the records under `outputs/` with `records/reference/` (`tools/compare_records.py`, relative
-tolerance 1e-6). It then checks that the numbers of the four manuscript tables (`manuscript_tables/`) follow
+tolerance 1e-6). It then checks that the numbers of the manuscript tables (Tables 1--4 and the product-uncertainty table) (`manuscript_tables/`) follow
 from the records (`scripts/paper2_tables.py`). Logs go to `logs/`, figures to `figures/`; the figures of the
 paper are in `records/reference/figures/` for comparison.
 
@@ -100,7 +100,7 @@ particle record and the conditioning record are `fresh`; the master-curve record
 | `CSVFiles/`, `external/`, `GloSSAC/` | shipped input data (optical constants, digitized curves, gas tables, the GloSSAC subset) |
 | `records/shipped/` | records of the steps that are not regenerated here |
 | `records/reference/` | records, generated tables and figures of the paper for every other step |
-| `manuscript_tables/` | the four tables of the manuscript |
+| `manuscript_tables/` | the six tables of the manuscript, review markers stripped |
 | `reproduce.py`, `tools/compare_records.py` | the driver and the record comparison |
 | `data/PROVENANCE.md` | sources and licenses of all data |
 | `external_data/` | external data placed by the user (not tracked) |
@@ -122,7 +122,15 @@ unchanged.
 | Heating | `analyze_q_profile.py`, `analyze_q_maps.py`, `validate_q_lbl.py`, `validate_q_pinatubo.py`, `validate_q_rrtmg.py` | `q_profile.json`, `q_maps.json`, `validate_q_*.json` |
 | Error budget (with the budget table) | `paper2_error_budget.py` | `error_budget.json` |
 | Part-1 numbers quoted in the paper | `paper2_part1_numbers.py`, `paper2_optics_consistency.py` | `part1_numbers.json`, `optics_consistency.json` |
-| The four tables | `paper2_tables.py` | `outputs/paper2/tables/*.tex` |
+| Uncertainty of the delivered product (joint retrieval-to-product experiment, classified budget, partition amplitude, sampling) | `paper2_product_uncertainty.py`, `paper2_product_uncertainty_table.py` | `product_uncertainty.json`, `tables/product_uncertainty.tex` |
+| Closure of the albedo unmixing and of the finite-optical-depth factors on the exact spectral column | `paper2_unmix_closure.py` | `unmix_closure.json` (shipped: the water columns come from the model's reference state) |
+| Local longwave adjustment against a line-by-line full-column adjustment | `paper2_lw_fdh_column.py` | `lw_fdh_column.json` (tier `full`, HITRAN) |
+| Spectral and temperature sensitivity of the heating observable | `paper2_heating_scene_uncertainty.py` | `heating_scene_uncertainty.json` (shipped: AIRS yearly spectra) |
+| Held-out test of the expected model forcing | `paper2_expected_model_heldout.py` | `expected_model_components.json` (shipped: needs the sweep fields), `expected_model_heldout.json` (join) |
+| Kernel against the exact column for calcite, dolomite and alumina | `paper2_modtran_latitude_cloudy.py --material` | `modtran_latitude_cloudy_o3b_rab_o3m_b0.1_<material>.json` (shipped: on the MODTRAN columns) |
+| Tested domain of the conversion with the largest local departures | `paper2_validation_domain.py` | `validation_domain.json`, `tables/validation_domain.tex` |
+| Pinatubo: what the calculation ingests and the range of the export fraction | `paper2_pinatubo_export_range.py` | `pinatubo_export_range.json` |
+| The six tables | `paper2_tables.py` (Tables 1--4), `paper2_product_uncertainty_table.py`, `paper2_validation_domain.py` | `outputs/paper2/tables/*.tex` |
 
 ## The model sweep and the model group's radiation code
 
@@ -164,6 +172,27 @@ shipped) and brought to the format that `validate_srf_model.py` reads. The drive
 code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
+
+Round 48 of the paper, second snapshot (1 December 2026, the revision after the internal referee report): eight
+scripts and their records were added (product uncertainty, unmixing closure, full-column longwave test, heating
+sensitivity, held-out expected model, other-material kernel test, tested-domain table, Pinatubo range). Both lower
+tiers were run in a clean copy of the tracked files with the solar spectrum as the only external file.
+
+| Tier | Compared | Fresh | Cached | Seeded | Differ |
+|---|---|---|---|---|---|
+| `joins` | 53 | 1 | 15 | 37 | 0 |
+| `particle` | 53 | 5 | 17 | 31 | 0 |
+
+In the `particle` tier the fresh records are the particle record and its master-curve table, the conditioning
+record, the diffusivity record and the product-uncertainty record (the joint experiment, about 18 min). The
+held-out record, the tested-domain record and table, the Pinatubo range and the product-uncertainty table are
+joins of shipped or reference records. The manuscript copies of Tables 1--4 and of the product-uncertainty table
+pass their checks; the tested-domain table is generated and has no separate check. `lw_fdh_column.json` belongs
+to tier `full` (HITRAN line data) and was not rerun here. `unmix_closure.json`, `heating_scene_uncertainty.json`,
+`expected_model_components.json` and the three other-material kernel records are shipped and cannot be
+regenerated from this repository (see `data/PROVENANCE.md`, Sect. 3).
+
+First snapshot of round 48:
 
 Round 48 of the paper (1 December 2026, after the internal referee report): the `particle` tier was run in a clean
 copy of the tracked files with the solar spectrum as the only external file (no CERES, surface-reflectivity, AIRS

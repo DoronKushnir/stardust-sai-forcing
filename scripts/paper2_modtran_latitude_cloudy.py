@@ -206,6 +206,11 @@ def compare(args) -> None:
     rl, srfgeo, ext2alb, specscene, rx, ak, ca = fa.rl, fa.srfgeo, fa.ext2alb, fa.specscene, fa.rx, fa.ak, fa.ca
     gasabs = fa.gasabs
     gas = not args.no_gas; tag = fa.variant_tag(args) + (f"_b{args.burden_scale:g}" if args.burden_scale != 1.0 else "")
+    # round 48 (referee comment 6): --material runs the chain's kernel and exact column for another material in the same layer
+    # geometry (same mass, radius and width; its own density and optical constants).  MODTRAN was run with the silica layer
+    # only, so for another material only kernel/exact is a test and the record's MODTRAN ratios are meaningless.
+    MAT = args.material; mtag = "" if MAT == "silica" else f"_{MAT}"; tag += mtag
+    rho_mat = rl.RHO if MAT == "silica" else ext2alb.MATERIALS[MAT]["rho_kg_m3"]
     t0 = time.time()
     cases = json.load(open(RUNS / "cases.json"))
     toa = {}
@@ -246,11 +251,11 @@ def compare(args) -> None:
 
     # the kernel is always the operational chain (its own Mie optics, the 6000-K Planck weight, ozone above the layer
     # at secant 2, no above-layer Rayleigh attenuation); the exact column follows the variant options
-    ens_k = srfgeo.ensemble_phase("silica", rl.R_PART_NM, rl.SIGMA)
+    ens_k = srfgeo.ensemble_phase(MAT, rl.R_PART_NM, rl.SIGMA)
     lam = ens_k["lam_m"]
-    m_p = rl.RHO * (4.0 / 3.0) * np.pi * (rl.R_PART_NM * 1e-9) ** 3
+    m_p = rho_mat * (4.0 / 3.0) * np.pi * (rl.R_PART_NM * 1e-9) ** 3
     N_col = (rl.M_TOT_TG * 1e9 / rl.A_EARTH) / m_p * args.burden_scale
-    K = ak.Kernel(ens_k, f"valsrf_r{rl.R_PART_NM:.0f}_s{rl.SIGMA:.2f}")
+    K = ak.Kernel(ens_k, f"valsrf{mtag}_r{rl.R_PART_NM:.0f}_s{rl.SIGMA:.2f}")
     s_lk = fa.solar_spectrum(lam, "planck" if args.no_top else "modtran")      # round 33: the chain's solar weight
     _kernels = {}
     tau_ra_k = specscene.rayleigh_tau(lam) * (1.0 - (1.0 - np.exp(-fa.Z_LAYER_KM / specscene.H_RAYLEIGH_KM)))
@@ -263,10 +268,10 @@ def compare(args) -> None:
         key = (int(round(n_ab_du / 10.0)), int(round(n_below_du / 10.0)))
         if key not in _kernels:
             top = ak.above_layer_top(lam, tau_ra_k, sig_o3_k * key[0] * 10.0 * specscene.DU_M2, sig_o3_k * key[1] * 10.0 * specscene.DU_M2)
-            _kernels[key] = ak.Kernel(ens_k, f"valsrf_r{rl.R_PART_NM:.0f}_s{rl.SIGMA:.2f}", top=top)
+            _kernels[key] = ak.Kernel(ens_k, f"valsrf{mtag}_r{rl.R_PART_NM:.0f}_s{rl.SIGMA:.2f}", top=top)
         return _kernels[key]
     tau_k = N_col * ens_k["k_ext"]; omega_k = ens_k["omega"]
-    cache = ext2alb.CACHE_DIR / f"valsrf_beta_mu_r{rl.R_PART_NM:.0f}_s{rl.SIGMA:.2f}.npz"
+    cache = ext2alb.CACHE_DIR / f"valsrf{mtag}_beta_mu_r{rl.R_PART_NM:.0f}_s{rl.SIGMA:.2f}.npz"
     beta_mu = np.load(cache)["beta_mu"] if cache.exists() else srfgeo.beta_of_mu0(ens_k)
     ens = fa.sap_optics(ens_k, N_col) if args.sap_optics else ens_k
     s_l = fa.solar_spectrum(lam, args.solar)
@@ -435,7 +440,7 @@ def compare(args) -> None:
                     "cloud at 2-3 km scaled to tau_c at 550 nm, the Fig.-3 silica layer on/off; chain = exact doubling-adding column "
                     "(conservative HG cloud) and adding kernel at the cloud's optical depth on the same columns; 'daily' = 24-h mean "
                     "forcing per Tg by hour-angle quadrature; bands = cos-weighted means over |latitude|",
-               setup=dict(M_Tg=rl.M_TOT_TG * args.burden_scale, burden_scale=args.burden_scale, r_nm=rl.R_PART_NM, sigma=rl.SIGMA, tau449_chain=tau449, z_layer_km=fa.Z_LAYER_KM, cloud_z_km=CLOUD_Z_KM,
+               setup=dict(material=MAT, M_Tg=rl.M_TOT_TG * args.burden_scale, burden_scale=args.burden_scale, r_nm=rl.R_PART_NM, sigma=rl.SIGMA, tau449_chain=tau449, z_layer_km=fa.Z_LAYER_KM, cloud_z_km=CLOUD_Z_KM,
                           g_cloud=G_CLOUD, tau_c=TAU_C, day=DAY, S0=S0, gas=gas, sap_optics=bool(args.sap_optics), solar=args.solar,
                           o3_below=bool(args.o3_below), ray_above=bool(args.ray_above), o3_matrix=bool(args.o3_matrix), n_columns=len(mod),
                           inhouse_clear_over_model_group=dict(median=float(np.median(ratios)), p10=float(np.percentile(ratios, 10)),
@@ -549,6 +554,8 @@ def main() -> None:
     ap.add_argument("mode", choices=["build", "run", "compare", "figure"])
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--no-gas", action="store_true")
+    ap.add_argument("--material", default="silica", choices=["silica", "calcite", "dolomite", "alumina"],
+                    help="round 48: the chain's kernel and exact column for another material in the same layer geometry (record tag _<material>; kernel/exact only)")
     ap.add_argument("--burden-scale", type=float, default=1.0,
                     help="scale the layer burden (round 33b: 0.1 = the monitoring scale, tau449 0.01); MODTRAN, run at 10 Tg, is scaled linearly, so only kernel/exact is a test")
     fa_mod = _load("paper2_modtran_fixed_angle") if "compare" in sys.argv or "figure" in sys.argv else None

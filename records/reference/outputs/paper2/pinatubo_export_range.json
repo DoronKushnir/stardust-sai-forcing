@@ -1,0 +1,90 @@
+{
+ "note": "paper2_pinatubo_export_range.py -- round 48 (referee comment 7): what the Pinatubo calculation of Sect. 7.5 ingests, and the\nconditional range of the 'exported fraction' it implies.\n\nvalidate_q_pinatubo.py ingests (i) the GloSSAC v2.23 tropical extinction at 525 and 1020 nm (a measured record), (ii) the\nobserved peak 30-hPa tropical warming as an INTERVAL, 2.5-3 K, with a peak-time interval (Labitzke and McCormick 1992; no\nobserved temperature time series is read), and (iii) a published radiative-MODEL estimate of the peak heating, 0.2-0.3 K/day\n(Stenchikov et al. 1998; not an observed heating rate).  Its effective damping time is the observed peak warming divided by\nthe calculated peak heating, tau_eff = dT_obs / Q_peak, and its exported fraction is 1 - tau_eff / tau_r.  The curve drawn in\npanel (d) of the figure passes through the observed peak by construction, so the figure does not test the decay.\n\nThis script evaluates 1 - (dT_obs / Q) / tau_r over the stated intervals of dT_obs (2.5-3 K) and of the radiative relaxation\ntime tau_r (30-100 d), for the calculated heating (30-hPa mean and layer peak, observed and piecewise scenes) and for the\npublished model heating (0.2-0.3 K/day).  The ranges are sensitivity ranges over the assumptions, not confidence intervals:\nheat storage, vertical advection and adiabatic cooling, the QBO and the ozone perturbation are not separated by one peak.\nIt also recomputes the peak of the tropical 525-nm optical-depth anomaly and its month from the GloSSAC file when present.",
+ "dT_obs_K": [
+  2.5,
+  3.0
+ ],
+ "tau_r_d": [
+  30.0,
+  100.0
+ ],
+ "observed_scene": {
+  "calculated": {
+   "heating_K_day": [
+    0.5144930933758186,
+    0.5321325995100792
+   ],
+   "tau_eff_d": [
+    4.698077137731621,
+    5.83098206492076
+   ],
+   "exported_fraction": [
+    0.805633931169308,
+    0.9530192286226837
+   ],
+   "at_tau_r_50d": [
+    0.8833803587015848,
+    0.9060384572453676
+   ]
+  },
+  "record_exported_fraction": 0.8930986621431194,
+  "record_tau_eff_d": 5.34506689284403,
+  "calculated_over_published_model_heating": [
+   1.773775331700264,
+   2.660662997550396
+  ],
+  "radiative_only_overshoot": 8.24809061247817,
+  "tau525_anomaly_peak_record": 0.17671628296375275
+ },
+ "piecewise_scene": {
+  "calculated": {
+   "heating_K_day": [
+    0.42256822790081794,
+    0.43699058882864206
+   ],
+   "tau_eff_d": [
+    5.720947004147794,
+    7.099445253854101
+   ],
+   "exported_fraction": [
+    0.76335182487153,
+    0.9427905299585221
+   ],
+   "at_tau_r_50d": [
+    0.858011094922918,
+    0.8855810599170442
+   ]
+  },
+  "record_exported_fraction": 0.8698435036793415,
+  "record_tau_eff_d": 6.507824816032926,
+  "calculated_over_published_model_heating": [
+   1.4566352960954736,
+   2.1849529441432103
+  ],
+  "radiative_only_overshoot": 6.776598157638352,
+  "tau525_anomaly_peak_record": 0.17671628296375275
+ },
+ "published_model_heating": {
+  "heating_K_day": [
+   0.2,
+   0.3
+  ],
+  "tau_eff_d": [
+   8.333333333333334,
+   15.0
+  ],
+  "exported_fraction": [
+   0.5,
+   0.9166666666666666
+  ],
+  "at_tau_r_50d": [
+   0.7,
+   0.8333333333333333
+  ]
+ },
+ "glossac": {
+  "tau525_anomaly_peak": 0.17671625316143036,
+  "peak_yyyymm": 199110,
+  "rule": "tropics |lat| <= 20 deg cos-weighted, 16-32 km, 1989-1990 mean subtracted and clipped at zero, as validate_q_pinatubo.py"
+ }
+}

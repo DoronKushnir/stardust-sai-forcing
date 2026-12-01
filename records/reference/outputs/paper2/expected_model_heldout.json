@@ -1,0 +1,356 @@
+{
+ "note": "held-out evaluation of the model forcing expected from its documented errors, E = A / c + B x C0 per case (expected_model_components.json).  c = clear-sky closure (median chain/model clear-sky shortwave) of the CALIBRATION cases; the expected forcing is evaluated on the TEST cases only.  Ingredients: c from the sweep (calibrated, held out here); B from the 28 cases run with the model's code on seven injection cells of the sweep (the split 'calibrate the 7 cells' keeps those cells out of the test set); R(mu0, tau_c) from single-column tests at fixed angle (independent of the sweep)",
+ "sweep_tag": "_rerun2611_az",
+ "n_cases": 452,
+ "B": 1.0036618363253749,
+ "cells_of_the_28_cases": [
+  "m1deg_68hpa",
+  "m21deg_68hpa",
+  "m41deg_68hpa",
+  "m61deg_68hpa",
+  "p21deg_68hpa",
+  "p41deg_68hpa",
+  "p61deg_68hpa"
+ ],
+ "in_sample": {
+  "n_calibration": 452,
+  "n_test": 452,
+  "clear_closure_used": 1.0295758781606594,
+  "clear_closure_of_test_cases": 1.0295758781606594,
+  "expected_over_model_sw": {
+   "median": 0.988027657189605,
+   "p10": 0.8095240515778472,
+   "p90": 1.0992041662251382
+  },
+  "unexplained_sw_pct": 1.1972342810395054,
+  "expected_net_over_model_net": {
+   "median": 0.9728391978993485,
+   "p10": 0.7668551438389957,
+   "p90": 1.1100441170083553,
+   "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+  },
+  "chain_over_model_sw_median": 1.1550300712685155,
+  "chain_over_expected_sw_median": 1.1505314237144588,
+  "record_value": 0.988027657189605,
+  "record_clear_closure": 1.0295758781606594
+ },
+ "splits": {
+  "season: calibrate DJF+MAM, predict JJA+SON": {
+   "n_calibration": 226,
+   "n_test": 226,
+   "clear_closure_used": 1.0313516773555254,
+   "clear_closure_of_test_cases": 1.0272844905747474,
+   "expected_over_model_sw": {
+    "median": 0.9690048923739126,
+    "p10": 0.7989196728206791,
+    "p90": 1.100083016833998
+   },
+   "unexplained_sw_pct": 3.099510762608737,
+   "expected_net_over_model_net": {
+    "median": 0.9546650279317109,
+    "p10": 0.759378248616239,
+    "p90": 1.114061380640956,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1360663486989582,
+   "chain_over_expected_sw_median": 1.1457994129324156
+  },
+  "season: calibrate JJA+SON, predict DJF+MAM": {
+   "n_calibration": 226,
+   "n_test": 226,
+   "clear_closure_used": 1.0272844905747474,
+   "clear_closure_of_test_cases": 1.0313516773555254,
+   "expected_over_model_sw": {
+    "median": 1.0014406217759122,
+    "p10": 0.8446654966347077,
+    "p90": 1.0877071727872631
+   },
+   "unexplained_sw_pct": -0.14406217759121986,
+   "expected_net_over_model_net": {
+    "median": 0.9847858609507882,
+    "p10": 0.7917442648756446,
+    "p90": 1.09671529308583,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1700455459677124,
+   "chain_over_expected_sw_median": 1.1537770510579783
+  },
+  "season: calibrate DJF+JJA, predict MAM+SON": {
+   "n_calibration": 226,
+   "n_test": 226,
+   "clear_closure_used": 1.0217430462503612,
+   "clear_closure_of_test_cases": 1.030699623178409,
+   "expected_over_model_sw": {
+    "median": 1.0224637268826466,
+    "p10": 0.8395170825730709,
+    "p90": 1.1147191072863325
+   },
+   "unexplained_sw_pct": -2.246372688264664,
+   "expected_net_over_model_net": {
+    "median": 1.012973591991558,
+    "p10": 0.7933008496236469,
+    "p90": 1.1349363258612133,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1791241693784618,
+   "chain_over_expected_sw_median": 1.1533625585711702
+  },
+  "season: calibrate MAM+SON, predict DJF+JJA": {
+   "n_calibration": 226,
+   "n_test": 226,
+   "clear_closure_used": 1.030699623178409,
+   "clear_closure_of_test_cases": 1.0217430462503612,
+   "expected_over_model_sw": {
+    "median": 0.9578354811779712,
+    "p10": 0.7882786772160644,
+    "p90": 1.070917140898177
+   },
+   "unexplained_sw_pct": 4.216451882202876,
+   "expected_net_over_model_net": {
+    "median": 0.9414417674777745,
+    "p10": 0.7317333799745716,
+    "p90": 1.0621910050560133,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1306184812544298,
+   "chain_over_expected_sw_median": 1.144304402888047
+  },
+  "season: calibrate DJF+SON, predict MAM+JJA": {
+   "n_calibration": 226,
+   "n_test": 226,
+   "clear_closure_used": 1.0320017744747407,
+   "clear_closure_of_test_cases": 1.0183800019993672,
+   "expected_over_model_sw": {
+    "median": 0.9662504847551163,
+    "p10": 0.7968445023798758,
+    "p90": 1.064690782774596
+   },
+   "unexplained_sw_pct": 3.3749515244883677,
+   "expected_net_over_model_net": {
+    "median": 0.947262773772162,
+    "p10": 0.7450510972302109,
+    "p90": 1.066235165975996,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1318031389822123,
+   "chain_over_expected_sw_median": 1.154570909808408
+  },
+  "season: calibrate MAM+JJA, predict DJF+SON": {
+   "n_calibration": 226,
+   "n_test": 226,
+   "clear_closure_used": 1.0183800019993672,
+   "clear_closure_of_test_cases": 1.0320017744747407,
+   "expected_over_model_sw": {
+    "median": 1.0188449267293564,
+    "p10": 0.8400246699140572,
+    "p90": 1.1144339397381173
+   },
+   "unexplained_sw_pct": -1.8844926729356448,
+   "expected_net_over_model_net": {
+    "median": 1.0104455891618032,
+    "p10": 0.7924859001712448,
+    "p90": 1.135890400358619,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1777646632487644,
+   "chain_over_expected_sw_median": 1.1442199315353179
+  },
+  "cells: calibrate even cells, predict odd": {
+   "n_calibration": 228,
+   "n_test": 224,
+   "clear_closure_used": 1.0295758781606594,
+   "clear_closure_of_test_cases": 1.0297243979430912,
+   "expected_over_model_sw": {
+    "median": 0.994704650544341,
+    "p10": 0.8331026591780055,
+    "p90": 1.0981985596545245
+   },
+   "unexplained_sw_pct": 0.5295349455659015,
+   "expected_net_over_model_net": {
+    "median": 0.9778441826171476,
+    "p10": 0.7883269397962259,
+    "p90": 1.1095670279625698,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.154866546555907,
+   "chain_over_expected_sw_median": 1.154086779142997
+  },
+  "cells: calibrate odd cells, predict even": {
+   "n_calibration": 224,
+   "n_test": 228,
+   "clear_closure_used": 1.0297243979430912,
+   "clear_closure_of_test_cases": 1.0295758781606594,
+   "expected_over_model_sw": {
+    "median": 0.9825982392290393,
+    "p10": 0.7985275176760311,
+    "p90": 1.0992462283253681
+   },
+   "unexplained_sw_pct": 1.7401760770960673,
+   "expected_net_over_model_net": {
+    "median": 0.9721739139410868,
+    "p10": 0.7464209013416655,
+    "p90": 1.1089837426767462,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1550300712685155,
+   "chain_over_expected_sw_median": 1.1475279469190758
+  },
+  "cells: calibrate the 7 cells of the 28 model-code cases, predict the other cells": {
+   "n_calibration": 28,
+   "n_test": 424,
+   "clear_closure_used": 1.0287916043880272,
+   "clear_closure_of_test_cases": 1.0295758781606594,
+   "expected_over_model_sw": {
+    "median": 0.9861432437991212,
+    "p10": 0.8093211878408362,
+    "p90": 1.0986486551043708
+   },
+   "unexplained_sw_pct": 1.3856756200878784,
+   "expected_net_over_model_net": {
+    "median": 0.9730622136695642,
+    "p10": 0.7564242983188226,
+    "p90": 1.1100791503788032,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1538641885895866,
+   "chain_over_expected_sw_median": 1.1515277110163207
+  },
+  "hemisphere: calibrate southern injections, predict northern": {
+   "n_calibration": 232,
+   "n_test": 220,
+   "clear_closure_used": 1.0313516773555254,
+   "clear_closure_of_test_cases": 1.0261890946273362,
+   "expected_over_model_sw": {
+    "median": 0.9717171246107827,
+    "p10": 0.8009910690077512,
+    "p90": 1.0809360108761226
+   },
+   "unexplained_sw_pct": 2.8282875389217255,
+   "expected_net_over_model_net": {
+    "median": 0.948622603704824,
+    "p10": 0.7464113421899496,
+    "p90": 1.0817517310825946,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1469967542075288,
+   "chain_over_expected_sw_median": 1.1545382650391263
+  },
+  "hemisphere: calibrate northern injections, predict southern": {
+   "n_calibration": 220,
+   "n_test": 232,
+   "clear_closure_used": 1.0261890946273362,
+   "clear_closure_of_test_cases": 1.0313516773555254,
+   "expected_over_model_sw": {
+    "median": 1.0075554969555132,
+    "p10": 0.8191100995111478,
+    "p90": 1.1068510924532469
+   },
+   "unexplained_sw_pct": -0.7555496955513163,
+   "expected_net_over_model_net": {
+    "median": 0.9980133528573827,
+    "p10": 0.771899677083014,
+    "p90": 1.1180957790124484,
+    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+   },
+   "chain_over_model_sw_median": 1.1616029023360799,
+   "chain_over_expected_sw_median": 1.1476743160728635
+  }
+ },
+ "heldout_summary": {
+  "n_splits": 11,
+  "expected_over_model_sw_median_min": 0.9578354811779712,
+  "expected_over_model_sw_median_max": 1.0224637268826466,
+  "expected_over_model_sw_median_mean": 0.9889598989848829,
+  "unexplained_sw_pct_range": [
+   -2.246372688264664,
+   4.216451882202876
+  ],
+  "unexplained_sw_abs_max_pct": 4.216451882202876,
+  "expected_net_over_model_net_median_min": 0.9414417674777745,
+  "expected_net_over_model_net_median_max": 1.012973591991558,
+  "unexplained_net_abs_max_pct": 5.855823252222548
+ },
+ "no_sweep_calibration": {
+  "note": "no ingredient from the sweep forcing: c replaced by the kernel-to-modified-scheme ratio on the day-91 clear-sky MODTRAN columns (lederer_fig3.json columns/bands/global_le80/kernel_over_run/bypass_daily; one day, one monodisperse layer), all 452 cases",
+  "n_calibration": 0,
+  "n_test": 452,
+  "clear_closure_used": 0.965817120700787,
+  "clear_closure_of_test_cases": 1.0295758781606594,
+  "expected_over_model_sw": {
+   "median": 1.0168939022791816,
+   "p10": 0.8303033313540547,
+   "p90": 1.1277191026718343
+  },
+  "unexplained_sw_pct": -1.6893902279181638,
+  "expected_net_over_model_net": {
+   "median": 1.0085035959776074,
+   "p10": 0.7923549604955488,
+   "p90": 1.147204479645912,
+   "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+  },
+  "chain_over_model_sw_median": 1.1550300712685155,
+  "chain_over_expected_sw_median": 1.122510687786376
+ },
+ "column_tests_only": {
+  "note": "c = 1 and B = 1: only R(mu0, tau_c), the two-stream cloud column against the exact column at fixed angle (single-column tests with stock RRTMG-SW; no ingredient from the sweep or from the model group's code), all 452 cases",
+  "n_calibration": 0,
+  "n_test": 452,
+  "clear_closure_used": 1.0,
+  "clear_closure_of_test_cases": 1.0295758781606594,
+  "expected_over_model_sw": {
+   "median": 0.9995408396777766,
+   "p10": 0.8167916600573052,
+   "p90": 1.1096905325008546
+  },
+  "unexplained_sw_pct": 0.04591603222233731,
+  "expected_net_over_model_net": {
+   "median": 0.9857199937493425,
+   "p10": 0.7756974150588699,
+   "p90": 1.1228679964007846,
+   "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+  },
+  "chain_over_model_sw_median": 1.1550300712685155,
+  "chain_over_expected_sw_median": 1.1407464183000555
+ },
+ "column_tests_and_model_code": {
+  "note": "c = 1, B from the 28 cases: no ingredient from the sweep forcing",
+  "n_calibration": 0,
+  "n_test": 452,
+  "clear_closure_used": 1.0,
+  "clear_closure_of_test_cases": 1.0295758781606594,
+  "expected_over_model_sw": {
+   "median": 1.0015855067390609,
+   "p10": 0.8185684958029169,
+   "p90": 1.1120772650489574
+  },
+  "unexplained_sw_pct": -0.15855067390608824,
+  "expected_net_over_model_net": {
+   "median": 0.9887661239678649,
+   "p10": 0.7784325677671716,
+   "p90": 1.12630000934237,
+   "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
+  },
+  "chain_over_model_sw_median": 1.1550300712685155,
+  "chain_over_expected_sw_median": 1.1382819966945998
+ },
+ "no_correction": {
+  "note": "c = 1, B = 1, R = 1: the chain itself (for reference)",
+  "chain_over_model_sw_median": 1.1550300712685155,
+  "chain_net_over_model_net_median": 1.2066747956594246,
+  "chain_lw_over_model_lw_median": 1.04082899557531
+ },
+ "per_case_spread": {
+  "note": "expected/actual per case, in-sample c",
+  "p10": 0.8095240515778472,
+  "p90": 1.0992041662251382
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}
