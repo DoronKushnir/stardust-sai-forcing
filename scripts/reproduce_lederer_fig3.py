@@ -488,30 +488,32 @@ def main() -> None:
         ref_lat, ref = lat_m[o], rf_m[o]
     ref_i = np.interp(lat, ref_lat, ref)                       # the reference the ratios are taken to
 
-    fig, (ax, axr) = plt.subplots(1, 2, figsize=(15.0 / 2.54, 15.0 / 2.54 * 0.66))
-    ax.plot(*dig["modtran"].T, "-", color="0.6", lw=1.0, label="MODTRAN, published curve (digitized)")
+    # round 44 (larger legend font): one legend for both panels at the body size, under the panels, in two columns
+    import paper2_style as _ps
+    _W = 15.0 / 2.54; _H_AX = _W * 0.40; _H_LEG = _ps.legend_height_in(8, 2)
+    fig, (ax, axr) = plt.subplots(1, 2, figsize=(_W, _H_AX + _H_LEG + 0.55))
+    ax.plot(*dig["modtran"].T, "-", color="0.6", lw=1.0, label="MODTRAN, published curve")
     if cols is not None:
-        ax.plot(cols["lat"], cols["modtran"], "k-", lw=1.8, label="MODTRAN, its columns integrated over the day")
+        ax.plot(cols["lat"], cols["modtran"], "k-", lw=1.8, label="MODTRAN columns")
     if run is not None:
-        ax.plot(run["lat"], run["twostream_hourly"], "-", color="tab:blue", lw=1.0, label="original RRTMG, hourly (the model's code)")
-        ax.plot(run["lat"], run["twostream_daily"], "--", color="tab:blue", lw=1.0, label="original RRTMG, daily call (the model's code)")
-        ax.plot(run["lat"], run["bypass_daily"], "--", color="tab:red", lw=1.3, label="modified RRTMG, daily call (the model's code)")
-        ax.plot(run["lat"], run["bypass_hourly"], "-", color="tab:red", lw=0.8, label="modified RRTMG, hourly (the model's code)")
+        ax.plot(run["lat"], run["twostream_hourly"], "-", color="tab:blue", lw=1.0, label="original RRTMG, hourly")
+        ax.plot(run["lat"], run["twostream_daily"], "--", color="tab:blue", lw=1.0, label="original RRTMG, daily call")
+        ax.plot(run["lat"], run["bypass_daily"], "--", color="tab:red", lw=1.3, label="modified RRTMG, daily call")
+        ax.plot(run["lat"], run["bypass_hourly"], "-", color="tab:red", lw=0.8, label="modified RRTMG, hourly")
     else:
         ax.plot(*dig["rrtmg3d"].T, "-", color="tab:blue", lw=1.0, label="original RRTMG, hourly (digitized)")
         ax.plot(*dig["rrtmg2d_orig"].T, "--", color="tab:blue", lw=1.0, label="original RRTMG, daily call (digitized)")
         ax.plot(*dig["rrtmg2d_mod"].T, "--", color="tab:red", lw=1.3, label="modified RRTMG, daily call (digitized)")
     if cols is not None:
-        ax.plot(cols["lat"], cols["kernel"], "-", color="tab:olive", lw=1.6, label="chain, adding kernel on the columns")
+        ax.plot(cols["lat"], cols["kernel"], "-", color="tab:olive", lw=1.6, label="chain, adding kernel")
         if cols["exact_full"] is not None:
-            ax.plot(cols["lat"], cols["exact_full"], "--", color="k", lw=1.1, label="exact column on the columns, complete above-layer column")
+            ax.plot(cols["lat"], cols["exact_full"], "--", color="k", lw=1.1, label="exact column")
     # round 37: the chain on a scene solved to the model's annual-mean albedo is no longer drawn (its numbers stay in the record)
     ax.set_ylabel("SW forcing per burden [W m$^{-2}$ Tg$^{-1}$]")
     ax.set_xlabel("latitude [deg]")
     ax.set_xlim(-90, 90); ax.set_xticks([-90, -60, -30, 0, 30, 60, 90])
-    ax.set_title("(a)", fontsize=10, loc="left")
+    _ps.letter(ax, "(a)", x=0.03, y=0.12)
     ax.set_ylim(-0.9, 0.05)
-    ax.legend(fontsize=5.6, loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=1, frameon=False, handlelength=2.4)
 
     if cols is not None:
         axr.plot(cols["lat"], np.interp(cols["lat"], lat_m[o], rf_m[o]) / cols["modtran"], "-", color="0.6", lw=1.0, label="published curve / columns")
@@ -533,10 +535,10 @@ def main() -> None:
     axr.set_xlim(-90, 90); axr.set_xticks([-90, -60, -30, 0, 30, 60, 90])
     axr.set_xlabel("latitude [deg]")
     axr.set_ylabel("ratio to MODTRAN (columns)")
-    axr.set_title("(b)", fontsize=10, loc="left")
-    axr.legend(fontsize=5.6, loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=1, frameon=False, handlelength=2.4)
-
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.95, bottom=0.42, wspace=0.32)
+    _ps.letter(axr, "(b)", x=0.45, y=0.97)
+    _h, _l = ax.get_legend_handles_labels()
+    _frac = _ps.legend_below(fig, _h, _l, ncol=2)
+    fig.tight_layout(rect=(0, _frac, 1, 1))
     FIG_DIR.mkdir(exist_ok=True)
     out_png = FIG_DIR / "reproduce_lederer_fig3.png"
     fig.savefig(out_png, dpi=300, bbox_inches="tight")
