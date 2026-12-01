@@ -52,8 +52,9 @@ SULFATE_OPTICS = os.environ.get("SULFATE_OPTICS", "lm65")
 # round 42: the sweep of the paper's model comparison (Sect. 6.3).  validate_srf_model.py writes one record set per sweep
 # (env SWEEP_SET, SWEEP_TARGET); the consumers of the paper's sweep numbers (tables, derived numbers, error budget) read
 # the set named here.  '_rerun2611_az' = the model group's rerun of 20-21 Nov 2026 (corrected radiation code), the
-# matched zero-aerosol control subtracted from the model forcing.  '' = the July 2026 sweep, raw target (the earlier set;
-# the 28 cases and the one-scenario test run with the model's code use the July aerosol fields and read that set).
+# matched zero-aerosol control subtracted from the model forcing.  '' = the July 2026 sweep, raw target (the earlier set).
+# Round 43: the 28 cases and the one-scenario test run with the model's code use the aerosol fields of this sweep as well, and
+# their joins (paper2_model_scenario_compare.py, paper2_model_cases_compare.py) follow this tag.
 SWEEP_TAG = os.environ.get("PAPER_SWEEP_TAG", "_rerun2611_az")
 SWEEP_ENV = {"": {}, "_az": {"SWEEP_TARGET": "matched_zero"}, "_rerun2611": {"SWEEP_SET": "rerun2611"},
              "_rerun2611_az": {"SWEEP_SET": "rerun2611", "SWEEP_TARGET": "matched_zero"}}[SWEEP_TAG]

@@ -199,7 +199,7 @@
   "phi_n8_over_fresh": 1.7232566669140734
  },
  "above_layer": {
-  "rule": "reduction of the global annual conversion, 1 - adopted / variant, per cent.  'no_column_terms' = the kernel without the four above-layer terms and the solves without the ozone transmission, measured solar spectrum; 'no_ozone_in_solves' = the column terms in the kernel only; 'planck_no_column_terms' = the first with the 6000-K Planck weight (record of round 33b: silica only is current, the other materials are on the earlier optical convention and are not quoted)",
+  "rule": "reduction of the global annual conversion, 1 - adopted / variant, per cent.  'no_column_terms' = the kernel without the four above-layer terms and the solves without the ozone transmission, measured solar spectrum; 'no_ozone_in_solves' = the column terms in the kernel only; 'planck_no_column_terms' = the first with the 6000-K Planck weight.  The three variant records are written by paper2_above_layer_decomposition.py at the present configuration",
   "column_terms_and_ozone_in_solves_pct": {
    "silica": 11.322564086008846,
    "calcite": 9.73958561969045,
@@ -221,9 +221,9 @@
    "alumina": 6.00109105243577,
    "silica_N8": 5.399019066574695
   },
-  "measured_spectrum_silica_pct": 3.0000950930907044,
-  "total_silica_pct": 13.98297148954314,
-  "total_silica_N8_pct": 6.377126717592985
+  "measured_spectrum_silica_pct": 2.992893962079979,
+  "total_silica_pct": 13.976585711206024,
+  "total_silica_N8_pct": 6.407047433996782
  },
  "fig3": {
   "rule": "ratios on the day-91 MODTRAN columns (lederer_fig3.json columns/bands); the runs are those of the model group's code",
@@ -278,24 +278,24 @@
    "stardust_2d_inputs": "0.1.0"
   },
   "modified_over_native_fixed_mu0": {
-   "0.05": 3.855322639424688,
-   "0.10": 3.3361649215077795,
-   "0.20": 2.3056046407894613,
-   "0.30": 1.6527357765052528,
-   "0.50": 0.933308939321336,
-   "0.70": 0.5628170464208719,
-   "0.90": 0.3419686156891465,
-   "1.00": 0.2598082100928049
+   "0.05": 3.8860427156866235,
+   "0.10": 3.355994880435877,
+   "0.20": 2.3150911352482013,
+   "0.30": 1.6583595258879693,
+   "0.50": 0.929556829125649,
+   "0.70": 0.5494101218917318,
+   "0.90": 0.31872693385017536,
+   "1.00": 0.23063573396566664
   },
   "modified_over_native_fixed_mu0_clear": {
-   "0.05": 2.4126026984776514,
-   "0.10": 2.160383918727494,
-   "0.20": 1.7065669909659003,
-   "0.30": 1.3692787350871467,
-   "0.50": 0.9337263495828892,
-   "0.70": 0.6831334882599482,
-   "0.90": 0.5294735576493168,
-   "1.00": 0.473721997399135
+   "0.05": 2.4142303577084836,
+   "0.10": 2.160251457735121,
+   "0.20": 1.7055778183990011,
+   "0.30": 1.3688415094439164,
+   "0.50": 0.930713182642581,
+   "0.70": 0.6751154339692449,
+   "0.90": 0.5144734355868982,
+   "1.00": 0.4532709789179314
   },
   "overcast_columns_over_modtran": {
    "tau_c=0": {
@@ -521,10 +521,51 @@
    "columns": 0.965817120700787,
    "difference_pct": 6.213430228972861
   },
+  "target": {
+   "rule": "Round 43: the two targets of the rerun sweep.  Medians of chain/model against the model forcing relative to the reference\nstate ('raw', records _rerun2611) and relative to the matched zero-aerosol control (records _rerun2611_az, the paper's),\nand the control's offset itself (zero control minus reference, global mean by season) from the two aggregates in the\nuntracked Models/transport_paper_rerun2611/aggregated; where those files are absent the stored block is kept.",
+   "sw_median": {
+    "raw": 1.0907999962091717,
+    "matched_zero": 1.1550300712685155
+   },
+   "net_median": {
+    "raw": 1.1100243622190658,
+    "matched_zero": 1.2066747956594246
+   },
+   "sw_p10_p90": {
+    "raw": [
+     0.7660898178467915,
+     1.1961573285539027
+    ],
+    "matched_zero": [
+     1.0347952250134884,
+     1.238120674048968
+    ]
+   },
+   "zero_control_minus_reference_W_m2": {
+    "ASR": {
+     "DJF": -0.13075071185812281,
+     "MAM": -0.12096116741373202,
+     "JJA": -0.12409914845296205,
+     "SON": -0.12659042123567477
+    },
+    "ASRclr": {
+     "DJF": 4.089827857691937e-06,
+     "MAM": 1.706012038216994e-06,
+     "JJA": 5.449046197590262e-06,
+     "SON": 5.868488313682842e-06
+    },
+    "OLR": {
+     "DJF": 0.0040540922666867305,
+     "MAM": 0.0021021438910753245,
+     "JJA": 0.008089722441458851,
+     "SON": 0.003884208723143157
+    }
+   }
+  },
   "expected_model": {
    "rule": "expected over actual model forcing, and its distance from 1",
-   "value": 0.9497735700244416,
-   "unexplained_pct": 5.022642997555837
+   "value": 0.988027657189605,
+   "unexplained_pct": 1.1972342810395054
   }
  },
  "heating": {

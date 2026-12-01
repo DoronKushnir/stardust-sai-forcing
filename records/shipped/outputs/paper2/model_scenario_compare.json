@@ -1,194 +1,211 @@
 {
  "case": "m11deg_51hpa_DJF",
  "season": "DJF",
- "mass_Tg": 26.172491248527123,
+ "mass_Tg": 24.5967905087678,
  "note": "dASR = ASR(perturbed) - ASR(reference), W/m2 per latitude, radiation-only calls on the fixed DJF reference state of the sweep; 'daily' = the model as run (one call at the seasonal-mean daily cosine, the bypass daily-averaged), 'hourly' = instantaneous cosines over the day, averaged over the season's sampled days; 'bypass' = the published modified scheme, 'twostream' = RRTMG-SW's own delta-Eddington aerosol | round 42, fixed stack (RRTMG fork v0.5.1, extension v0.2.1, climate v0.2.2, inputs v0.2.1): 'bypass_daily' = the daily call with the coefficients averaged over the season's dates; 'bypass_daily_annualdates' keeps the annual dates",
  "schemes": {
   "bypass_daily": {
-   "global_mean": -4.810267775447535,
-   "global_mean_clr": -7.842408436730982
+   "global_mean": -4.671849226467016,
+   "global_mean_clr": -7.617710892345039
   },
   "twostream_daily": {
-   "global_mean": -9.84026486452179,
-   "global_mean_clr": -15.542944545684001
+   "global_mean": -9.22370007392329,
+   "global_mean_clr": -14.67026581612491
   },
   "bypass_hourly": {
-   "global_mean": -5.180777673093077,
-   "global_mean_clr": -7.22007114546809
+   "global_mean": -4.948282719766276,
+   "global_mean_clr": -6.96444744685144
   },
   "twostream_hourly": {
-   "global_mean": -5.244691486567857,
-   "global_mean_clr": -6.9530169102725985
+   "global_mean": -4.97084497151403,
+   "global_mean_clr": -6.678671518796572
   },
   "bypass_daily_annualdates": {
-   "global_mean": -4.788818487880187,
-   "global_mean_clr": -7.597156797936526
+   "global_mean": -4.656246457171161,
+   "global_mean_clr": -7.327170288587664
   }
  },
  "sweep_stored": {
-  "forcing_W_m2": -4.897691397384638,
-  "dASR_global": -6.171773303653977,
-  "dASRclr_global": -8.193472414452916,
-  "n_cycle": 24
+  "forcing_W_m2": -3.6207133026980416,
+  "n_cycle": 24,
+  "mass_Tg": 24.5967905087678,
+  "dASR_global": -4.801808159224685,
+  "dASR_global_matched_zero": -4.671057447366563,
+  "dASRclr_global": -7.616077577010882,
+  "dASRclr_global_matched_zero": -7.616081666838741
+ },
+ "sweep": {
+  "tag": "_rerun2611_az",
+  "fields": "Models/transport_paper_rerun2611",
+  "records_tag": "",
+  "code_versions": {
+   "climlab_rrtmg": "0.5.1",
+   "climlab_stardust_extension": "0.2.1",
+   "climate_runs_ext": "?",
+   "stardust_2d_inputs": "0.1.0"
+  }
  },
  "chain_on_model_state": {
   "case": "m11deg_51hpa_DJF",
   "season": "DJF",
   "inj_lat": -11.0,
-  "cur": -5.047216748465297,
-  "mean": -5.001507211686649,
-  "clr": -7.467748272187557,
-  "two": -5.047216748465297,
-  "two_nofloor": -5.047216748465297,
-  "two_nofloor_fac": -5.090310120455751,
-  "cur_fac": -5.090310120455751,
-  "model": -6.171773303653977,
-  "model_clr": -8.193472414452918,
-  "record": "seasonal_diagnosis_per_case.csv"
+  "cur": -4.839040245307803,
+  "mean": -4.861625576089088,
+  "clr": -7.2363620172207,
+  "two": -4.839040245307803,
+  "two_nofloor": -4.839040245307803,
+  "two_nofloor_fac": -4.877308226863887,
+  "cur_fac": -4.877308226863887,
+  "model": -4.671057447366564,
+  "model_clr": -7.616081666838741,
+  "record": "seasonal_diagnosis_per_case_rerun2611_az.csv"
  },
  "by_band": {
   "bypass_daily": {
    "0-15": {
-    "dASR": -6.683502088223389,
-    "dASRclr": -12.53287838345599
+    "dASR": -5.624571373260494,
+    "dASRclr": -10.566103785058703
    },
    "15-35": {
-    "dASR": -4.231472744984216,
-    "dASRclr": -5.506860007395099
+    "dASR": -3.7921546685180054,
+    "dASRclr": -4.944480580658172
    },
    "35-55": {
-    "dASR": -3.853308246439221,
-    "dASRclr": -6.316550801318982
+    "dASR": -4.101192714097909,
+    "dASRclr": -6.768090303667339
    },
    "55-90": {
-    "dASR": -4.434288679985922,
-    "dASRclr": -7.1566285625722745
+    "dASR": -5.511141648997152,
+    "dASRclr": -8.939009409373579
    }
   },
   "twostream_daily": {
    "0-15": {
-    "dASR": -16.930914634691774,
-    "dASRclr": -28.131246247793307
+    "dASR": -14.567534484745282,
+    "dASRclr": -24.216127519668472
    },
    "15-35": {
-    "dASR": -9.902209135276227,
-    "dASRclr": -12.501233277332608
+    "dASR": -8.927144124989493,
+    "dASRclr": -11.275815658577452
    },
    "35-55": {
-    "dASR": -6.669365338881468,
-    "dASRclr": -11.46320455301187
+    "dASR": -7.093882204434542,
+    "dASRclr": -12.077828776262994
    },
    "55-90": {
-    "dASR": -4.282924931818734,
-    "dASRclr": -8.607205883947657
+    "dASR": -5.235354050719767,
+    "dASRclr": -10.466313787309705
    }
   },
   "bypass_hourly": {
    "0-15": {
-    "dASR": -8.030399711188855,
-    "dASRclr": -11.498187788045092
+    "dASR": -6.877703112509805,
+    "dASRclr": -9.853132211473591
    },
    "15-35": {
-    "dASR": -4.38719460351383,
-    "dASRclr": -5.222087336103761
+    "dASR": -3.9518038239640436,
+    "dASRclr": -4.7112361761341734
    },
    "35-55": {
-    "dASR": -4.092467351348323,
-    "dASRclr": -5.965856316350031
+    "dASR": -4.283614515390731,
+    "dASRclr": -6.288365973486752
    },
    "55-90": {
-    "dASR": -3.991482867386826,
-    "dASRclr": -6.206706221720528
+    "dASR": -4.770837267291505,
+    "dASRclr": -7.478960559094123
    }
   },
   "twostream_hourly": {
    "0-15": {
-    "dASR": -9.156729181102694,
-    "dASRclr": -11.745638207662068
+    "dASR": -7.784581080896554,
+    "dASRclr": -10.019544694491122
    },
    "15-35": {
-    "dASR": -4.484338153791234,
-    "dASRclr": -5.168107135483321
+    "dASR": -4.046468293186186,
+    "dASRclr": -4.667821757169365
    },
    "35-55": {
-    "dASR": -3.7224263692495727,
-    "dASRclr": -5.39443659412399
+    "dASR": -4.005466879794141,
+    "dASRclr": -5.763720874870204
    },
    "55-90": {
-    "dASR": -3.1312211648427892,
-    "dASRclr": -5.305481633859851
+    "dASR": -3.8751043082189662,
+    "dASRclr": -6.511707819479081
    }
   },
   "bypass_daily_annualdates": {
    "0-15": {
-    "dASR": -6.7210496443533545,
-    "dASRclr": -12.435323620968994
+    "dASR": -5.651320807053442,
+    "dASRclr": -10.479346152586315
    },
    "15-35": {
-    "dASR": -4.326539516769811,
-    "dASRclr": -5.516759601591911
+    "dASR": -3.8981270175502702,
+    "dASRclr": -4.968549681138746
    },
    "35-55": {
-    "dASR": -3.9909388056499817,
-    "dASRclr": -6.234726789322855
+    "dASR": -4.337992445696787,
+    "dASRclr": -6.708592206665288
    },
    "55-90": {
-    "dASR": -3.941529758139502,
-    "dASRclr": -6.096121564374985
+    "dASR": -4.916749725028885,
+    "dASRclr": -7.57524348360181
    }
   }
  },
  "by_band_ratios": {
   "0-15": {
-   "bypass_hourly_over_twostream_hourly": 0.8769943450726582,
-   "bypass_hourly_over_twostream_hourly_clr": 0.9789325692446788,
-   "bypass_daily_over_hourly": 0.8322751455212353,
-   "twostream_daily_over_hourly": 1.8490133649068867
+   "bypass_hourly_over_twostream_hourly": 0.8835033049354144,
+   "bypass_hourly_over_twostream_hourly_clr": 0.9833912130648984,
+   "bypass_daily_over_hourly": 0.8177979306827015,
+   "twostream_daily_over_hourly": 1.8713318460378259
   },
   "15-35": {
-   "bypass_hourly_over_twostream_hourly": 0.978337148772941,
-   "bypass_hourly_over_twostream_hourly_clr": 1.0104448687314977,
-   "bypass_daily_over_hourly": 0.964505367871101,
-   "twostream_daily_over_hourly": 2.2081762783443333
+   "bypass_hourly_over_twostream_hourly": 0.9766056564976556,
+   "bypass_hourly_over_twostream_hourly_clr": 1.0093007876528548,
+   "bypass_daily_over_hourly": 0.9596009410998811,
+   "twostream_daily_over_hourly": 2.206156944321505
   },
   "35-55": {
-   "bypass_hourly_over_twostream_hourly": 1.0994085430824383,
-   "bypass_hourly_over_twostream_hourly_clr": 1.1059276000849603,
-   "bypass_daily_over_hourly": 0.9415611453002044,
-   "twostream_daily_over_hourly": 1.7916715274682484
+   "bypass_hourly_over_twostream_hourly": 1.0694420011309358,
+   "bypass_hourly_over_twostream_hourly_clr": 1.0910254174354623,
+   "bypass_daily_over_hourly": 0.9574140481975226,
+   "twostream_daily_over_hourly": 1.7710500217141052
   },
   "55-90": {
-   "bypass_hourly_over_twostream_hourly": 1.274736806266838,
-   "bypass_hourly_over_twostream_hourly_clr": 1.169866686958073,
-   "bypass_daily_over_hourly": 1.110937670863409,
-   "twostream_daily_over_hourly": 1.3678129733878983
+   "bypass_hourly_over_twostream_hourly": 1.231150670492332,
+   "bypass_hourly_over_twostream_hourly_clr": 1.148540562081365,
+   "bypass_daily_over_hourly": 1.155172842884648,
+   "twostream_daily_over_hourly": 1.3510227426951467
   }
  },
  "ratios": {
-  "bypass_daily_over_hourly": 0.9284837294659787,
-  "bypass_daily_over_hourly_clr": 1.0861954513638723,
-  "twostream_daily_over_hourly": 1.87623330938028,
-  "twostream_daily_over_hourly_clr": 2.235424528123955,
-  "bypass_hourly_over_twostream_hourly": 0.9878136180863129,
-  "bypass_hourly_over_twostream_hourly_clr": 1.0384083971953149,
-  "bypass_daily_over_sweep_stored": 0.7793980009926212,
-  "chain_over_bypass_daily": 1.049258998475551,
-  "chain_over_bypass_hourly": 0.9742199080803172,
-  "chain_clr_over_bypass_daily_clr": 0.9522263896906143,
-  "chain_clr_over_bypass_hourly_clr": 1.0343039731505872,
-  "chain_over_twostream_hourly": 0.9623476922125332,
-  "chain_clr_over_twostream_hourly_clr": 1.0740299309720474,
-  "chain_state_over_bypass_daily": 1.3265220000253688,
-  "chain_state_over_bypass_hourly": 1.2316540938022233,
-  "chain_state_clr_over_bypass_daily_clr": 1.0373283035238103,
-  "chain_state_clr_over_bypass_hourly_clr": 1.1267412848585652,
-  "chain_state_over_twostream_hourly": 1.2166446866295932,
-  "chain_state_clr_over_twostream_hourly_clr": 1.1700176116637724
+  "bypass_daily_over_hourly": 0.944135469019378,
+  "bypass_daily_over_hourly_clr": 1.0937997523104197,
+  "twostream_daily_over_hourly": 1.8555597945179765,
+  "twostream_daily_over_hourly_clr": 2.196584421742655,
+  "bypass_hourly_over_twostream_hourly": 0.9954610832007336,
+  "bypass_hourly_over_twostream_hourly_clr": 1.042789337258252,
+  "bypass_daily_over_sweep_stored": 0.9729354175659835,
+  "bypass_daily_over_sweep_stored_clr": 1.000214456236513,
+  "bypass_daily_over_sweep_stored_matched_zero": 1.0001695074636472,
+  "bypass_daily_over_sweep_stored_matched_zero_clr": 1.0002139191224002,
+  "chain_over_bypass_daily": 1.0357869038010934,
+  "chain_over_bypass_hourly": 0.9779231542243746,
+  "chain_clr_over_bypass_daily_clr": 0.9499391771998655,
+  "chain_clr_over_bypass_hourly_clr": 1.0390432367311768,
+  "chain_over_twostream_hourly": 0.973484442391274,
+  "chain_clr_over_twostream_hourly_clr": 1.0835032082135727,
+  "chain_state_over_bypass_daily": 1.3033481872974497,
+  "chain_state_over_bypass_hourly": 1.2305372521096336,
+  "chain_state_clr_over_bypass_daily_clr": 1.0309097052978227,
+  "chain_state_clr_over_bypass_hourly_clr": 1.1276087803091661,
+  "chain_state_over_twostream_hourly": 1.2249519459039102,
+  "chain_state_clr_over_twostream_hourly_clr": 1.1758584127051812
  },
  "chain_state": {
-  "cur": -6.380926030144246,
-  "clr": -8.135152239214968,
-  "record": "seasonal_diagnosis_per_case_modelstate.csv",
+  "cur": -6.089046220642778,
+  "clr": -7.853172091071439,
+  "record": "seasonal_diagnosis_per_case_modelstate_rerun2611_az.csv",
   "note": "the chain on the model's own surface albedo and clouds (no solve)"
  }
 }

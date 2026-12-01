@@ -94,14 +94,18 @@ def main() -> None:
             dR = K.delta_R_cloud(np.array([m0]), tc, tau_rb[None, :], frac, np.full((1, len(lam)), a_s))[0, 0]
             sc.append(-inp["S0"] * m0 * np.trapezoid(s_l * k_ratio * dR, lam) * inp["tau449"])
         bx.plot(r["mu0"], sc, "--", color=c, lw=1.4, label="chain, scattering cloud" if tau_c == 5.0 else None)
-        bx.plot(r["mu0"], r["chain_matched_per_angle"], ":", color=c, lw=1.0, label="chain, Lambertian cloud (rounds 11--26)" if tau_c == 5.0 else None)
+        bx.plot(r["mu0"], r["chain_matched_per_angle"], ":", color=c, lw=1.0, label="chain, Lambertian cloud" if tau_c == 5.0 else None)
         rr = [vm["cloudy"].get(f"tau_c={tau_c}|mu0={m}", {}).get("total") for m in r["mu0"]]
         if all(v is not None for v in rr):
             bx.plot(r["mu0"], rr, "-.", color=c, lw=1.2, label="RRTMG-SW with its cloud" if tau_c == 5.0 else None)
     bx.axhline(0, color="0.5", lw=0.6)
     bx.set_xlabel(r"$\mu_0$")
     bx.set_title("(b) overcast, surface 0.1", fontsize=10)
-    bx.set_ylim(-0.8, 1.0)
+    # round 43 (the author: the axis must include all lines): limits from the plotted lines, headroom for the legend
+    _y = np.concatenate([np.asarray(l.get_ydata(), dtype=float) for l in bx.get_lines()])
+    _lo, _hi = float(np.nanmin(_y)), float(np.nanmax(_y))
+    bx.set_ylim(_lo - 0.05 * (_hi - _lo), _hi + 0.50 * (_hi - _lo))
+    print(f"panel (b) lines span {_lo:.3f} to {_hi:.3f}; axis {bx.get_ylim()}")
     bx.legend(fontsize=6.0, loc="upper left", ncol=1, handlelength=2.2)
     fig.tight_layout()
     out = _PARENT / "figures" / "column_test.png"

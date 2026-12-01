@@ -14,7 +14,7 @@ A join of existing records, no physics of its own.  Every entry carries its rule
                     agglomerate rise, the diffusivity systematic per unit tau
   separation        C_spec about its midpoint
   above_layer       the changes of the global conversion from the kernel-variant scene records
-                    (spectral_scene_notop, _nosolveo3, _r33_planck_notop)
+                    (spectral_scene_notop, _nosolveo3, _planck_notop; paper2_above_layer_decomposition.py)
   fig3              ratios of the schemes on the day-91 columns
   sweep             the all-sky closure over the clear-sky closure; the closure ladder of Appendix D
                     (medians of the sweep variant records, with the state of each record)
@@ -39,6 +39,38 @@ pc = 100.0
 def J(name):
     with open(OUT / name) as fh:
         return json.load(fh)
+
+
+def _sweep_target(OUT):
+    """Round 43: the two targets of the rerun sweep.  Medians of chain/model against the model forcing relative to the reference
+    state ('raw', records _rerun2611) and relative to the matched zero-aerosol control (records _rerun2611_az, the paper's),
+    and the control's offset itself (zero control minus reference, global mean by season) from the two aggregates in the
+    untracked Models/transport_paper_rerun2611/aggregated; where those files are absent the stored block is kept."""
+    raw = json.load(open(OUT / "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611.json"))
+    az = json.load(open(OUT / "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json"))
+    out = dict(rule=_sweep_target.__doc__, sw_median=dict(raw=raw["ratio_sw"]["median"], matched_zero=az["ratio_sw"]["median"]),
+               net_median=dict(raw=raw["ratio_net"]["median"], matched_zero=az["ratio_net"]["median"]),
+               sw_p10_p90=dict(raw=[raw["ratio_sw"]["p10"], raw["ratio_sw"]["p90"]], matched_zero=[az["ratio_sw"]["p10"], az["ratio_sw"]["p90"]]))
+    agg = _PARENT / "Models" / "transport_paper_rerun2611" / "aggregated"
+    try:
+        import netCDF4 as nc
+        R = nc.Dataset(agg / "silica_d500_coag_single.nc"); Z = nc.Dataset(agg / "silica_d500_coag_single_az.nc")
+        lat = np.asarray(R["lat"][:], float); w = np.cos(np.deg2rad(lat)); w = w / w.sum()
+        seasons = [str(x) for x in R["season"][:]]
+        off = {}
+        for k in ("ASR", "ASRclr", "OLR"):
+            d = np.ma.filled(R[k][:], np.nan) - np.ma.filled(Z[k][:], np.nan)      # (A-R) - (A-Z) = Z-R
+            g = np.nansum(d * w, axis=-1); ok = np.isfinite(np.ma.filled(R["ASR"][:], np.nan)[..., 0])
+            off[k] = {s: float(np.mean(g[i][ok[i]])) for i, s in enumerate(seasons)}
+        out["zero_control_minus_reference_W_m2"] = off
+    except Exception as e:                                  # the aggregates are not shipped
+        prev = OUT / "derived_numbers.json"
+        if prev.exists():
+            old = json.load(open(prev)).get("sweep", {}).get("target", {})
+            if "zero_control_minus_reference_W_m2" in old:
+                out["zero_control_minus_reference_W_m2"] = old["zero_control_minus_reference_W_m2"]
+        # the aggregates are the model group's data and are not shipped: the stored offset block above is kept
+    return out
 
 
 def main() -> None:
@@ -133,14 +165,14 @@ def main() -> None:
 
     # ------------------------------------------------------------------ above-layer terms of the kernel
     sc = {k: J(f) for k, f in dict(adopted="spectral_scene.json", no_column_terms="spectral_scene_notop.json",
-                                    no_ozone_in_solves="spectral_scene_nosolveo3.json", planck_no_column_terms="spectral_scene_r33_planck_notop.json").items()}
+                                    no_ozone_in_solves="spectral_scene_nosolveo3.json", planck_no_column_terms="spectral_scene_planck_notop.json").items()}
     pops = MATS + ["silica_N8"]
     v = lambda k, m: sc[k][m]["srf_obs_global"]
     R["above_layer"] = dict(
         rule="reduction of the global annual conversion, 1 - adopted / variant, per cent.  'no_column_terms' = the kernel without the four "
              "above-layer terms and the solves without the ozone transmission, measured solar spectrum; 'no_ozone_in_solves' = the "
-             "column terms in the kernel only; 'planck_no_column_terms' = the first with the 6000-K Planck weight (record of round 33b: "
-             "silica only is current, the other materials are on the earlier optical convention and are not quoted)",
+             "column terms in the kernel only; 'planck_no_column_terms' = the first with the 6000-K Planck weight.  The three variant records are written by "
+             "paper2_above_layer_decomposition.py at the present configuration",
         column_terms_and_ozone_in_solves_pct={m: (1 - v("adopted", m) / v("no_column_terms", m)) * pc for m in pops},
         column_terms_in_kernel_pct={m: (1 - v("no_ozone_in_solves", m) / v("no_column_terms", m)) * pc for m in pops},
         ozone_in_solves_pct={m: (1 - v("adopted", m) / v("no_ozone_in_solves", m)) * pc for m in pops},
@@ -213,6 +245,7 @@ def main() -> None:
                                sweep=0.5 * (sd["by_season"]["MAM"]["r_clr"] + sd["by_season"]["SON"]["r_clr"]),
                                columns=cb["global_le80"]["kernel_over_run"]["bypass_daily"],
                                difference_pct=(1 - cb["global_le80"]["kernel_over_run"]["bypass_daily"] / (0.5 * (sd["by_season"]["MAM"]["r_clr"] + sd["by_season"]["SON"]["r_clr"]))) * pc),
+        target=_sweep_target(OUT),
         expected_model=dict(rule="expected over actual model forcing, and its distance from 1",
                             value=ms["expected_model"]["expected_over_model_sw_median"],
                             unexplained_pct=(1 - ms["expected_model"]["expected_over_model_sw_median"]) * pc),

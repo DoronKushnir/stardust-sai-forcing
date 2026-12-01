@@ -1382,7 +1382,11 @@ def main() -> None:
     letter(ax, "(a)")
 
     ax = axes[0, 1]
-    bins = np.linspace(0.4, 2.0, 49)
+    # round 43 (the author): the axis starts where the cases start.  The lower edge is the 0.1-step below the smallest ratio (not
+    # above 0.7), the upper edge 1.7 or the largest ratio; ratios beyond the upper edge are counted in the last bin
+    _lo_b = min(0.7, float(np.floor(min(np.min(ratio), np.min(r_sw), np.min(r_lw)) * 10) / 10))
+    _hi_b = float(min(1.7, np.ceil(max(np.max(ratio), np.max(r_sw), np.max(r_lw)) * 10) / 10))
+    bins = np.linspace(_lo_b, _hi_b, int(round((_hi_b - _lo_b) / 0.025)) + 1)
     for x, c, lab in [(ratio, C_NET, "net"), (r_sw, C_SW, "SW"), (r_lw, C_LW, "LW")]:
         ax.hist(np.clip(x, bins[0], bins[-1]), bins=bins, histtype="step", lw=1.2, color=c, label=lab)
     ax.axvline(1.0, color="k", ls="--", lw=0.8)
@@ -1448,14 +1452,20 @@ def main() -> None:
     ax.set_xlabel("|injection latitude| [deg]")
     ax.set_ylabel("chain / model")
     # every case inside the panel (the author, round 35): the cases span 0.07 to 4.5, so the axis is logarithmic
-    ax.set_yscale("log"); ax.set_ylim(float(y_all.min()) * 0.85, float(y_all.max()) * 2.2)
-    ax.set_yticks([0.1, 0.2, 0.5, 1, 2, 4]); ax.set_yticklabels(["0.1", "0.2", "0.5", "1", "2", "4"]); ax.minorticks_off()
+    # round 43 (the author): limits narrowed to the cases (all inside); linear when they span less than a factor of 2.5, else logarithmic
+    _ymin, _ymax = float(y_all.min()), float(y_all.max())
+    if _ymax / _ymin < 2.5:
+        _pad = 0.05 * (_ymax - _ymin); ax.set_ylim(_ymin - _pad, _ymax + _pad)
+    else:
+        ax.set_yscale("log"); ax.set_ylim(_ymin * 0.93, _ymax * 1.08)
+        _tk = [t for t in (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 4, 6) if _ymin * 0.93 <= t <= _ymax * 1.08]
+        ax.set_yticks(_tk); ax.set_yticklabels([f"{t:g}" for t in _tk]); ax.minorticks_off()
     R_out = dict(n_cases=int(len(ratio)), n_below_0p4=int(np.sum(y_all < 0.4)), n_above_1p5=int(np.sum(y_all > 1.5)),
                  lw_above_1p5=int(np.sum(np.asarray(r_lw) > 1.5)), min=float(y_all.min()), max=float(y_all.max()))
     print("  panel (d) outliers:", R_out)
     print(f"  panel (d) ratio range of the cases: {y_all.min():.3f} to {y_all.max():.3f}")
-    ax.legend(loc="upper left", ncol=3, columnspacing=0.8, **LEG)
-    letter(ax, "(d)", x=0.86, y=0.12)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, columnspacing=0.8, **LEG)   # round 43 (the author): legend under the panel
+    letter(ax, "(d)")
 
     fig.tight_layout()
     out = FIG_DIR / f"validate_srf_model{suffix}.png"

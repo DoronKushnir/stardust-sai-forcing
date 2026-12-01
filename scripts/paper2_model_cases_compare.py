@@ -24,19 +24,47 @@ import numpy as np
 
 _PARENT = Path(__file__).resolve().parent.parent
 OUT = _PARENT / "outputs" / "paper2"
+_THIS_DIR = Path(__file__).resolve().parent
+
+# round 43: the sweep whose aerosol fields the VM runs used follows paper2_config.SWEEP_TAG (the paper's sweep).  Env
+# MODEL_FIELDS_TAG overrides it together with MODEL_RECORDS_TAG (e.g. MODEL_FIELDS_TAG="" MODEL_RECORDS_TAG=_julyfields joins the
+# July-field records model_scenario_test_julyfields.json / model_cases_julyfields/ with the July sweep).
+import os as _os, sys as _sys
+_sys.path.insert(0, str(_THIS_DIR))
+import paper2_config as _cfg
+TAG = _os.environ.get("MODEL_FIELDS_TAG", _cfg.SWEEP_TAG)          # the chain's per-case records of this sweep, and its model target
+RTAG = _os.environ.get("MODEL_RECORDS_TAG", "")                    # suffix of the VM records and of the join written here
+RAW_TAG = TAG.replace("_az", "")                                   # the same sweep against the raw (perturbed - reference) target
+MODELS = _PARENT / "Models" / ("transport_paper_rerun2611" if "rerun2611" in TAG else "transport_paper")
+ZERO_DIR = _PARENT / "Models" / "transport_paper_rerun2611" / "manuscript_ready_results_20261122" / "zero_controls"
+
+
+def stored_forcing(case: str) -> dict:
+    """The sweep's stored shortwave anomaly of a case, global cosine-weighted [W m-2]: raw (perturbed - reference, after the
+    stratospheric adjustment) and with the zero-aerosol control of the same protocol subtracted pointwise (matched zero)."""
+    import netCDF4 as nc
+    d = nc.Dataset(MODELS / "output" / "sarf_seasonal_n50" / "silica_d500_coag_single" / f"{case}.nc")
+    lat = d.variables["lat"][:]; w = np.cos(np.deg2rad(lat)); w = w / w.sum(); s = case.rsplit("_", 1)[1]
+    z = nc.Dataset(ZERO_DIR / s / f"p1deg_51hpa_{s}.nc")
+    out = dict(forcing_W_m2=float(d.getncattr("forcing_W_m2")), n_cycle=int(d.getncattr("n_cycle")), mass_Tg=float(d.getncattr("total_mass_Tg")))
+    for k, name in (("ASR", "dASR_global"), ("ASRclr", "dASRclr_global")):
+        a = d.variables[k][:].filled(np.nan).squeeze(); zz = z.variables[k][:].filled(np.nan).squeeze()
+        out[name] = float(np.sum(a * w)); out[name + "_matched_zero"] = float(np.sum((a - zz) * w))
+    d.close(); z.close()
+    return out
 
 
 def main() -> None:
-    chain = {r["case"]: r for r in csv.DictReader(open(_PARENT / "outputs" / "validate_srf_model" / "seasonal_diagnosis_per_case.csv"))}
+    chain = {r["case"]: r for r in csv.DictReader(open(_PARENT / "outputs" / "validate_srf_model" / f"seasonal_diagnosis_per_case{TAG}.csv"))}
     # round 34: the chain with its sweep scene on the model's own cloud field at the model's optical depths
     # (validate_srf_model.py with SWEEP_CLOUD=model_noscale): the like-for-like scene for the hourly two-stream reference
-    nos_fn = _PARENT / "outputs" / "validate_srf_model" / "per_case_spectral_lwabove_lwbands_modelcloud_noscale.csv"
+    nos_fn = _PARENT / "outputs" / "validate_srf_model" / f"per_case_spectral_lwabove_lwbands_modelcloud_noscale{TAG}.csv"
     nos = {r["case"]: float(r["pred_sw"]) for r in csv.DictReader(open(nos_fn))} if nos_fn.exists() else {}
     # the chain on the model's own state (its surface albedo and its clouds, no solve; SWEEP_CLOUD=model_state)
-    st_fn = _PARENT / "outputs" / "validate_srf_model" / "seasonal_diagnosis_per_case_modelstate.csv"
+    st_fn = _PARENT / "outputs" / "validate_srf_model" / f"seasonal_diagnosis_per_case_modelstate{TAG}.csv"
     st = {r["case"]: r for r in csv.DictReader(open(st_fn))} if st_fn.exists() else {}
     rows = []; cre = {}
-    for fn in sorted(glob.glob(str(OUT / "model_cases" / "*.json"))):
+    for fn in sorted(glob.glob(str(OUT / f"model_cases{RTAG}" / "*.json"))):
         d = json.load(open(fn)); case = d["case"].replace(".nc", "")
         if case not in chain:
             print("no chain record for", case); continue
@@ -62,6 +90,7 @@ def main() -> None:
                                     albedo_hourly=1 - g("hourly_ref_ASR") / ins_h, albedo_clr_hourly=1 - g("hourly_ref_ASRclr") / ins_h,
                                     coszen_daily_range_le60=[float(np.min(np.array(d["coszen_daily"])[np.abs(lat) <= 60])), float(np.max(np.array(d["coszen_daily"])[np.abs(lat) <= 60]))])
         ch, ch_clr = float(c["cur"]), float(c["clr"])
+        sf = stored_forcing(case)
         r = dict(case=case, season=d["season"], inj_lat=float(c["inj_lat"]), mass_Tg=d["mass_Tg"],
                  chain=ch, chain_clr=ch_clr, sweep_model=float(c["model"]), sweep_model_clr=float(c["model_clr"]))
         for k, v in s.items():
@@ -73,7 +102,14 @@ def main() -> None:
                  published_over_twostream_hourly_clr=r["bypass_daily_clr"] / r["twostream_hourly_clr"],
                  bypass_hourly_over_twostream_hourly=r["bypass_hourly"] / r["twostream_hourly"],
                  bypass_daily_over_hourly=r["bypass_daily"] / r["bypass_hourly"],
-                 published_over_sweep_stored=r["bypass_daily"] / r["sweep_model"],
+                 published_over_sweep_stored=r["bypass_daily"] / r["sweep_model"],   # the target of the sweep record (TAG's convention)
+                 published_over_sweep_stored_clr=r["bypass_daily_clr"] / r["sweep_model_clr"],
+                 sweep_stored_raw=sf["dASR_global"], sweep_stored_matched_zero=sf["dASR_global_matched_zero"],
+                 sweep_stored_raw_clr=sf["dASRclr_global"], sweep_stored_matched_zero_clr=sf["dASRclr_global_matched_zero"],
+                 published_over_sweep_stored_raw=r["bypass_daily"] / sf["dASR_global"],
+                 published_over_sweep_stored_matched_zero=r["bypass_daily"] / sf["dASR_global_matched_zero"],
+                 published_over_sweep_stored_matched_zero_clr=r["bypass_daily_clr"] / sf["dASRclr_global_matched_zero"],
+                 mass_over_sweep_mass=d["mass_Tg"] / sf["mass_Tg"],
                  cloudy_to_clear_published=r["bypass_daily"] / r["bypass_daily_clr"],
                  cloudy_to_clear_twostream_hourly=r["twostream_hourly"] / r["twostream_hourly_clr"],
                  cloudy_to_clear_chain=ch / ch_clr)
@@ -91,6 +127,8 @@ def main() -> None:
     keys = ["chain_over_published", "chain_over_published_clr", "chain_over_twostream_hourly", "chain_over_twostream_hourly_clr",
             "chain_over_bypass_hourly", "published_over_twostream_hourly", "published_over_twostream_hourly_clr",
             "bypass_hourly_over_twostream_hourly", "bypass_daily_over_hourly", "published_over_sweep_stored",
+            "published_over_sweep_stored_clr", "published_over_sweep_stored_raw", "published_over_sweep_stored_matched_zero",
+            "published_over_sweep_stored_matched_zero_clr", "mass_over_sweep_mass",
             "cloudy_to_clear_published", "cloudy_to_clear_twostream_hourly", "cloudy_to_clear_chain"]
     if rows and "chain_modelcloud" in rows[0]:
         keys += ["chain_modelcloud_over_twostream_hourly", "chain_modelcloud_over_published", "chain_modelcloud_over_bypass_hourly"]
@@ -119,10 +157,11 @@ def main() -> None:
                     "bypass with one daily call, 'twostream_hourly' = RRTMG-SW's own aerosol at instantaneous cosines; 'chain' = the chain "
                     "on the model's state of the case (the sweep comparison's per-case record); global cosine-weighted shortwave forcings "
                     "[W m-2] and their ratios, medians by |injection latitude| and by season; cloud_effect = ASRclr - ASR of the reference state",
+               sweep=dict(tag=TAG, fields=str(MODELS.relative_to(_PARENT)), records_tag=RTAG),
                summary=summary, cloud_effect_reference_state=cre, cases=rows)
-    with open(OUT / "model_cases_compare.json", "w") as fh:
+    with open(OUT / f"model_cases_compare{RTAG}.json", "w") as fh:
         json.dump(rec, fh, indent=1)
-    print("wrote outputs/paper2/model_cases_compare.json")
+    print(f"wrote outputs/paper2/model_cases_compare{RTAG}.json")
 
 
 if __name__ == "__main__":

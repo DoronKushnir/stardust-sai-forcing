@@ -350,21 +350,37 @@ def make_figure(lat, lon, cmean, hist, ep_jul) -> None:
     ax = ax_map
     lon_c = np.where(lon > 180.0, lon - 360.0, lon)
     order = np.argsort(lon_c)
-    im = ax.pcolormesh(lon_c[order], lat, cmean[:, order], vmin=0.4, vmax=1.6, cmap="RdBu_r", shading="auto")
+    # round 43 (the author: the colour scale must reach the maximum of the map): the scale spans the full range of the
+    # map, logarithmic and centred on c = 1 (the ocean cells sit at c ~ 2-8, which a linear 0.4-1.6 scale saturated)
+    from matplotlib.colors import TwoSlopeNorm
+    lc = np.log10(cmean)
+    norm = TwoSlopeNorm(vmin=float(np.nanmin(lc)), vcenter=0.0, vmax=float(np.nanmax(lc)))
+    im = ax.pcolormesh(lon_c[order], lat, lc[:, order], norm=norm, cmap="RdBu_r", shading="auto")
+    print(f"map of c: min {np.nanmin(cmean):.3f}, max {np.nanmax(cmean):.3f}")
     ax.set_xlim(-180, 180); ax.set_ylim(-90, 90)
     ax.set_xticks(np.arange(-180, 181, 60)); ax.set_yticks(np.arange(-90, 91, 30))
     ax.set_xlabel("longitude [$^\\circ$E]"); ax.set_ylabel("latitude [$^\\circ$N]")
     cb = fig.colorbar(im, cax=ax_cb)
+    _t = [v for v in (0.5, 1.0, 2.0, 4.0, 7.0) if np.nanmin(cmean) <= v <= np.nanmax(cmean)]
+    cb.set_ticks(np.log10(_t)); cb.set_ticklabels([f"{v:g}" for v in _t]); cb.minorticks_off()
     cb.set_label("surface scale $c$")
     letter(ax, "(a)", color="k")
     # (b) area-weighted pdf of c by surface class
     ax = ax_b
     for name, col in (("ocean", "k"), ("land", "C3"), ("snow/ice", "C7"), ("coast/mixed", "C1")):
         cvals, wv = hist[name]
-        ax.hist(cvals, bins=np.linspace(0, 2.5, 51), weights=wv, histtype="step", color=col, label=name, density=True)
+        # round 43 (the author: the axis must include all c values): logarithmic axis over the whole range of the solves,
+        # density per unit ln c (unit integral over the axis); solves at the lower bound (c < 0.1) are outside
+        edges = np.logspace(-1, np.log10(20.0), 70)
+        hh, _ = np.histogram(cvals, bins=edges, weights=wv)
+        hh = hh / (np.sum(wv) * np.diff(np.log(edges)))
+        ax.stairs(hh, edges, color=col, label=name, lw=1.0)
+        print(f"pdf of c, {name}: range {np.nanmin(cvals):.3g}-{np.nanmax(cvals):.3g}, weight below 0.1: {np.sum(wv[cvals < 0.1]) / np.sum(wv):.2e}, "
+              f"above 20: {np.sum(wv[cvals > 20]) / np.sum(wv):.2e}")
     ax.axvline(1.0, color="k", lw=0.6, ls=":")
-    ax.set_xlim(0, 2.5)
-    ax.set_xlabel("surface scale $c$"); ax.set_ylabel("probability density")
+    ax.set_xscale("log"); ax.set_xlim(0.1, 20.0)
+    ax.set_xticks([0.1, 1, 10]); ax.set_xticklabels(["0.1", "1", "10"])
+    ax.set_xlabel("surface scale $c$"); ax.set_ylabel("density per $\\ln c$")
     letter(ax, "(b)")
     h, l = ax.get_legend_handles_labels()
     fig.legend(h, l, loc="lower right", bbox_to_anchor=(1.0, 0.0), ncol=4, frameon=False, handlelength=1.0)

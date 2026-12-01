@@ -43,7 +43,9 @@ def main() -> None:
         ax.plot(mu, [r["exact_forcing"] for r in n], ":", color=c, lw=1.4, label="exact column, no gases" if tc == 0 else None)
     ax.axhline(0, color="0.7", lw=0.6)
     ax.set_xlabel(r"$\mu_0$"); ax.set_ylabel(r"forcing (W m$^{-2}$)"); ax.set_xlim(0, 1.05)
-    ax.legend(fontsize=7, loc="lower right", ncol=1, frameon=False)
+    # round 43 (the author: the legend sat behind the data): the legend goes under the panel
+    ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, frameon=False, columnspacing=1.0, handlelength=1.8)
+    fig.set_size_inches(SINGLE_IN, SINGLE_IN * 1.12)
     fig.tight_layout()
     fig.savefig(_PARENT / "figures" / "modtran_cloudy.png", dpi=300)
     print("saved -> figures/modtran_cloudy.png")
