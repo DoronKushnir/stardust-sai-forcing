@@ -169,16 +169,20 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(exist_ok=True)
 
-    print("CERES zonal monthly albedos ...")
-    c = ss.load_ceres_albedos()
-    lat, A_all, A_clr = c["lat"], c["A_all"], c["A_clr"]
-    geom = ss.month_geometry(lat)
-    aux = ss.load_scene_aux()
+    # round 48 (referee report 1, comment 10): the scene data (the CERES albedo record and the spectral-scene auxiliary
+    # fields) enter only the heavy per-sub-population conversion.  They are loaded on the first cache miss, so a run in which
+    # every sub-population is in the points cache needs no external scene file (the 'particle' tier of the public repository).
+    _scene: dict = {}
+
+    def scene() -> dict:
+        if not _scene:
+            print("CERES zonal monthly albedos (a sub-population is missing from the points cache) ...")
+            c = ss.load_ceres_albedos()
+            _scene.update(lat=c["lat"], A_all=c["A_all"], A_clr=c["A_clr"], geom=ss.month_geometry(c["lat"]), aux=ss.load_scene_aux())
+        return _scene
     print("Block-A (r, lambda) tables ...")
     tabs_a = {m: ea.build_tables(m) for m in SAI + ["sulfate", "sulfate_ht"]}
-
-    def gmean(y):
-        return ss.gmean(lat, y)
+    n_heavy_computed = 0
 
     pts: list[dict] = []
     done = 0
@@ -188,9 +192,11 @@ def main() -> None:
     def heavy(mat: str, rmed: float, sigma: float) -> dict:
         key = f"{mat}|{rmed:.3f}|{sigma:.3f}"
         if key not in pcache:
+            nonlocal n_heavy_computed
+            sc = scene(); n_heavy_computed += 1
             tab = ss.material_tables(mat, rmed, sigma)
-            pcache[key] = dict(srf=float(gmean(ss.annual_srf(tab, geom, A_all, SCENE, A_clr, aux=aux))),
-                               srf_bb=float(gmean(ss.annual_srf(tab, geom, A_all, "broadband"))))
+            pcache[key] = dict(srf=float(ss.gmean(sc["lat"], ss.annual_srf(tab, sc["geom"], sc["A_all"], SCENE, sc["A_clr"], aux=sc["aux"]))),
+                               srf_bb=float(ss.gmean(sc["lat"], ss.annual_srf(tab, sc["geom"], sc["A_all"], "broadband"))))
             _save_points_cache(pcache)
         return pcache[key]
 
@@ -407,6 +413,8 @@ def main() -> None:
 
     R["points"] = pts
     R["runtime_min"] = (time.time() - t_start) / 60.0
+    print(f"heavy scene conversions: {n_heavy_computed} computed in this run, {len(pcache) - n_heavy_computed} read from the points cache"
+          + ("" if n_heavy_computed else " (no scene data was loaded)"))
     out_json = OUT_DIR / (f"srf_master_full_quick{cfg.PAIR_TAG}.json" if QUICK else f"srf_master_full{cfg.PAIR_TAG}.json")
     with out_json.open("w") as fh:
         R["config"] = __import__("paper2_config").record_meta()   # round 41: anchor, ratio pair, optics conventions

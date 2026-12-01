@@ -17,9 +17,16 @@ the paper.  This driver first seeds outputs/ with
   records/reference/  the records of every other step as used in the paper,
 then reruns the steps of the chosen tier, and finally compares every regenerated record with
 records/reference/ (tools/compare_records.py) and checks the manuscript tables against the records
-(scripts/paper2_tables.py --check).  In tier 'full' the reference records of the rerun steps are overwritten by
-the rerun, so the comparison is a true regeneration test; in the lower tiers the records of the slower steps
-are the seeded reference copies.
+(scripts/paper2_tables.py --check).
+
+What the comparison means.  Every compared record is labelled by how the copy under outputs/ was obtained in this run:
+  fresh    calculated in this run from the input data (optical constants, solar spectrum, scene data);
+  cached   recomputed in this run, but from stored records or cached points (a join of shipped or reference records, or
+           the master curves from srf_master_full_points.json): it tests the join, not the calculation behind its inputs;
+  seeded   not touched by any step of the tier: the file is the reference copy itself and agrees trivially.
+The driver writes the labels to logs/record_kinds.json and the comparison prints the three counts separately.  Only the
+'fresh' count is a regeneration test.  In tier 'full' every record of records/reference/ is 'fresh' or 'cached'; in the
+lower tiers the records of the slower steps are 'seeded'.
 """
 from __future__ import annotations
 
@@ -34,7 +41,9 @@ ROOT = Path(__file__).resolve().parent
 PY = sys.executable
 W = "scripts/paper2_make_figures.py"       # figure wrapper: journal style, figure written to figures/
 
-# (tier, command, environment, what it writes)
+# (tier, command, environment, what it writes).  A step whose description starts with 'JOIN:' recomputes its record from
+# stored records or cached points (records/shipped, records/reference, srf_master_full_points.json); every other step
+# calculates its record from the input data.  The distinction is carried into the comparison (see KIND below).
 STEPS = [
     ("particle", ["scripts/paper2_block_a_calibrated.py"], {}, "block_a_calibrated.json; Figs. ext2alb_details, ext2alb_master"),
     ("full", ["scripts/analyze_spectral_scene_correction.py"], {}, "spectral_scene.json (about 50 min)"),
@@ -55,20 +64,20 @@ STEPS = [
     ("full", [W, "scripts/paper2_column_test_figure.py"], {}, "Fig. column_test"),
     ("full", ["scripts/paper2_geometry_audit.py"], {}, "geometry_audit.json"),
     ("full", ["scripts/paper2_above_layer_decomposition.py"], {}, "spectral_scene_notop.json, _nosolveo3.json, _planck_notop.json: the scene variants behind the above-layer totals (about 15 min each)"),
-    ("particle!", ["scripts/paper2_srf_master_full.py"], {}, "srf_master_full.json from the cached points (srf_master_full_points.json)"),
+    ("particle!", ["scripts/paper2_srf_master_full.py"], {}, "JOIN: srf_master_full.json from the cached points (srf_master_full_points.json)"),
     ("particle", ["scripts/analyze_multiband_conditioning.py"], {}, "multiband_conditioning.json"),
     ("joins", ["scripts/paper2_master_curves_figure.py"], {}, "Fig. master_curves"),
-    ("joins", ["scripts/validate_q_rrtmg.py"], {}, "validate_q_rrtmg.json"),
+    ("joins", ["scripts/validate_q_rrtmg.py"], {}, "JOIN: validate_q_rrtmg.json"),
     ("joins", [W, "scripts/paper2_modtran_cloudy_figure.py"], {}, "Fig. modtran_cloudy"),
     ("joins", [W, "scripts/paper2_modtran_fixed_angle_figure.py"], {}, "Fig. modtran_fixed_angle"),
-    ("joins", ["scripts/paper2_fig3_decomposition.py"], {}, "fig3_decomposition.json"),
-    ("joins", ["scripts/paper2_part1_numbers.py"], {}, "part1_numbers.json"),
-    ("joins", ["scripts/paper2_sweep_lw_steps.py"], {}, "sweep_lw_steps.json"),
-    ("joins", ["scripts/paper2_sweep_lw_steps.py"], {"SWEEP_SET": "rerun2611", "SWEEP_TARGET": "matched_zero"}, "sweep_lw_steps_rerun2611_az.json (the sweep of the paper)"),
+    ("joins", ["scripts/paper2_fig3_decomposition.py"], {}, "JOIN: fig3_decomposition.json"),
+    ("joins", ["scripts/paper2_part1_numbers.py"], {}, "JOIN: part1_numbers.json"),
+    ("joins", ["scripts/paper2_sweep_lw_steps.py"], {}, "JOIN: sweep_lw_steps.json"),
+    ("joins", ["scripts/paper2_sweep_lw_steps.py"], {"SWEEP_SET": "rerun2611", "SWEEP_TARGET": "matched_zero"}, "JOIN: sweep_lw_steps_rerun2611_az.json (the sweep of the paper)"),
     ("joins", ["scripts/derive_diffusivity.py"], {}, "diffusivity.json"),
-    ("joins", ["scripts/paper2_derived_numbers.py"], {}, "derived_numbers.json"),
-    ("joins", ["scripts/paper2_error_budget.py"], {}, "error_budget.json"),
-    ("joins", ["scripts/paper2_tables.py"], {}, "outputs/paper2/tables/*.tex and the manuscript-table check"),
+    ("joins", ["scripts/paper2_derived_numbers.py"], {}, "JOIN: derived_numbers.json"),
+    ("joins", ["scripts/paper2_error_budget.py"], {}, "JOIN: error_budget.json"),
+    ("joins", ["scripts/paper2_tables.py"], {}, "JOIN: outputs/paper2/tables/*.tex and the manuscript-table check"),
 ]
 ORDER = {"joins": 0, "particle": 1, "full": 2}
 
@@ -99,6 +108,7 @@ def main() -> int:
     if "--no-seed" not in args:
         seed()
     failed = []
+    kind: dict[str, str] = {}                       # record path under outputs/ -> 'fresh' | 'cached' (absent = seeded)
     for t, cmd, env, what in STEPS:
         if t.endswith("!"):
             if t[:-1] != tier:
@@ -108,14 +118,21 @@ def main() -> int:
         name = Path(cmd[-1] if cmd[-1].endswith(".py") else next(c for c in cmd[::-1] if c.endswith(".py"))).stem
         log = ROOT / "logs" / (name + ("_" + "_".join(env.values()) if env else "") + ".txt")
         t0 = time.time()
+        before = {p: p.stat().st_mtime_ns for p in (ROOT / "outputs").rglob("*") if p.is_file()}
         with open(log, "w") as fh:
             rc = subprocess.call([PY] + cmd, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT,
                                  env={**os.environ, "MPLBACKEND": "Agg", **env})
         print(f"{'ok  ' if rc == 0 else 'FAIL'} {' '.join(cmd)}  ({time.time() - t0:.0f} s)  -> {what}", flush=True)
         if rc:
             failed.append(name)
+        else:                                       # the records this step wrote: every file under outputs/ that it created or changed
+            for p in (ROOT / "outputs").rglob("*"):
+                if p.is_file() and before.get(p) != p.stat().st_mtime_ns:
+                    kind[str(p.relative_to(ROOT / "outputs"))] = "cached" if what.startswith("JOIN:") else "fresh"
+    import json as _json
+    _json.dump(dict(tier=tier, seeded="--no-seed" not in args, kind=kind), open(ROOT / "logs" / "record_kinds.json", "w"), indent=1)
     rc_cmp = subprocess.call([PY, "tools/compare_records.py"], cwd=ROOT, stdout=open(ROOT / "logs" / "compare_records.txt", "w"))
-    print((ROOT / "logs" / "compare_records.txt").read_text().splitlines()[-1])
+    print("\n".join((ROOT / "logs" / "compare_records.txt").read_text().splitlines()[-4:]))
     if failed:
         print("failed steps:", ", ".join(failed), "(see logs/)")
     return 1 if (failed or rc_cmp) else 0

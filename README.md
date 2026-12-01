@@ -27,7 +27,9 @@ Not every step can be rerun from public material. The repository separates three
 | The model sweep, the runs of the model group's radiation code, the MODTRAN comparisons, the AIRS and EPIC reductions | `records/shipped/` | not regenerated: the derived records are shipped |
 
 `data/PROVENANCE.md` lists every input: what is shipped, what must be downloaded and from where, and which
-records are shipped because their inputs are not public.
+records are shipped because their inputs are not public. Its Sect. 4 lists what an external reader cannot
+obtain from this repository (the model sweep and the model cloud fields, the radiation code of the model group,
+the MODTRAN files, the solar spectrum, Part 1), why, the lawful route to each, and what is shipped in its place.
 
 MODTRAN is licensed software. This repository contains no MODTRAN code, input deck, data file or raw output,
 only our derived records of the comparisons (`records/shipped/outputs/paper2/modtran_*.json`,
@@ -56,10 +58,38 @@ pytest -q                            # the manuscript tables against the records
 ```
 
 The driver copies `records/shipped/` and `records/reference/` into `outputs/`, reruns the steps of the tier,
-and compares every regenerated record with `records/reference/` (`tools/compare_records.py`, relative
+and compares the records under `outputs/` with `records/reference/` (`tools/compare_records.py`, relative
 tolerance 1e-6). It then checks that the numbers of the four manuscript tables (`manuscript_tables/`) follow
 from the records (`scripts/paper2_tables.py`). Logs go to `logs/`, figures to `figures/`; the figures of the
 paper are in `records/reference/figures/` for comparison.
+
+### What the comparison tests
+
+The comparison covers every reference record, but only part of them is regenerated in a given tier. Each
+compared record is therefore labelled, and the summary prints three counts:
+
+| Label | Meaning | What agreement shows |
+|---|---|---|
+| `fresh` | calculated in this run from the input data | the calculation is reproduced |
+| `cached` | recomputed in this run from stored records or cached points (the joins, the budget, the tables, the master curves from `srf_master_full_points.json`) | the join is reproduced, not the calculation behind its inputs |
+| `seeded` | not touched by any step of the tier: the file is the reference copy | nothing; agreement is trivial |
+
+Only the `fresh` count is a regeneration test. The table check likewise joins fresh, cached and seeded records in
+the lower tiers. `python reproduce.py --list` marks the steps of the second kind with `JOIN:`, and
+`logs/record_kinds.json` holds the label of every record.
+
+### Inputs required by each tier
+
+| Tier | Inputs outside the repository | Complete command |
+|---|---|---|
+| `joins` | none | `python reproduce.py` |
+| `particle` | one file: the solar spectrum `external_data/solar/modtran6_sun05med2_irradiance.dat` (from a MODTRAN 6 installation, `data/PROVENANCE.md`) | `mkdir -p external_data/solar && cp <MODTRAN 6 installation>/DATA/SUN05med2irradwnNormt.dat external_data/solar/modtran6_sun05med2_irradiance.dat && python reproduce.py --tier particle` |
+| `full` | the solar spectrum; `external_data/CERES/` (CERES EBAF-TOA Ed4.2.1 subset); `external_data/SurfaceLER/` (built by `scripts/paper2_surface_ler_climatology.py` from the two KNMI/TEMIS files); `external_data/AIRS/` (AIRSIL3MSOLR v6.1); the HITRAN2020 line lists (`python fetch/fetch_hitran.py`); exact file names and sources in `data/PROVENANCE.md` | `python fetch/fetch_hitran.py && python reproduce.py --tier full` |
+
+The `particle` tier needs no scene data. Its master-curve step reads the per-population conversions from the
+shipped cache `srf_master_full_points.json` and loads the CERES and surface-reflectivity files only if a
+population is missing from that cache (it then needs the inputs of tier `full`). In the `particle` tier the
+particle record and the conditioning record are `fresh`; the master-curve record is `cached`.
 
 ## Layout
 
@@ -134,6 +164,16 @@ shipped) and brought to the format that `validate_srf_model.py` reads. The drive
 code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
+
+Round 48 of the paper (1 December 2026, after the internal referee report): the `particle` tier was run in a clean
+copy of the tracked files with the solar spectrum as the only external file (no CERES, surface-reflectivity, AIRS
+or HITRAN data present). All steps ran (about 12 min, from empty phase-table caches). Of the 46 compared records,
+4 are `fresh` (the particle record and its master-curve table, the conditioning record, the diffusivity record),
+12 are `cached` (the master-curve record from the cached points, the joins, the budget and the four generated
+tables) and 30 are `seeded`; none differs. Before this round the master-curve step loaded the CERES file even
+when every point was cached, so the tier failed without the scene data.
+
+Earlier state, kept for the record:
 
 State of this snapshot (1 December 2026, round 43 of the paper), tested on macOS with Python 3.14, numpy 2.5, scipy 1.18,
 miepython 3.3:
