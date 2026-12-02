@@ -1,0 +1,74 @@
+{
+ "note": "paper2_cloud_depth_share.py -- round 51 (referee report 2, comment 3): how much of the operational forcing is carried by\nthick cloud.\n\nThe operational scene distributes the cloud optical depth of each zonal monthly cell as a lognormal (the MODIS daytime mean,\nthe spread solved to the all-sky albedo), evaluated at eight quadrature nodes.  The adding kernel was tested against the exact\ncolumn over overcast clouds of optical depth 5 and 20; its local error is within about 12 % over the first and much larger over\nthe second, where the forcing is a small residual.  This script evaluates the share of the product that sits on depths above\na threshold: the operational monthly zonal scene of analyze_spectral_scene_correction.srf_month (silica, nominal PSD) is run\nunchanged, then with the kernel's cloudy-state reflectance change set to zero for the quadrature nodes above the threshold,\nand with it set to zero for all nodes.  With the gas term the cloudy-state forcing is F = F0 + sum_i w_i G_i (F0 the\nblack-reflector part, common to the nodes), so the part on nodes above the threshold is\n(F - F_masked) + p (F_allmasked), p the quadrature weight of those nodes.",
+ "material": "silica, nominal PSD",
+ "n_nodes": 8,
+ "global_annual": {
+  "total_W_m2_per_tau": -26.27181203093753,
+  "clear_state_part": -13.422482922923598,
+  "cloudy_state_part": -12.849329108013928,
+  "cloudy_state_share_of_total": 0.48909184843750536,
+  "cloud_fraction": 0.6743215686479594,
+  "check_total_minus_parts": -3.552713678800501e-15
+ },
+ "thresholds": {
+  "5": {
+   "forcing_on_depths_above": -2.930492936682667,
+   "share_of_cloudy_state_forcing": 0.22806583223516036,
+   "share_of_total_forcing": 0.11154513945333257,
+   "share_of_cloud_cover": 0.3611791647260983,
+   "share_of_total_by_latitude_band": {
+    "0-15": 0.053998033024108195,
+    "15-35": 0.05307122823718923,
+    "35-55": 0.16725558608092547,
+    "55-75": 0.3182044523504991
+   },
+   "share_of_total_zonal_monthly_max": 0.8264561546063537
+  },
+  "10": {
+   "forcing_on_depths_above": -0.7560584938899276,
+   "share_of_cloudy_state_forcing": 0.05884030890129397,
+   "share_of_total_forcing": 0.028778315443167668,
+   "share_of_cloud_cover": 0.12851784281903006,
+   "share_of_total_by_latitude_band": {
+    "0-15": 0.019115609293610183,
+    "15-35": 0.011039446295398386,
+    "35-55": 0.0274827056617688,
+    "55-75": 0.09306446749674167
+   },
+   "share_of_total_zonal_monthly_max": 0.27373165974218966
+  },
+  "20": {
+   "forcing_on_depths_above": -0.2512254436230952,
+   "share_of_cloudy_state_forcing": 0.019551638961944694,
+   "share_of_total_forcing": 0.00956254723988028,
+   "share_of_cloud_cover": 0.04269282442305431,
+   "share_of_total_by_latitude_band": {
+    "0-15": 0.0006780617597332729,
+    "15-35": 0.0004982050743378483,
+    "35-55": 0.01080198638456506,
+    "55-75": 0.040226949440706254
+   },
+   "share_of_total_zonal_monthly_max": 0.07347447458119173,
+   "implied_product_bias_pct": {
+    "rule": "share of the total forcing on depths above 20 times (kernel/exact - 1) of the overcast tau_c = 20 test at the monitoring burden (global ratios of the four materials); an estimate, since the kernel's error is evaluated at one depth and the nodes above 20 are deeper",
+    "range": [
+     0.213928946882264,
+     0.2715215850505063
+    ]
+   }
+  }
+ },
+ "node_depths": {
+  "max": 300.0,
+  "median_of_cell_means": 4.623927850800655
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

@@ -1,7 +1,7 @@
 {
  "note": "RRTMG-LW single-column heating of the silica layer against the piecewise-scene chain in the model's conventions, peak of the profile per latitude",
  "tau449": 0.05,
- "C_LBL": 0.916172659238642,
+ "C_LBL": 0.9133951611252908,
  "per_latitude": {
   "0": {
    "t_win_K": 293.53566523381994,
@@ -9,7 +9,7 @@
    "peak_rrtmg_mK_day": 95.41812115479537,
    "peak_chain_mK_day": 107.95661289136719,
    "chain_over_rrtmg": 1.1314057705687877,
-   "chain_times_C_LBL_over_rrtmg": 1.0365630334999512
+   "chain_times_C_LBL_over_rrtmg": 1.0334205561067618
   },
   "30": {
    "t_win_K": 288.03800150303607,
@@ -17,7 +17,7 @@
    "peak_rrtmg_mK_day": 84.53379518934456,
    "peak_chain_mK_day": 97.63553971470927,
    "chain_over_rrtmg": 1.1549882445951767,
-   "chain_times_C_LBL_over_rrtmg": 1.058168651440134
+   "chain_times_C_LBL_over_rrtmg": 1.0549606737698283
   },
   "-30": {
    "t_win_K": 294.151354904952,
@@ -25,7 +25,7 @@
    "peak_rrtmg_mK_day": 85.27579408453111,
    "peak_chain_mK_day": 98.73738482176122,
    "chain_over_rrtmg": 1.1578594592022922,
-   "chain_times_C_LBL_over_rrtmg": 1.06079917976198
+   "chain_times_C_LBL_over_rrtmg": 1.0575832272985197
   },
   "60": {
    "t_win_K": 269.17396713696314,
@@ -33,7 +33,7 @@
    "peak_rrtmg_mK_day": 64.88614157046845,
    "peak_chain_mK_day": 77.12330433280796,
    "chain_over_rrtmg": 1.1885943972959088,
-   "chain_times_C_LBL_over_rrtmg": 1.0889576897267437
+   "chain_times_C_LBL_over_rrtmg": 1.0856563710307146
   },
   "-60": {
    "t_win_K": 279.94034841770224,
@@ -41,7 +41,7 @@
    "peak_rrtmg_mK_day": 36.89116546632354,
    "peak_chain_mK_day": 54.4912297492174,
    "chain_over_rrtmg": 1.477080733569132,
-   "chain_times_C_LBL_over_rrtmg": 1.3532609835841958
+   "chain_times_C_LBL_over_rrtmg": 1.3491583946334402
   }
  },
  "mean_chain_over_rrtmg": 1.2219857210462592

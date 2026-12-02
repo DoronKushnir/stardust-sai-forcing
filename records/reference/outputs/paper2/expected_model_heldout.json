@@ -24,9 +24,9 @@
   },
   "unexplained_sw_pct": 1.1972342810395054,
   "expected_net_over_model_net": {
-   "median": 0.9728391978993485,
-   "p10": 0.7668551438389957,
-   "p90": 1.1100441170083553,
+   "median": 0.972626349708057,
+   "p10": 0.7664320256753753,
+   "p90": 1.1098118186137544,
    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
   },
   "chain_over_model_sw_median": 1.1550300712685155,
@@ -47,9 +47,9 @@
    },
    "unexplained_sw_pct": 3.099510762608737,
    "expected_net_over_model_net": {
-    "median": 0.9546650279317109,
-    "p10": 0.759378248616239,
-    "p90": 1.114061380640956,
+    "median": 0.9544383887316066,
+    "p10": 0.7590584422320812,
+    "p90": 1.1138314537443361,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1360663486989582,
@@ -67,9 +67,9 @@
    },
    "unexplained_sw_pct": -0.14406217759121986,
    "expected_net_over_model_net": {
-    "median": 0.9847858609507882,
-    "p10": 0.7917442648756446,
-    "p90": 1.09671529308583,
+    "median": 0.9845820369078022,
+    "p10": 0.7915931070932267,
+    "p90": 1.09648569551574,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1700455459677124,
@@ -87,9 +87,9 @@
    },
    "unexplained_sw_pct": -2.246372688264664,
    "expected_net_over_model_net": {
-    "median": 1.012973591991558,
-    "p10": 0.7933008496236469,
-    "p90": 1.1349363258612133,
+    "median": 1.0127395789632314,
+    "p10": 0.7931078690618538,
+    "p90": 1.1347325657744078,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1791241693784618,
@@ -107,9 +107,9 @@
    },
    "unexplained_sw_pct": 4.216451882202876,
    "expected_net_over_model_net": {
-    "median": 0.9414417674777745,
-    "p10": 0.7317333799745716,
-    "p90": 1.0621910050560133,
+    "median": 0.9412436202268277,
+    "p10": 0.7316328010045567,
+    "p90": 1.061970804792869,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1306184812544298,
@@ -127,9 +127,9 @@
    },
    "unexplained_sw_pct": 3.3749515244883677,
    "expected_net_over_model_net": {
-    "median": 0.947262773772162,
-    "p10": 0.7450510972302109,
-    "p90": 1.066235165975996,
+    "median": 0.9470416176124633,
+    "p10": 0.7449497105701168,
+    "p90": 1.066016543145686,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1318031389822123,
@@ -147,9 +147,9 @@
    },
    "unexplained_sw_pct": -1.8844926729356448,
    "expected_net_over_model_net": {
-    "median": 1.0104455891618032,
-    "p10": 0.7924859001712448,
-    "p90": 1.135890400358619,
+    "median": 1.0101728278274074,
+    "p10": 0.7923138861608843,
+    "p90": 1.1356877455030707,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1777646632487644,
@@ -167,9 +167,9 @@
    },
    "unexplained_sw_pct": 0.5295349455659015,
    "expected_net_over_model_net": {
-    "median": 0.9778441826171476,
-    "p10": 0.7883269397962259,
-    "p90": 1.1095670279625698,
+    "median": 0.9776009845999071,
+    "p10": 0.7881259152873723,
+    "p90": 1.1093382882288516,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.154866546555907,
@@ -187,9 +187,9 @@
    },
    "unexplained_sw_pct": 1.7401760770960673,
    "expected_net_over_model_net": {
-    "median": 0.9721739139410868,
-    "p10": 0.7464209013416655,
-    "p90": 1.1089837426767462,
+    "median": 0.9719613797539474,
+    "p10": 0.7463190071111315,
+    "p90": 1.1087686476395489,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1550300712685155,
@@ -207,9 +207,9 @@
    },
    "unexplained_sw_pct": 1.3856756200878784,
    "expected_net_over_model_net": {
-    "median": 0.9730622136695642,
-    "p10": 0.7564242983188226,
-    "p90": 1.1100791503788032,
+    "median": 0.9728142943898406,
+    "p10": 0.756212441183438,
+    "p90": 1.109851078177667,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1538641885895866,
@@ -227,9 +227,9 @@
    },
    "unexplained_sw_pct": 2.8282875389217255,
    "expected_net_over_model_net": {
-    "median": 0.948622603704824,
-    "p10": 0.7464113421899496,
-    "p90": 1.0817517310825946,
+    "median": 0.9483943558181158,
+    "p10": 0.7463089403889759,
+    "p90": 1.0814939372718813,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1469967542075288,
@@ -247,9 +247,9 @@
    },
    "unexplained_sw_pct": -0.7555496955513163,
    "expected_net_over_model_net": {
-    "median": 0.9980133528573827,
-    "p10": 0.771899677083014,
-    "p90": 1.1180957790124484,
+    "median": 0.9978584288620107,
+    "p10": 0.7715637716958778,
+    "p90": 1.1178719076644525,
     "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
    },
    "chain_over_model_sw_median": 1.1616029023360799,
@@ -266,9 +266,9 @@
    4.216451882202876
   ],
   "unexplained_sw_abs_max_pct": 4.216451882202876,
-  "expected_net_over_model_net_median_min": 0.9414417674777745,
-  "expected_net_over_model_net_median_max": 1.012973591991558,
-  "unexplained_net_abs_max_pct": 5.855823252222548
+  "expected_net_over_model_net_median_min": 0.9412436202268277,
+  "expected_net_over_model_net_median_max": 1.0127395789632314,
+  "unexplained_net_abs_max_pct": 5.875637977317227
  },
  "no_sweep_calibration": {
   "note": "no ingredient from the sweep forcing: c replaced by the kernel-to-modified-scheme ratio on the day-91 clear-sky MODTRAN columns (lederer_fig3.json columns/bands/global_le80/kernel_over_run/bypass_daily; one day, one monodisperse layer), all 452 cases",
@@ -283,9 +283,9 @@
   },
   "unexplained_sw_pct": -1.6893902279181638,
   "expected_net_over_model_net": {
-   "median": 1.0085035959776074,
-   "p10": 0.7923549604955488,
-   "p90": 1.147204479645912,
+   "median": 1.0082405453420238,
+   "p10": 0.7921186000313589,
+   "p90": 1.1469870834274234,
    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
   },
   "chain_over_model_sw_median": 1.1550300712685155,
@@ -304,9 +304,9 @@
   },
   "unexplained_sw_pct": 0.04591603222233731,
   "expected_net_over_model_net": {
-   "median": 0.9857199937493425,
-   "p10": 0.7756974150588699,
-   "p90": 1.1228679964007846,
+   "median": 0.9854832562054541,
+   "p10": 0.7754610545946801,
+   "p90": 1.122635475495323,
    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
   },
   "chain_over_model_sw_median": 1.1550300712685155,
@@ -325,9 +325,9 @@
   },
   "unexplained_sw_pct": -0.15855067390608824,
   "expected_net_over_model_net": {
-   "median": 0.9887661239678649,
-   "p10": 0.7784325677671716,
-   "p90": 1.12630000934237,
+   "median": 0.9885293864239766,
+   "p10": 0.7781962073029819,
+   "p90": 1.1260674884369084,
    "note": "expected shortwave plus the chain's longwave, over the model's net forcing"
   },
   "chain_over_model_sw_median": 1.1550300712685155,
@@ -336,8 +336,8 @@
  "no_correction": {
   "note": "c = 1, B = 1, R = 1: the chain itself (for reference)",
   "chain_over_model_sw_median": 1.1550300712685155,
-  "chain_net_over_model_net_median": 1.2066747956594246,
-  "chain_lw_over_model_lw_median": 1.04082899557531
+  "chain_net_over_model_net_median": 1.2064425977885236,
+  "chain_lw_over_model_lw_median": 1.0414526143790725
  },
  "per_case_spread": {
   "note": "expected/actual per case, in-sample c",

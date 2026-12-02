@@ -51,6 +51,16 @@ wavenumber windows set in `sage3/trace_gases.py` by `python fetch/fetch_hitran.p
 | `outputs/paper1/restored_results_adopted_round81.json`, `outputs/particle_number_density.csv` | Part-1 results quoted in this paper | produced by the Part-1 repository |
 | `CSVFiles/cache/rrtmg_q_result.npz` | RRTMG heating rates of the cross-check in Appendix E | run with climlab-RRTMG on a separate machine |
 
+### Note on the line-by-line gas columns (round 51 of the paper)
+
+Until 2 December 2026 the scripts `paper2_lw_fdh_column.py`, `validate_q_lbl.py` and `analyze_lw_above_layer.py`
+integrated the column of each gas in a layer with both end points of the layer over the whole grid, which counted
+the shared boundary of neighboring layers twice (column excess 8 to 14 % in the first two, 1 to 2 % in the third).
+The records in this repository are from the corrected construction (non-overlapping intervals).
+`lbl_column_fix_effect.json` holds the size of the change, and `COLUMN_QUADRATURE=overlap` reproduces the earlier
+records of `validate_q_lbl.py` and `analyze_lw_above_layer.py`. The line-by-line spectral caches of an earlier
+checkout must be deleted before a rerun; the corrected scripts write the standard cache names.
+
 ## 4. What is not public, why, and how to obtain it
 
 An external reader cannot rerun the steps below from this repository. For each, the table gives the reason, the

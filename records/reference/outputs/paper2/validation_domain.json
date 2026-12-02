@@ -1,5 +1,5 @@
 {
- "note": "paper2_validation_domain.py -- round 48 (referee comments 6 and 11): the tested domain of the chain in one table.\n\nOne row per test, from the stored records: target quantity, material and size distribution, atmospheric state, cloud, layer\noptical depth, the reference and whether it is independent of the chain, the global (or median) result, and the LARGEST LOCAL\ndeparture from the reference with the place where it occurs (latitude band, solar cosine, cloud depth).  Ratios are\nchain / reference unless stated.  Nothing is computed here beyond minima, maxima and ratios of stored values.",
+ "note": "paper2_validation_domain.py -- round 48 (referee comments 6 and 11): the tested domain of the chain in one table.\n\nOne row per test, from the stored records: target quantity, material and size distribution, atmospheric state, cloud, layer\noptical depth, the reference and whether it is independent of the chain, the global (or median) result, and the LARGEST LOCAL\ndeparture from the reference with the place where it occurs (latitude band, solar cosine, cloud depth).  Ratios are\nchain / reference unless stated.  Nothing is computed here beyond minima, maxima, ratios and differences of stored values.\n\nRound 51 (referee report 2, comments 3, T2, T3): every \"largest local\" value carries its KIND -- 'band mean' (a daily-integrated,\narea-weighted mean over a latitude band), 'bin median' (the median of the individual columns or cases of a bin) or 'single case'\n(the extreme individual column or case); where the forcing is a near-zero residual the absolute difference is given with the\nratio; the two EPIC rows name their surface class and calibration; rows for the longwave tests (lw_fdh_column.json, read at run\ntime) and for the unmixing on the operational scenes (unmix_closure_scenes.json) are added.",
  "rows": [
   {
    "test": "MODTRAN columns, day 91, daily integral",
@@ -14,7 +14,8 @@
    "result": 0.9791363808863756,
    "local": 0.9686348658845039,
    "where": "$0$--$15^\\circ$",
-   "source": "lederer_fig3.json columns/bands/*/kernel_over_modtran"
+   "source": "lederer_fig3.json columns/bands/*/kernel_over_modtran",
+   "kind": "band mean"
   },
   {
    "test": "MODTRAN columns, day 91, daily integral",
@@ -29,7 +30,8 @@
    "result": 1.0094662788904956,
    "local": 1.0194226879751351,
    "where": "$35$--$55^\\circ$",
-   "source": "lederer_fig3.json columns/bands/*/exact_complete_over_modtran"
+   "source": "lederer_fig3.json columns/bands/*/exact_complete_over_modtran",
+   "kind": "band mean"
   },
   {
    "test": "MODTRAN columns, day 91, fixed solar angle (1097 columns)",
@@ -43,7 +45,8 @@
    "independent": "yes",
    "result": 0.9874651266388319,
    "local": 0.8653793538142329,
-   "where": "poleward of $75^\\circ$ (bin median)",
+   "where": "poleward of $75^\\circ$",
+   "kind": "bin median",
    "p10": 0.8856957568576298,
    "p90": 1.0574177432375516,
    "source": "modtran_fixed_angle.json all, by_mu0, by_lat_band"
@@ -60,7 +63,8 @@
    "independent": "yes",
    "result": 1.0144781437914876,
    "local": 0.9152646470362845,
-   "where": "poleward of $75^\\circ$ (bin median)",
+   "where": "poleward of $75^\\circ$",
+   "kind": "bin median",
    "p10": 0.9552395530484542,
    "p90": 1.0250489153553686,
    "source": "modtran_fixed_angle_sap_o3b_rab_o3m.json all, by_mu0, by_lat_band"
@@ -78,7 +82,9 @@
    "result": 0.9307820861133783,
    "local": 0.8409620045275329,
    "where": "$55$--$75^\\circ$",
-   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=5/*/kernel_over_modtran"
+   "abs": null,
+   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=5/*/kernel_over_modtran",
+   "kind": "band mean"
   },
   {
    "test": "MODTRAN overcast columns, day 91, daily integral",
@@ -93,7 +99,9 @@
    "result": 0.9993925763496945,
    "local": 1.0985027543317816,
    "where": "$55$--$75^\\circ$",
-   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=5/*/exact_over_modtran"
+   "abs": null,
+   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=5/*/exact_over_modtran",
+   "kind": "band mean"
   },
   {
    "test": "MODTRAN overcast columns, day 91, daily integral",
@@ -108,7 +116,14 @@
    "result": 0.9760555707155065,
    "local": 0.757827136656515,
    "where": "$55$--$75^\\circ$",
-   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=20/*/kernel_over_modtran"
+   "abs": {
+    "tested": -0.035860738869727904,
+    "reference": -0.04732047341025975,
+    "difference": 0.011459734540531848,
+    "unit": "W m$^{-2}$ per Tg"
+   },
+   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=20/*/kernel_over_modtran",
+   "kind": "band mean"
   },
   {
    "test": "MODTRAN overcast columns, day 91, daily integral",
@@ -123,7 +138,14 @@
    "result": 0.9950672518507648,
    "local": 1.2104862241670127,
    "where": "$55$--$75^\\circ$",
-   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=20/*/exact_over_modtran"
+   "abs": {
+    "tested": -0.05728078118418085,
+    "reference": -0.04732047341025975,
+    "difference": -0.009960307773921095,
+    "unit": "W m$^{-2}$ per Tg"
+   },
+   "source": "modtran_latitude_cloudy_sap_o3b_rab_o3m.json bands/tau_c=20/*/exact_over_modtran",
+   "kind": "band mean"
   },
   {
    "test": "exact column, day 91, daily integral, monitoring burden",
@@ -147,6 +169,7 @@
     "dolomite": 0.9888804421127075,
     "alumina": 0.9915551562785068
    },
+   "abs": null,
    "by_material_bands": {
     "silica": {
      "0-15": 0.9909770657154586,
@@ -215,7 +238,8 @@
      "0.9-1.0": 0.9960754176249274
     }
    },
-   "source": "modtran_latitude_cloudy_o3b_rab_o3m_b0.1[_<material>].json bands, kernel / exact"
+   "source": "modtran_latitude_cloudy_o3b_rab_o3m_b0.1[_<material>].json bands, kernel / exact",
+   "kind": "band mean"
   },
   {
    "test": "exact column, day 91, daily integral, monitoring burden",
@@ -239,6 +263,7 @@
     "dolomite": 1.0101206758685808,
     "alumina": 1.0224788881092377
    },
+   "abs": null,
    "by_material_bands": {
     "silica": {
      "0-15": 1.0420015650519554,
@@ -307,7 +332,8 @@
      "0.9-1.0": 1.0644420462035027
     }
    },
-   "source": "modtran_latitude_cloudy_o3b_rab_o3m_b0.1[_<material>].json bands, kernel / exact"
+   "source": "modtran_latitude_cloudy_o3b_rab_o3m_b0.1[_<material>].json bands, kernel / exact",
+   "kind": "band mean"
   },
   {
    "test": "exact column, day 91, daily integral, monitoring burden",
@@ -330,6 +356,12 @@
     "calcite": 1.2424987411439918,
     "dolomite": 1.2466548509460926,
     "alumina": 1.2839427385185975
+   },
+   "abs": {
+    "tested": -0.009876559472910227,
+    "reference": -0.006715967551923982,
+    "difference": -0.0031605919209862447,
+    "unit": "W m$^{-2}$ per Tg"
    },
    "by_material_bands": {
     "silica": {
@@ -399,7 +431,8 @@
      "0.9-1.0": 2.0736442649349094
     }
    },
-   "source": "modtran_latitude_cloudy_o3b_rab_o3m_b0.1[_<material>].json bands, kernel / exact"
+   "source": "modtran_latitude_cloudy_o3b_rab_o3m_b0.1[_<material>].json bands, kernel / exact",
+   "kind": "band mean"
   },
   {
    "test": "single column, fixed solar angle",
@@ -414,6 +447,7 @@
    "result": 1.003044817470444,
    "local": 0.8910539470256872,
    "where": "$\\mu_0 = 1$, surface $0.2$",
+   "kind": "single case",
    "note_bright": {
     "rule": "surface albedo 0.5, where the forcing passes through zero",
     "min": 0.6426429027151872,
@@ -434,6 +468,7 @@
    "result": 1.0706951139975716,
    "local": 1.1415589420586327,
    "where": "$\\tau_c = 5$, $\\mu_0 = 0.5$",
+   "kind": "single case",
    "all_clouds_low_sun": [
     0.8270114840644174,
     1.3176372407920263
@@ -456,10 +491,17 @@
    "independent": "yes",
    "result": 0.9733831888917006,
    "local": 0.5641768453176872,
-   "where": "one case (cloud and angle not stored in the summary)",
+   "where": "$\\tau_c = 20$, $\\mu_0 = 1$, surface $0.3$",
+   "kind": "single case",
+   "abs": {
+    "tested": -0.5372723799181809,
+    "reference": -0.9523120000000063,
+    "difference": 0.4150396200818254,
+    "unit": "W m$^{-2}$"
+   },
    "min": 0.5641768453176872,
    "max": 1.2268433198558182,
-   "source": "modtran_cloudy.json summary/cloudy/exact_over_modtran"
+   "source": "modtran_cloudy.json summary/cloudy/exact_over_modtran and cases"
   },
   {
    "test": "MODTRAN equatorial column, fixed solar angle (40 cloudy cases)",
@@ -473,10 +515,17 @@
    "independent": "yes",
    "result": 0.9777026982581718,
    "local": -0.01859323835649808,
-   "where": "one case (cloud and angle not stored in the summary)",
+   "where": "$\\tau_c = 1$, $\\mu_0 = 1$, surface $0.3$",
+   "kind": "single case",
+   "abs": {
+    "tested": 0.04062280465308987,
+    "reference": -2.1848159999999552,
+    "difference": 2.225438804653045,
+    "unit": "W m$^{-2}$"
+   },
    "min": -0.01859323835649808,
    "max": 1.4851820049947508,
-   "source": "modtran_cloudy.json summary/cloudy/kernel_solved_to_modtran_over_modtran"
+   "source": "modtran_cloudy.json summary/cloudy/kernel_solved_to_modtran_over_modtran and cases"
   },
   {
    "test": "two-dimensional model sweep (452 cases)",
@@ -490,7 +539,8 @@
    "independent": "yes for the code; its scheme has documented errors",
    "result": 1.1550300712685155,
    "local": 1.2318512751885504,
-   "where": "injections at $0$--$15^\\circ$ (band median)",
+   "where": "injections at $0$--$15^\\circ$",
+   "kind": "bin median",
    "p10": 1.0347952250134884,
    "p90": 1.238120674048968,
    "source": "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json ratio_sw, by_injection_band"
@@ -505,11 +555,12 @@
    "tau": "0.08--0.15",
    "reference": "model, stratosphere-adjusted forcing, matched zero control",
    "independent": "yes for the code; its scheme has documented errors",
-   "result": 1.2066747956594246,
-   "local": 1.2940685812505561,
-   "where": "injections at $0$--$15^\\circ$ (band median)",
-   "p10": 1.0382438002180707,
-   "p90": 1.2998450984242902,
+   "result": 1.2064425977885236,
+   "local": 1.293855356737001,
+   "where": "injections at $0$--$15^\\circ$",
+   "kind": "bin median",
+   "p10": 1.0380944619901429,
+   "p90": 1.299616238638969,
    "source": "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json ratio_net, by_injection_band"
   },
   {
@@ -522,11 +573,12 @@
    "tau": "0.08--0.15",
    "reference": "model, stratosphere-adjusted forcing, matched zero control",
    "independent": "yes for the code; its scheme has documented errors",
-   "result": 1.04082899557531,
-   "local": 1.0682393017492595,
-   "where": "injections at $0$--$15^\\circ$ (band median)",
-   "p10": 0.930736807537306,
-   "p90": 1.1016022276637634,
+   "result": 1.0414526143790725,
+   "local": 1.0688837237044764,
+   "where": "injections at $0$--$15^\\circ$",
+   "kind": "bin median",
+   "p10": 0.9313476894267807,
+   "p90": 1.1022564889329376,
    "source": "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json ratio_lw, by_injection_band"
   },
   {
@@ -542,6 +594,7 @@
    "result": 1.0295758781606594,
    "local": 1.4600721715646603,
    "where": "daily-mean cosine 0.00--0.05 (13 cases)",
+   "kind": "bin median",
    "p10": 0.918530911762861,
    "p90": 1.142446893044848,
    "source": "seasonal_diagnosis_modelstate_rerun2611_az.json all_cases/r_clr, clear_sky_by_mu24"
@@ -559,6 +612,7 @@
    "result": 1.1769956514970386,
    "local": 1.2588701412064403,
    "where": "injections at $0$--$15^\\circ$",
+   "kind": "bin median",
    "source": "model_cases_compare.json summary/*/chain_state_over_published"
   },
   {
@@ -574,6 +628,7 @@
    "result": 1.0285482138873885,
    "local": 1.0439204308321024,
    "where": "injections at $35$--$55^\\circ$",
+   "kind": "bin median",
    "source": "model_cases_compare.json summary/*/chain_state_over_published_clr"
   },
   {
@@ -586,13 +641,21 @@
    "tau": "thin",
    "reference": "line-by-line column (HITRAN)",
    "independent": "yes for the gas column; same particle optics",
-   "result": 1.0033287516868574,
+   "result": 0.995989443400376,
    "local": null,
    "where": "one column",
-   "exact_W_m2": 9.388885938157754,
-   "form_W_m2": 9.420139208062109,
-   "abs_difference_W_m2": 0.0312532699043544,
-   "abs_difference_over_silica": 0.003328751686857405,
+   "kind": "single case",
+   "exact_W_m2": 9.691173764509537,
+   "form_W_m2": 9.65230676361018,
+   "abs": {
+    "tested": 9.65230676361018,
+    "reference": 9.691173764509537,
+    "difference": -0.038867000899356796,
+    "unit": "W m$^{-2}$ per unit extinction",
+    "always": true
+   },
+   "abs_difference_W_m2": -0.038867000899356796,
+   "abs_difference_over_silica": -0.004010556599624011,
    "source": "validate_q_lbl.json observed_scene_form_over_exact/*/phys19, <material>/exact, obs_phys1.9"
   },
   {
@@ -605,13 +668,21 @@
    "tau": "thin",
    "reference": "line-by-line column (HITRAN)",
    "independent": "yes for the gas column; same particle optics",
-   "result": 1.030040789724114,
+   "result": 1.0334425779593803,
    "local": null,
    "where": "one column",
-   "exact_W_m2": -1.383406944976045,
-   "form_W_m2": -1.4249655821129492,
-   "abs_difference_W_m2": -0.04155863713690411,
-   "abs_difference_over_silica": -0.004426365109837361,
+   "kind": "single case",
+   "exact_W_m2": -1.3190004024867834,
+   "form_W_m2": -1.3631111762754018,
+   "abs": {
+    "tested": -1.3631111762754018,
+    "reference": -1.3190004024867834,
+    "difference": -0.044110773788618385,
+    "unit": "W m$^{-2}$ per unit extinction",
+    "always": true
+   },
+   "abs_difference_W_m2": -0.044110773788618385,
+   "abs_difference_over_silica": -0.004551644089816895,
    "source": "validate_q_lbl.json observed_scene_form_over_exact/*/phys19, <material>/exact, obs_phys1.9"
   },
   {
@@ -624,13 +695,21 @@
    "tau": "thin",
    "reference": "line-by-line column (HITRAN)",
    "independent": "yes for the gas column; same particle optics",
-   "result": 1.0427202906205513,
+   "result": 1.0520062962326437,
    "local": null,
    "where": "one column",
-   "exact_W_m2": -1.4014206436950571,
-   "form_W_m2": -1.46128974087535,
-   "abs_difference_W_m2": -0.059869097180292874,
-   "abs_difference_over_silica": -0.00637659223624993,
+   "kind": "single case",
+   "exact_W_m2": -1.2853590989634203,
+   "form_W_m2": -1.352205865029436,
+   "abs": {
+    "tested": -1.352205865029436,
+    "reference": -1.2853590989634203,
+    "difference": -0.0668467660660157,
+    "unit": "W m$^{-2}$ per unit extinction",
+    "always": true
+   },
+   "abs_difference_W_m2": -0.0668467660660157,
+   "abs_difference_over_silica": -0.006897695541361368,
    "source": "validate_q_lbl.json observed_scene_form_over_exact/*/phys19, <material>/exact, obs_phys1.9"
   },
   {
@@ -643,64 +722,296 @@
    "tau": "thin",
    "reference": "line-by-line column (HITRAN)",
    "independent": "yes for the gas column; same particle optics",
-   "result": 0.9904619225027712,
+   "result": 0.9838439826307439,
    "local": null,
    "where": "one column",
-   "exact_W_m2": 15.160816346250652,
-   "form_W_m2": 15.01621130501886,
-   "abs_difference_W_m2": -0.14460504123179163,
-   "abs_difference_over_silica": -0.015401725208322788,
+   "kind": "single case",
+   "exact_W_m2": 15.895569792624118,
+   "form_W_m2": 15.63876069096026,
+   "abs": {
+    "tested": 15.63876069096026,
+    "reference": 15.895569792624118,
+    "difference": -0.2568091016638583,
+    "unit": "W m$^{-2}$ per unit extinction",
+    "always": true
+   },
+   "abs_difference_W_m2": -0.2568091016638583,
+   "abs_difference_over_silica": -0.026499277373844013,
    "source": "validate_q_lbl.json observed_scene_form_over_exact/*/phys19, <material>/exact, obs_phys1.9"
   },
   {
-   "test": "EPIC clear-sky reflectance by band (9 scenes)",
+   "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
+   "who": "local longwave adjustment of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "silica, fresh PSD",
+   "state": "six model atmospheres, clear and overcast; five vertical distributions",
+   "cloud": "clear and black cloud top",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the adjustment; same particle optics and line data",
+   "result": 0.9750482386462255,
+   "local": 0.6275281772617928,
+   "where": "tropical, layer `thin17'",
+   "kind": "single case",
+   "shell20_range": [
+    0.7974273265885939,
+    1.0251325678240277
+   ],
+   "all_cases_range": [
+    0.6275281772617928,
+    1.106458941193541
+   ],
+   "source": "lw_fdh_column.json summary_local_over_full/silica/product_166 (shell20_median; all_cases_min, all_cases_max)"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
+   "who": "local longwave adjustment of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "calcite, fresh PSD",
+   "state": "six model atmospheres, clear and overcast; five vertical distributions",
+   "cloud": "clear and black cloud top",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the adjustment; same particle optics and line data",
+   "result": 0.81112315412657,
+   "local": 0.7149700894183129,
+   "where": "subarctic summer, layer `thin25'",
+   "kind": "single case",
+   "shell20_range": [
+    0.7650491776050519,
+    0.8516336383350788
+   ],
+   "all_cases_range": [
+    0.7149700894183129,
+    0.8684050179421592
+   ],
+   "source": "lw_fdh_column.json summary_local_over_full/calcite/product_166 (shell20_median; all_cases_min, all_cases_max)"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
+   "who": "local longwave adjustment of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "dolomite, fresh PSD",
+   "state": "six model atmospheres, clear and overcast; five vertical distributions",
+   "cloud": "clear and black cloud top",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the adjustment; same particle optics and line data",
+   "result": 0.8300267050146846,
+   "local": 0.7387928917213518,
+   "where": "subarctic summer, layer `thin25'",
+   "kind": "single case",
+   "shell20_range": [
+    0.7570804496091421,
+    0.8453466667579039
+   ],
+   "all_cases_range": [
+    0.7387928917213518,
+    0.8668392911366047
+   ],
+   "source": "lw_fdh_column.json summary_local_over_full/dolomite/product_166 (shell20_median; all_cases_min, all_cases_max)"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
+   "who": "local longwave adjustment of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "alumina, fresh PSD",
+   "state": "six model atmospheres, clear and overcast; five vertical distributions",
+   "cloud": "clear and black cloud top",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the adjustment; same particle optics and line data",
+   "result": 0.954508505212035,
+   "local": 0.6725459319339311,
+   "where": "tropical, layer `thin17'",
+   "kind": "single case",
+   "shell20_range": [
+    0.8223655754579013,
+    1.000970089373589
+   ],
+   "all_cases_range": [
+    0.6725459319339311,
+    1.0462683369319734
+   ],
+   "source": "lw_fdh_column.json summary_local_over_full/alumina/product_166 (shell20_median; all_cases_min, all_cases_max)"
+  },
+  {
+   "test": "line-by-line heating on 6 atmospheres",
+   "who": "heating observable, physical diffusivity",
+   "quantity": "heating per unit extinction",
+   "material": "silica, alumina, fresh PSD",
+   "state": "AFGL atmospheres, layer at 20 km",
+   "cloud": "clear",
+   "tau": "thin",
+   "reference": "line-by-line column (HITRAN)",
+   "independent": "yes for the gas column; same particle optics",
+   "result": 0.985601521620451,
+   "local": 0.6248793338279368,
+   "where": "subarctic winter, alumina",
+   "kind": "single case",
+   "abs": {
+    "tested": 12.419803345774504,
+    "reference": 13.762069264847137,
+    "difference": -1.3422659190726325,
+    "unit": "W m$^{-2}$ per unit extinction",
+    "always": true,
+    "where": "tropical, overcast top 6 km, alumina"
+   },
+   "ratio_range": [
+    0.6248793338279368,
+    1.0117198031851915
+   ],
+   "source": "lw_fdh_column.json columns/*/q_hat_20km/<material> (exact, form_190, form_190_minus_exact)"
+  },
+  {
+   "test": "line-by-line heating on 6 atmospheres (near-zero heating)",
+   "who": "heating observable, physical diffusivity",
+   "quantity": "heating per unit extinction",
+   "material": "calcite, dolomite, fresh PSD",
+   "state": "AFGL atmospheres, layer at 20 km; overcast columns included in the absolute difference",
+   "cloud": "clear",
+   "tau": "thin",
+   "reference": "line-by-line column (HITRAN)",
+   "independent": "yes for the gas column; same particle optics",
+   "result": null,
+   "local": null,
+   "where": "midlatitude winter, overcast top 6 km, dolomite",
+   "kind": "single case",
+   "abs": {
+    "tested": -2.5713275603915076,
+    "reference": -2.349762956398512,
+    "difference": -0.2215646039929955,
+    "unit": "W m$^{-2}$ per unit extinction",
+    "always": true,
+    "where": "midlatitude winter, overcast top 6 km, dolomite"
+   },
+   "ratio_range": [
+    0.9254020088865477,
+    1.0933235905853196
+   ],
+   "source": "lw_fdh_column.json columns/*/q_hat_20km/<material> (exact, form_190, form_190_minus_exact)"
+  },
+  {
+   "test": "albedo unmixing on the operational scenes (13 latitudes $60^\\circ$S--$60^\\circ$N, 4 months)",
+   "who": "inverse of the layer imprint",
+   "quantity": "conversion on the recovered albedo pair, residual in percent",
+   "material": "four materials, fresh PSD",
+   "state": "operational zonal monthly scenes",
+   "cloud": "operational clouds",
+   "tau": "0.01",
+   "reference": "exact spectral column on the same scene",
+   "independent": "no (same optics and scene)",
+   "result": 0.011370112368676114,
+   "local": -0.05696277002441574,
+   "where": "one latitude and month of 208",
+   "kind": "single case",
+   "percent": true,
+   "global_name": "mean over the sampled latitudes and months, weighted by the cosine of latitude and by the insolation; largest of the four materials (alumina)",
+   "by_material_pct": {
+    "silica": 0.0002638469801236095,
+    "calcite": 0.0032227524691959913,
+    "dolomite": 0.004690847199453309,
+    "alumina": 0.011370112368676114
+   },
+   "cells_pct": {
+    "n": 208,
+    "median": 0.0044001689690098544,
+    "min": -0.05696277002441574,
+    "max": 0.02885374286420994
+   },
+   "source": "unmix_closure_scenes.json summary/by_material/tau=0.01/*/chain/global, summary/by_tau/tau=0.01/chain/cells"
+  },
+  {
+   "test": "albedo unmixing on the operational scenes (13 latitudes $60^\\circ$S--$60^\\circ$N, 4 months)",
+   "who": "inverse of the layer imprint",
+   "quantity": "conversion on the recovered albedo pair, residual in percent",
+   "material": "four materials, fresh PSD",
+   "state": "operational zonal monthly scenes",
+   "cloud": "operational clouds",
+   "tau": "0.10",
+   "reference": "exact spectral column on the same scene",
+   "independent": "no (same optics and scene)",
+   "result": 0.15802396754347783,
+   "local": 1.627699380612846,
+   "where": "one latitude and month of 208",
+   "kind": "single case",
+   "percent": true,
+   "global_name": "mean over the sampled latitudes and months, weighted by the cosine of latitude and by the insolation; largest of the four materials (alumina)",
+   "by_material_pct": {
+    "silica": -0.05581436825448863,
+    "calcite": -0.00393159323948038,
+    "dolomite": 0.024330444863207054,
+    "alumina": 0.15802396754347783
+   },
+   "cells_pct": {
+    "n": 208,
+    "median": 0.01456834935772422,
+    "min": -0.6818934443134306,
+    "max": 1.627699380612846
+   },
+   "source": "unmix_closure_scenes.json summary/by_material/tau=0.1/*/chain/global, summary/by_tau/tau=0.1/chain/cells"
+  },
+  {
+   "test": "EPIC clear-sky reflectance over ocean, 340--443 nm (9 scenes)",
    "who": "spectral scene",
-   "quantity": "clear-sky reflectance, 340--443 nm",
+   "quantity": "clear-sky reflectance",
    "material": "none",
    "state": "ocean, clear pixels",
    "cloud": "clear",
    "tau": "none",
-   "reference": "DSCOVR/EPIC (official calibration)",
+   "reference": "DSCOVR/EPIC, ocean pixels, V03 calibration factors",
    "independent": "yes",
    "result": 1.0621984159448297,
    "local": 1.1665041957752926,
    "where": "443 nm",
+   "kind": "bin median",
    "by_band": {
     "340": 1.0483316169715537,
     "388": 1.0621984159448297,
     "443": 1.1665041957752926
    },
+   "with_uv_team_factors": {
+    "340": 0.9788343762572864,
+    "388": 1.0011295154993682
+   },
+   "calibration": "V03 factors; UV team factors = x1.071 (340), x1.061 (388)",
    "longer_bands": {
     "551": 1.3864043832604684,
     "680": 1.8186733437178066,
     "780": 2.316810484001725
    },
-   "source": "epic_band_test.json bands/*/ocean/median_of_set_medians"
+   "source": "epic_band_test.json bands/*/ocean/median_of_set_medians, calibration"
   },
   {
-   "test": "EPIC clear-sky reflectance by band (9 scenes)",
+   "test": "EPIC clear-sky reflectance over land, 340--443 nm (9 scenes)",
    "who": "spectral scene",
-   "quantity": "clear-sky reflectance, 340--443 nm",
+   "quantity": "clear-sky reflectance",
    "material": "none",
    "state": "land, clear pixels",
    "cloud": "clear",
    "tau": "none",
-   "reference": "DSCOVR/EPIC (official calibration)",
+   "reference": "DSCOVR/EPIC, land pixels, V03 calibration factors",
    "independent": "yes",
    "result": 1.0036447662969712,
    "local": 1.0809266440796264,
    "where": "443 nm",
+   "kind": "bin median",
    "by_band": {
     "340": 1.0036447662969712,
     "388": 0.993506090569918,
     "443": 1.0809266440796264
    },
+   "with_uv_team_factors": {
+    "340": 0.9371099591941842,
+    "388": 0.9363865132609972
+   },
+   "calibration": "V03 factors; UV team factors = x1.071 (340), x1.061 (388)",
    "longer_bands": {
     "551": 1.2382427803168232,
     "680": 1.3673661671508106,
     "780": 1.4145917258486147
    },
-   "source": "epic_band_test.json bands/*/land/median_of_set_medians"
+   "source": "epic_band_test.json bands/*/land/median_of_set_medians, calibration"
   },
   {
    "test": "AIRS spectral OLR against CERES",
@@ -711,10 +1022,11 @@
    "cloud": "all sky",
    "tau": "none",
    "reference": "CERES EBAF",
-   "independent": "partly (the AIRS spectral fluxes use CERES-based angular models)",
+   "independent": "shares the CERES scene types only",
    "result": 1.0043453617375553,
    "local": 1.0084799566162412,
    "where": "latitude +60",
+   "kind": "band mean",
    "source": "airs_lw_scene.json airs_over_ceres_global_all, airs_over_ceres_zonal_all"
   }
  ],
@@ -937,6 +1249,137 @@
      "0.7-0.9": 2.077810693106662,
      "0.9-1.0": 2.0736442649349094
     }
+   }
+  }
+ },
+ "cloud_error_domain": {
+  "rule": "kernel / exact column at the monitoring burden (1 Tg, day 91, daily integral), latitude-band means of the four materials; 'abs' = kernel minus exact, W m-2 per Tg, and the same over the magnitude of the clear-sky exact forcing of the same band or of the globe",
+  "tau_c=0": {
+   "band_ratio_range": [
+    0.975248431244961,
+    0.994950583912987
+   ],
+   "largest_band_departure_pct": -2.4751568755039033,
+   "largest_band_at": "55-75, silica",
+   "global_ratio_range": [
+    0.9865890591188382,
+    0.9915551562785068
+   ],
+   "abs_global_W_m2_per_Tg": [
+    0.0003466218230177842,
+    0.0004791701426286321
+   ],
+   "abs_global_over_clear_sky_forcing_pct": [
+    0.8444843721493286,
+    1.3410940881161808
+   ],
+   "abs_band_over_clear_sky_forcing_pct": [
+    0.5049416087013002,
+    2.475156875503898
+   ],
+   "largest_abs_band": {
+    "at": "55-75, silica",
+    "kernel": -0.03410788022270019,
+    "exact": -0.0349735299539621,
+    "difference": 0.0008656497312619083,
+    "over_clear_sky_pct": 2.475156875503898
+   },
+   "overcast_over_clear_exact_forcing": [
+    1.0,
+    1.0
+   ]
+  },
+  "tau_c=5": {
+   "band_ratio_range": [
+    0.8762087470536245,
+    1.0519095060427743
+   ],
+   "largest_band_departure_pct": -12.37912529463755,
+   "largest_band_at": "55-75, silica",
+   "global_ratio_range": [
+    1.0018462697958501,
+    1.0224788881092377
+   ],
+   "abs_global_W_m2_per_Tg": [
+    -0.0003686696647148581,
+    -2.3507635183871514e-05
+   ],
+   "abs_global_over_clear_sky_forcing_pct": [
+    -0.8982001410836058,
+    -0.07032231122834227
+   ],
+   "abs_band_over_clear_sky_forcing_pct": [
+    -2.6773518739128357,
+    2.908914183760549
+   ],
+   "largest_abs_band": {
+    "at": "55-75, silica",
+    "kernel": -0.007200920293515958,
+    "exact": -0.008218270266908505,
+    "difference": 0.0010173499733925478,
+    "over_clear_sky_pct": 2.908914183760549
+   },
+   "overcast_over_clear_exact_forcing": [
+    0.380888597031747,
+    0.39957498641335776
+   ]
+  },
+  "tau_c=20": {
+   "band_ratio_range": [
+    0.8151992869792294,
+    1.4706085752425653
+   ],
+   "largest_band_departure_pct": 47.06085752425653,
+   "largest_band_at": "0-15, alumina",
+   "global_ratio_range": [
+    1.223715440578511,
+    1.2839427385185975
+   ],
+   "abs_global_W_m2_per_Tg": [
+    -0.0016282824782160258,
+    -0.0009161722971697947
+   ],
+   "abs_global_over_clear_sky_forcing_pct": [
+    -3.9670298145868985,
+    -2.7406990501776587
+   ],
+   "abs_band_over_clear_sky_forcing_pct": [
+    -7.755611579659716,
+    2.528114037348771
+   ],
+   "largest_abs_band": {
+    "at": "0-15, alumina",
+    "kernel": -0.009876559472910227,
+    "exact": -0.006715967551923982,
+    "difference": -0.0031605919209862447,
+    "over_clear_sky_pct": -7.755611579659716
+   },
+   "overcast_over_clear_exact_forcing": [
+    0.12250826510188219,
+    0.13971231788789232
+   ]
+  },
+  "scenario_burden_silica_against_modtran": {
+   "tau_c=0": {
+    "kernel_band_range": [
+     0.9539734821729431,
+     0.9831183119776505
+    ],
+    "kernel_global": 0.9646335806033984
+   },
+   "tau_c=5": {
+    "kernel_band_range": [
+     0.8409620045275329,
+     0.975108513279718
+    ],
+    "kernel_global": 0.9307820861133783
+   },
+   "tau_c=20": {
+    "kernel_band_range": [
+     0.757827136656515,
+     1.1588202987755252
+    ],
+    "kernel_global": 0.9760555707155065
    }
   }
  },

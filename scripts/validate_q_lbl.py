@@ -70,7 +70,15 @@ T_LAY = 216.65                        # US std at 20 km
 D_LW = lwab.D_LW
 CACHE_DIR = lwab.CACHE_DIR
 FIG_DIR = _PARENT / "figures"
-OUT_JSON = _PARENT / "outputs" / "paper2" / "validate_q_lbl.json"
+# round 51 (referee report 2, comment 1): each layer's gas columns are integrated on the physical interval of the layer (the
+# profile interpolated to the layer edges).  Until round 51 the profile was masked to the layer, both endpoints included, and
+# integrated over the whole grid, which added half a grid cell (125 m on the 250-m grid) at every layer boundary: the layer
+# columns summed to 1.11-1.14 of the profile.  COLUMN_QUADRATURE=overlap reproduces that construction for the record, with
+# its own caches and tagged outputs (validate_q_lbl_overlap.json).
+import os as _os_col
+LBL_COLUMNS = {"interval": "interval", "overlap": "masked"}[_os_col.environ.get("COLUMN_QUADRATURE", "interval")]
+COL_TAG = "_overlap" if LBL_COLUMNS == "masked" else ""
+OUT_JSON = _PARENT / "outputs" / "paper2" / f"validate_q_lbl{COL_TAG}.json"
 SAI = ext2alb.SAI_MATERIALS
 
 # layer edges [km]: fine in the wet troposphere, coarser above
@@ -83,7 +91,7 @@ def layer_spectra(z_lo_km: float, z_hi_km: float) -> dict:
     weighted representative (T, p), plus the density-weighted air
     temperature for the emission source.  Cached."""
     cache = (CACHE_DIR /
-             f"lbl_layer_z{z_lo_km:g}-{z_hi_km:g}_s{NU_STEP}.npz")
+             f"lbl_layer{COL_TAG}_z{z_lo_km:g}-{z_hi_km:g}_s{NU_STEP}.npz")
     if cache.exists():
         d = np.load(cache)
         return {k: d[k] for k in d.files}
@@ -97,6 +105,15 @@ def layer_spectra(z_lo_km: float, z_hi_km: float) -> dict:
     in_layer = (z >= z_lo_km * 1e3) & (z <= z_hi_km * 1e3)
 
     def col_weighted(n_gas):
+        if LBL_COLUMNS == "interval":                      # the physical interval only
+            zz = np.linspace(z_lo_km * 1e3, z_hi_km * 1e3, 257)
+            ni = np.exp(np.interp(zz, z, np.log(np.maximum(n_gas, 1e-300))))
+            col = float(np.trapezoid(ni, zz))
+            if col <= 0:
+                return 230.0, 1e4, 0.0
+            t = float(np.trapezoid(ni * np.interp(zz, z, prof.temperature_k), zz) / col)
+            p = float(np.trapezoid(ni * np.exp(np.interp(zz, z, np.log(prof.pressure_pa))), zz) / col)
+            return t, p, col
         w = np.where(in_layer, n_gas, 0.0)
         col = np.trapezoid(w, z)
         if col <= 0:
@@ -128,6 +145,8 @@ def layer_spectra(z_lo_km: float, z_hi_km: float) -> dict:
             lam = 1.0e-2 / nu
             sig += tg.mt_ckd_h2o_continuum(lam, t_rep, p_rep, vmr_h2o)
         out[f"tau_{gas}"] = sig * col
+        out[f"col_{gas}"] = np.array(col)
+    out["col_air"] = np.array(col_air)
     tau_tot = sum(out[f"tau_{g}"] for g in GASES)
     print(f"  layer {z_lo_km:5.1f}-{z_hi_km:5.1f} km: T_emis "
           f"{t_air:6.1f} K, vmr_h2o {vmr_h2o:.2e}, "
@@ -426,7 +445,7 @@ def main() -> None:
           plt.Line2D([], [], color="0.5", lw=0.8, ls="-.", label="isotropic, 2")]
     ax.legend(hh, [h.get_label() for h in hh], loc="center left", frameon=False)
     fig.tight_layout()
-    out = FIG_DIR / "validate_q_lbl.png"
+    out = FIG_DIR / f"validate_q_lbl{COL_TAG}.png"
     fig.savefig(out)
     print(f"\nSaved -> {out}")
 

@@ -103,19 +103,36 @@ def load_atm(atm: str) -> dict:
     return out
 
 
+N_SUB = 257                            # sub-grid points per layer for the column integrals
+
+
+def interval_column(prof: dict, n: np.ndarray, z_lo_m: float, z_hi_m: float) -> tuple[float, float, float]:
+    """(T, p, column) of a gas on the physical interval [z_lo, z_hi] ONLY: the profile is interpolated to the layer
+    edges (number density and pressure log-linear in altitude, temperature linear) and integrated on a sub-grid of the
+    interval.  Round 51: the earlier version masked the profile to the layer, both endpoints included, and integrated
+    over the whole altitude grid, which added half a grid cell at each layer boundary (referee report 2, comment 1)."""
+    zz = np.linspace(z_lo_m, z_hi_m, N_SUB)
+    ni = np.exp(np.interp(zz, prof["z"], np.log(np.maximum(n, 1e-300))))
+    Ti = np.interp(zz, prof["z"], prof["T"]); pi = np.exp(np.interp(zz, prof["z"], np.log(prof["p"])))
+    col = float(np.trapezoid(ni, zz))
+    return float(np.trapezoid(ni * Ti, zz) / col), float(np.trapezoid(ni * pi, zz) / col), col
+
+
+def cache_path(atm: str, z_lo_km: float, z_hi_km: float) -> Path:
+    return CACHE_DIR / f"fdh2_{tag(atm)}_z{z_lo_km:g}-{z_hi_km:g}_s{NU_STEP}.npz"      # 'fdh2': the round-51 columns
+
+
 def layer_spectra(atm: str, z_lo_km: float, z_hi_km: float, prof: dict | None = None) -> dict:
-    cache = CACHE_DIR / f"fdh_{tag(atm)}_z{z_lo_km:g}-{z_hi_km:g}_s{NU_STEP}.npz"
+    cache = cache_path(atm, z_lo_km, z_hi_km)
     if cache.exists():
         d = np.load(cache)
         return {k: d[k] for k in d.files}
     prof = prof or load_atm(atm)
-    z = prof["z"]; hapi = lwab.hapi_local()
+    hapi = lwab.hapi_local()
     nu = np.arange(NU_MIN, NU_MAX + NU_STEP, NU_STEP)
-    inl = (z >= z_lo_km * 1e3) & (z <= z_hi_km * 1e3)
 
     def colw(n):
-        w = np.where(inl, n, 0.0); col = np.trapezoid(w, z)
-        return float(np.trapezoid(w * prof["T"], z) / col), float(np.trapezoid(w * prof["p"], z) / col), float(col)
+        return interval_column(prof, n, z_lo_km * 1e3, z_hi_km * 1e3)
 
     t_air, p_air, col_air = colw(prof["air"])
     out = {"nu": nu, "t_emis": np.array(t_air), "p_pa": np.array(p_air), "col_air": np.array(col_air)}
@@ -130,7 +147,7 @@ def layer_spectra(atm: str, z_lo_km: float, z_hi_km: float, prof: dict | None = 
             sig[m] += np.interp(nu[m], nu_t, coef) * 1.0e-4
         if gas == "h2o":
             sig += tg.mt_ckd_h2o_continuum(1.0e-2 / nu, t_rep, p_rep, vmr_h2o)
-        out[f"tau_{gas}"] = sig * col
+        out[f"tau_{gas}"] = sig * col; out[f"col_{gas}"] = np.array(col)
     print(f"  {atm} {z_lo_km:5.1f}-{z_hi_km:5.1f} km: T {t_air:6.1f} K, max tau {sum(out[f'tau_{g}'] for g in GASES).max():9.2f}", flush=True)
     np.savez_compressed(cache, **out)
     return out
@@ -146,7 +163,14 @@ def dplanck_nu(nu_cm: np.ndarray, T: float) -> np.ndarray:
     return (planck_nu(nu_cm, T + 0.5) - planck_nu(nu_cm, T - 0.5))
 
 
-MU, WQ = (lambda x, w: (0.5 * (x + 1.0), 0.5 * w))(*np.polynomial.legendre.leggauss(N_MU))
+def set_angles(n_mu: int) -> None:
+    global MU, WQ
+    x, w = np.polynomial.legendre.leggauss(n_mu); MU, WQ = 0.5 * (x + 1.0), 0.5 * w
+
+
+set_angles(N_MU)
+EDGES_HALF_KM = EDGES_KM[:8] + [12 + 0.5 * i for i in range(37)] + EDGES_KM[27:]      # 0.5-km layers from 12 to 30 km (convergence)
+assert EDGES_HALF_KM[8] == 12 and EDGES_HALF_KM[44] == 30.0 and EDGES_KM[26] == 30
 
 
 def field(tau: np.ndarray, Bl: np.ndarray, Bs: np.ndarray, want_spectral: bool = False) -> dict:
@@ -195,13 +219,35 @@ def weights(kind: str, edges: np.ndarray, z_trop: float) -> np.ndarray:
     elif kind.startswith("broad"):               # Gaussian of 10-km FWHM
         z0 = float(kind[5:]); s = 10.0 / 2.3548
         w = np.exp(-0.5 * ((zc - z0) / s) ** 2) * dz
-    else:                                        # thinNN: the single layer that starts at NN km
-        z0 = float(kind[4:]); w = (np.abs(edges[:-1] - z0) < 1e-6).astype(float)
+    else:                                        # thinNN: the layer(s) between NN and NN + 1 km
+        z0 = float(kind[4:]); w = ((edges[:-1] >= z0 - 1e-6) & (edges[1:] <= z0 + 1.0 + 1e-6)) * dz
     w = np.where(edges[:-1] >= z_trop - 1e-6, w, 0.0)
     return w / w.sum()
 
 
-def analyse(atm: str, cloud_top_km: float | None = None) -> dict:
+def conservation(atm: str, EDGES_KM: list | None = None) -> dict:
+    """Sum of the layer columns over the integral of the profile on the same altitude range, per gas: (a) against the
+    profile on the native 125-m grid (plain trapezoid), (b) against the same interpolant on a fine grid."""
+    EDGES_KM = EDGES_KM or globals()["EDGES_KM"]
+    prof = load_atm(atm); z = prof["z"]
+    layers = [layer_spectra(atm, EDGES_KM[i], EDGES_KM[i + 1]) for i in range(len(EDGES_KM) - 1)]
+    m = (z >= EDGES_KM[0] * 1e3 - 1e-6) & (z <= EDGES_KM[-1] * 1e3 + 1e-6)
+    out = {}
+    for g in list(GASES) + ["air"]:
+        tot = sum(float(la[f"col_{g}"]) if g != "air" else float(la["col_air"]) for la in layers)
+        native = float(np.trapezoid(prof[g][m], z[m]))
+        fine = interval_column(dict(prof), prof[g], EDGES_KM[0] * 1e3, EDGES_KM[-1] * 1e3)[2] if False else \
+            float(sum(interval_column(prof, prof[g], a * 1e3, b * 1e3)[2] for a, b in zip(np.arange(EDGES_KM[0], EDGES_KM[-1], 0.125), np.arange(EDGES_KM[0], EDGES_KM[-1], 0.125) + 0.125)))
+        # the construction of the earlier version, for the record
+        old = 0.0
+        for a, b in zip(EDGES_KM[:-1], EDGES_KM[1:]):
+            inl = (z >= a * 1e3) & (z <= b * 1e3); old += float(np.trapezoid(np.where(inl, prof[g], 0.0), z))
+        out[g] = dict(sum_layers_over_native_trapezoid=tot / native, sum_layers_over_same_interpolant=tot / fine, earlier_version_over_native_trapezoid=old / native)
+    return out
+
+
+def analyse(atm: str, cloud_top_km: float | None = None, EDGES_KM: list | None = None) -> dict:
+    EDGES_KM = EDGES_KM or globals()["EDGES_KM"]
     prof = load_atm(atm)
     layers = [layer_spectra(atm, EDGES_KM[i], EDGES_KM[i + 1]) for i in range(len(EDGES_KM) - 1)]
     edges = np.array(EDGES_KM, float)
@@ -319,24 +365,28 @@ def main() -> None:
     if "--prepare" in sys.argv:
         atm = sys.argv[sys.argv.index("--prepare") + 1]
         prof = load_atm(atm)
-        print(f"{atm}: tropopause {prof['z_trop_km']:.2f} km", flush=True)
-        for i in range(len(EDGES_KM) - 1):
-            layer_spectra(atm, EDGES_KM[i], EDGES_KM[i + 1], prof)
+        E = EDGES_HALF_KM if "--half-km" in sys.argv else EDGES_KM
+        print(f"{atm}: tropopause {prof['z_trop_km']:.2f} km; {len(E) - 1} layers", flush=True)
+        for i in range(len(E) - 1):
+            layer_spectra(atm, E[i], E[i + 1], prof)
         return
     out = dict(note=__doc__.split("Usage:")[0].strip(), tau_448_test=TAU_REF, domain_cm=[NU_MIN, NU_MAX], n_mu=N_MU, edges_km=EDGES_KM,
                limitations=["gas optical depths fixed in the temperature Jacobian (no temperature dependence of line strengths)",
+                            "layer columns integrated on the physical interval of each layer (round 51; column_conservation per column)",
                             "domain 340-2300 cm^-1 (the H2O line list starts at 333 cm^-1): the far infrared beyond 29.4 um is absent on both sides of the comparison",
                             "AFGL constituent profiles (CO2 330 ppm), isothermal layers, clear sky or a black cloud top, no aerosol scattering",
                             "shortwave heating by the aerosol not included (the adjustment is the longwave one)"],
                columns={})
     for atm in ATMS:
-        if not (CACHE_DIR / f"fdh_{tag(atm)}_z{EDGES_KM[-2]:g}-{EDGES_KM[-1]:g}_s{NU_STEP}.npz").exists():
+        if not all(cache_path(atm, a, b).exists() for a, b in zip(EDGES_KM[:-1], EDGES_KM[1:])):
             print(f"skip {atm}: layer spectra not prepared"); continue
         for ct in (None, 6.0):
             if ct is not None and atm not in ("tropical", "midlatitude winter"):
                 continue
             key = atm + ("" if ct is None else f", overcast top {ct:g} km")
             R = analyse(atm, ct); out["columns"][key] = R
+            if ct is None:
+                R["column_conservation"] = conservation(atm)
             print(f"\n== {key}: tropopause {R['z_trop_km']:.1f} km, OLR(domain) {R['olr_domain']:.1f} W/m2, D_win {R['D_window_20km']:.3f}")
             for kind, cs in R["cases"].items():
                 for name, c in cs.items():
@@ -357,6 +407,34 @@ def main() -> None:
                 summ.setdefault(name, {})[key] = dict(shell20_min=min(v), shell20_max=max(v), shell20_median=float(np.median(v)),
                                                       all_cases_min=min(va), all_cases_max=max(va), n_all=len(va))
     out["summary_local_over_full"] = summ
+    # ---- convergence (round 51): 8 against 4 Gauss angles on every column; 0.5-km against 1-km layers (12-30 km) where prepared
+    def pick(R):
+        o = {}
+        for kind in ("shell20", "broad21", "thin17", "thin20", "thin25"):
+            if kind in R["cases"]:
+                o[kind] = {m: dict(local_over_full=R["cases"][kind][m]["ratio_local_over_full"]["code_166"], full_sarf=R["cases"][kind][m]["full"]["sarf_toa"],
+                                   escape_fraction=R["cases"][kind][m]["full"]["escape_fraction"]) for m in R["cases"][kind]}
+        o["D_window_20km"] = R["D_window_20km"]
+        o["q_form_error_over_absorbed"] = {m: v["form_190_error_over_absorbed"] for m, v in R["q_hat_20km"].items()}
+        return o
+    conv = {}
+    for atm in ATMS:
+        if atm not in out["columns"]:
+            continue
+        c = dict(layers_1km_angles_4=pick(out["columns"][atm]))
+        set_angles(8); c["layers_1km_angles_8"] = pick(analyse(atm)); set_angles(N_MU)
+        if all(cache_path(atm, a, b).exists() for a, b in zip(EDGES_HALF_KM[:-1], EDGES_HALF_KM[1:])):
+            c["layers_0p5km_angles_4"] = pick(analyse(atm, None, EDGES_HALF_KM))
+            c["column_conservation_0p5km"] = conservation(atm, EDGES_HALF_KM)
+        dmax = {}
+        for v in ("layers_1km_angles_8", "layers_0p5km_angles_4"):
+            if v in c:
+                dmax[v] = {kind: max(abs(c[v][kind][m]["local_over_full"] - c["layers_1km_angles_4"][kind][m]["local_over_full"]) for m in c[v][kind])
+                           for kind in c[v] if kind in ("shell20", "broad21", "thin17", "thin20", "thin25")}
+        c["max_abs_change_of_local_over_full"] = dmax
+        conv[atm] = c
+        print(f"convergence {atm}: {json.dumps({k: {kk: round(vv, 4) for kk, vv in v.items()} for k, v in dmax.items()})}", flush=True)
+    out["convergence"] = conv
     # ---- the absorption secant in the product (referee comment 4, T2): the product's net conversion with D_a = 1.66 (the code),
     # and what the physical absorption secant alone, or the full-column result, would make of it.  Pure D_a scaling of the stored
     # longwave factor; the emission-side residual of the masked form is given from the columns (local phys / code against D/1.66).

@@ -18,7 +18,7 @@ in approximate quadrature, so the pair carries the QBO phase).  The anomaly is t
 mean of 1989-01..1991-05.  Its uncertainty is the standard deviation of the fit residual over the regression months.
 Variants (QBO index from the reanalysis winds; no trend term; pre-eruption months only) give a method spread.
 
-Response.  dT/dt = Q(t) - T / tau, integrated monthly with the exact exponential step of validate_q_pinatubo.py, with Q the
+Response.  dT/dt = Q(t) - T / tau, integrated monthly with the exact exponential step of validate_q_pinatubo.py and averaged exactly over each month, with Q the
 calculated heating at the level of the observation: the mean over 23.5-25.5 km for 30 hPa (as in validate_q_pinatubo.py),
 over 20-22 km for 50 hPa, and an approximate weighting for the TLS channel (a Gaussian in altitude, centre 17.5 km, FWHM
 7 km; the calculated heating is zero below 16 km).  With monthly data and tau of days, T(t) ~ s x tau x Q(t): the series
@@ -143,10 +143,16 @@ def anomaly(ym, y, q50, q30, trend=True, pre_only=False):
 
 # ----------------------------------------------------------------------------- response
 def response(q, tau):
-    T = np.zeros(len(q) + 1); f = np.exp(-DT_D / tau)
+    """Monthly MEAN of the Newtonian response to a heating that is constant within each month (round 51, referee report 2,
+    comment 5): with T0 the value at the start of the month, the exact mean over the month of length D is
+    Q tau + (T0 - Q tau) (tau / D) (1 - exp(-D / tau)).  (Until round 50 the average of the two end values was returned,
+    which is inaccurate when tau is much shorter than a month.)"""
+    T = 0.0; f = np.exp(-DT_D / tau); g = (tau / DT_D) * (1.0 - f); out = np.zeros(len(q))
     for n in range(len(q)):
-        T[n + 1] = T[n] * f + q[n] * tau * (1.0 - f)
-    return 0.5 * (T[1:] + T[:-1])                                         # monthly mean of the month
+        eq = q[n] * tau
+        out[n] = eq + (T - eq) * g
+        T = T * f + eq * (1.0 - f)
+    return out
 
 
 def fit_tau(q, obs, sel, sig, r1):

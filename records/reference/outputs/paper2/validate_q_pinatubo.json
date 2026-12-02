@@ -1,5 +1,5 @@
 {
- "window_flux_observed_W_m2": 101.0652953407599,
+ "window_flux_observed_W_m2": 100.57671221041858,
  "window_flux_piecewise_W_m2": 90.01075084686445,
  "scene": "airs",
  "sigma": 1.6,
@@ -8,7 +8,7 @@
  "color_ratio_late1991": 1.10917067527771,
  "rmed_nm_late1991": 329.7258290281123,
  "reff_um_late1991": 0.5727904922429721,
- "peak_heating_K_day": 0.5321325995100792,
+ "peak_heating_K_day": 0.5271983845173718,
  "peak_heating_z_km": 24.5,
  "peak_heating_year": 1991.7916666666667,
  "published_heating_K_day": [
@@ -16,14 +16,14 @@
   0.3
  ],
  "peak_over_published": [
-  1.773775331700264,
-  2.660662997550396
+  1.7573279483912394,
+  2.6359919225868587
  ],
- "radiative_only_peak_dT_30hPa_K": 22.68224918431497,
+ "radiative_only_peak_dT_30hPa_K": 22.47164296856106,
  "radiative_only_peak_year": 1992.0416666666667,
  "radiative_only_peak_dT_tau_r_range_K": [
-  14.16355930188278,
-  40.05624597122703
+  14.032175014577948,
+  39.68468363135376
  ],
  "observed_peak_dT_K": [
   2.5,
@@ -34,17 +34,17 @@
   30.0,
   100.0
  ],
- "peak_heating_30hPa_mean_K_day": 0.5144930933758186,
- "tau_eff_d": 5.34506689284403,
- "exported_fraction": 0.8930986621431194,
- "overshoot_radiative_over_observed": 8.24809061247817,
+ "peak_heating_30hPa_mean_K_day": 0.5097127824627588,
+ "tau_eff_d": 5.395195283730056,
+ "exported_fraction": 0.8920960943253988,
+ "overshoot_radiative_over_observed": 8.171506534022203,
  "sigma_bracket_rel": {
-  "1.4": -0.13242607586770483,
-  "1.8": 0.16462199077609596
+  "1.4": -0.13227042260099986,
+  "1.8": 0.16442005795387105
  },
  "far_ir_tail_rel": {
-  "Im frozen at 24.5 um": -0.04426333846426706,
-  "Im ~ (24.5/lam)^2 far wing": -0.02731380471457669
+  "Im frozen at 24.5 um": -0.04471002583030424,
+  "Im ~ (24.5/lam)^2 far wing": -0.027589850359531414
  },
  "config": {
   "anchor_nm": 448.0,

@@ -1,0 +1,578 @@
+{
+ "note": "paper2_lbl_column_fix_effect.py -- round 51 (referee report 2, comment 1): how far the layer-column quadrature defect\nreaches into the EARLIER line-by-line code, and what correcting it changes.\n\nThe defect: a gas column of a layer was formed by masking the profile to the layer, both endpoints included, and\nintegrating over the whole altitude grid.  The trapezoids from each kept endpoint to its zeroed neighbour add half a\ngrid cell at every boundary.\n\nScripts examined\n  validate_q_lbl.py           layer_spectra / col_weighted: SAME construction, 250-m grid, 20 layers  -> affected\n  analyze_lw_above_layer.py   gas_spectra_above -> sage3.trace_gases.representative_tp: the profile masked to z >= z_layer and\n                              integrated over the whole grid: half a cell (125 m) too much BELOW the layer         -> affected, slightly\n  analyze_q_profile.py        above_slab() reads the same slab                                                      -> affected through it\n  derive_diffusivity.py       analytic radiance fields, no layer columns                                           -> not affected\n  shortwave gas tables        MODTRAN band transmittances, not built from these columns                            -> not affected\n\nThis script (i) measures the column excess of each construction, (ii) compares the committed records with the\nrecords of the earlier construction (COLUMN_QUADRATURE=overlap -> validate_q_lbl_overlap.json, lw_above_layer_overlap.json;\n'committed' in the output means that earlier construction, 'corrected' the present default), and (iii) evaluates the heating\nobservable with the two slabs.  Since the adoption of round 51 the corrected construction is the default of both scripts.",
+ "column_conservation": {
+  "validate_q_lbl_layers_0_45km": {
+   "o3": {
+    "masked_sum_over_profile": 1.110008931389044,
+    "interval_sum_over_profile": 0.9999259373962162
+   },
+   "co2": {
+    "masked_sum_over_profile": 1.1427516826346462,
+    "interval_sum_over_profile": 0.9999246310550143
+   },
+   "h2o": {
+    "masked_sum_over_profile": 1.1186663872098888,
+    "interval_sum_over_profile": 0.9990657610010372
+   },
+   "ch4": {
+    "masked_sum_over_profile": 1.143870927961444,
+    "interval_sum_over_profile": 0.9999177278514243
+   },
+   "n2o": {
+    "masked_sum_over_profile": 1.14424935525272,
+    "interval_sum_over_profile": 0.9999149287316865
+   },
+   "air": {
+    "masked_sum_over_profile": 1.142759006934037,
+    "interval_sum_over_profile": 0.9999246681065191
+   }
+  },
+  "above_layer_slab": {
+   "o3": {
+    "16": {
+     "masked_over_profile": 1.0051579673997078,
+     "interval_over_profile": 0.999940966398933
+    },
+    "20": {
+     "masked_over_profile": 1.0104330995128195,
+     "interval_over_profile": 0.9999442576307275
+    },
+    "25": {
+     "masked_over_profile": 1.0158579658381195,
+     "interval_over_profile": 0.9999107597187716
+    }
+   },
+   "co2": {
+    "16": {
+     "masked_over_profile": 1.0196244030368713,
+     "interval_over_profile": 0.9998721662833405
+    },
+    "20": {
+     "masked_over_profile": 1.0196410425266895,
+     "interval_over_profile": 0.9998721965729638
+    },
+    "25": {
+     "masked_over_profile": 1.0192914198317258,
+     "interval_over_profile": 0.9998774776729026
+    }
+   },
+   "h2o": {
+    "16": {
+     "masked_over_profile": 1.0187027021909685,
+     "interval_over_profile": 0.9998827403965134
+    },
+    "20": {
+     "masked_over_profile": 1.0174506097173206,
+     "interval_over_profile": 0.9998991759811353
+    },
+    "25": {
+     "masked_over_profile": 1.0180677337782602,
+     "interval_over_profile": 0.9998927764456728
+    }
+   },
+   "ch4": {
+    "16": {
+     "masked_over_profile": 1.0241911127220436,
+     "interval_over_profile": 0.9998036233844542
+    },
+    "20": {
+     "masked_over_profile": 1.0260382925811986,
+     "interval_over_profile": 0.9997731137078335
+    },
+    "25": {
+     "masked_over_profile": 1.0238058030655397,
+     "interval_over_profile": 0.9998110273799763
+    }
+   },
+   "n2o": {
+    "16": {
+     "masked_over_profile": 1.0262097701117097,
+     "interval_over_profile": 0.9997695919699674
+    },
+    "20": {
+     "masked_over_profile": 1.02738401983175,
+     "interval_over_profile": 0.9997480381464641
+    },
+    "25": {
+     "masked_over_profile": 1.0268976819025235,
+     "interval_over_profile": 0.9997541277513243
+    }
+   },
+   "air": {
+    "16": {
+     "masked_over_profile": 1.0196115127721583,
+     "interval_over_profile": 0.9998723901541862
+    },
+    "20": {
+     "masked_over_profile": 1.0196230315105839,
+     "interval_over_profile": 0.9998725282657147
+    },
+    "25": {
+     "masked_over_profile": 1.0192481918412635,
+     "interval_over_profile": 0.9998782474407115
+    }
+   }
+  },
+  "validate_q_lbl_per_layer_air_masked_over_interval": {
+   "0-1.5": 1.0773982492297236,
+   "1.5-3": 1.1669668641413384,
+   "3-4.5": 1.1669890881013758,
+   "4.5-6": 1.1670138893078872,
+   "6-7.5": 1.167041682740008,
+   "7.5-9": 1.1670729704187917,
+   "9-10.5": 1.167108364271347,
+   "10.5-12": 1.1665684381600154,
+   "12-14": 1.1261562607262725,
+   "14-16": 1.1261548124092935,
+   "16-18": 1.1261533663577106,
+   "18-20": 1.1261519225672771,
+   "20-22.5": 1.1014940227169212,
+   "22.5-25": 1.101474093815903,
+   "25-27.5": 1.101439291189687,
+   "27.5-30": 1.101405681572708,
+   "30-32.5": 1.1012862174813054,
+   "32.5-35": 1.1015077521426213,
+   "35-40": 1.0526321513895318,
+   "40-45": 1.0523509019664654
+  }
+ },
+ "validate_q_lbl": {
+  "olr_lbl": {
+   "committed": 229.08067408309395,
+   "corrected": 232.49333864938822,
+   "ratio": 1.0148972172356032
+  },
+  "t_win": {
+   "committed": 289.00450665579024,
+   "corrected": 290.02555050301544,
+   "ratio": 1.0035329685998333
+  },
+  "D_LBL_window": {
+   "committed": 1.9014271612299725,
+   "corrected": 1.9067202365740883,
+   "ratio": 1.0027837381583904
+  },
+  "D_LBL_silica_weighted": {
+   "committed": 1.8959011183937455,
+   "corrected": 1.902220171166171,
+   "ratio": 1.0033330075662275
+  },
+  "silica fresh": {
+   "exact": {
+    "committed": 9.388885938157754,
+    "corrected": 9.691173764509537,
+    "difference": 0.3022878263517832
+   },
+   "obs_phys1.9": {
+    "committed": 9.420139208062109,
+    "corrected": 9.65230676361018,
+    "difference": 0.232167555548072
+   },
+   "obs_phys1.83": {
+    "committed": 8.625087409032435,
+    "corrected": 8.848701423060316,
+    "difference": 0.22361401402788061
+   },
+   "obs_conv166": {
+    "committed": 8.761419818683883,
+    "corrected": 8.964260946162726,
+    "difference": 0.20284112747884286
+   },
+   "q0": {
+    "committed": 10.247943816572858,
+    "corrected": 10.610055950559381,
+    "difference": 0.362112133986523
+   },
+   "e166": {
+    "committed": 8.047301036777604,
+    "corrected": 8.398805067186494,
+    "difference": 0.3515040304088899
+   },
+   "e19": {
+    "committed": 10.96881514245707,
+    "corrected": 11.371139032684114,
+    "difference": 0.40232389022704496
+   },
+   "form_190_over_exact": {
+    "committed": 1.0033287516868574,
+    "corrected": 0.995989443400376
+   },
+   "lw_factor_scene_check_masked_ratio": {
+    "committed": 0.9429811556459524,
+    "corrected": 0.9364209656668763
+   }
+  },
+  "silica eq8": {
+   "exact": {
+    "committed": 10.976471855789912,
+    "corrected": 11.332591782163263,
+    "difference": 0.356119926373351
+   },
+   "obs_phys1.9": {
+    "committed": 11.022792901812757,
+    "corrected": 11.29623300178595,
+    "difference": 0.2734400999731932
+   },
+   "obs_phys1.83": {
+    "committed": 10.085745222312788,
+    "corrected": 10.349111213339597,
+    "difference": 0.26336599102680935
+   },
+   "obs_conv166": {
+    "committed": 10.259988928483128,
+    "corrected": 10.498889226354441,
+    "difference": 0.23890029787131262
+   },
+   "q0": {
+    "committed": 12.005516705097968,
+    "corrected": 12.430864521995678,
+    "difference": 0.42534781689771073
+   },
+   "e166": {
+    "committed": 9.401009490010866,
+    "corrected": 9.81353119413414,
+    "difference": 0.4125217041232734
+   },
+   "e19": {
+    "committed": 12.843761473949899,
+    "corrected": 13.31592487023557,
+    "difference": 0.47216339628567106
+   },
+   "form_190_over_exact": {
+    "committed": 1.0042200305008218,
+    "corrected": 0.9967916623949572
+   },
+   "lw_factor_scene_check_masked_ratio": {
+    "committed": 0.9437944369571362,
+    "corrected": 0.9372577864783957
+   }
+  },
+  "calcite fresh": {
+   "exact": {
+    "committed": -1.383406944976045,
+    "corrected": -1.3190004024867834,
+    "difference": 0.0644065424892617
+   },
+   "obs_phys1.9": {
+    "committed": -1.4249655821129492,
+    "corrected": -1.3631111762754018,
+    "difference": 0.06185440583754742
+   },
+   "obs_phys1.83": {
+    "committed": -1.584613451061909,
+    "corrected": -1.5250378917552176,
+    "difference": 0.05957555930669134
+   },
+   "obs_conv166": {
+    "committed": -0.9934246742571238,
+    "corrected": -0.9393834565253716,
+    "difference": 0.05404121773175219
+   },
+   "q0": {
+    "committed": -0.0719988737828462,
+    "corrected": 0.0066849216700362035,
+    "difference": 0.0786837954528824
+   },
+   "e166": {
+    "committed": -1.0448134402051634,
+    "corrected": -0.9692277051686218,
+    "difference": 0.07558573503654165
+   },
+   "e19": {
+    "committed": -0.36335058112791296,
+    "corrected": -0.2768367880137995,
+    "difference": 0.08651379311411345
+   },
+   "form_190_over_exact": {
+    "committed": 1.030040789724114,
+    "corrected": 1.0334425779593803
+   },
+   "lw_factor_scene_check_masked_ratio": {
+    "committed": 0.7993179742567501,
+    "corrected": 0.7991910975465527
+   }
+  },
+  "dolomite fresh": {
+   "exact": {
+    "committed": -1.4014206436950571,
+    "corrected": -1.2853590989634203,
+    "difference": 0.11606154473163688
+   },
+   "obs_phys1.9": {
+    "committed": -1.46128974087535,
+    "corrected": -1.352205865029436,
+    "difference": 0.10908387584591406
+   },
+   "obs_phys1.83": {
+    "committed": -1.7492823964539668,
+    "corrected": -1.6442174002444807,
+    "difference": 0.10506499620948606
+   },
+   "obs_conv166": {
+    "committed": -0.8713934790261803,
+    "corrected": -0.776088619076592,
+    "difference": 0.09530485994958826
+   },
+   "q0": {
+    "committed": 0.1352795444412883,
+    "corrected": 0.2611365456921103,
+    "difference": 0.125857001250822
+   },
+   "e166": {
+    "committed": -1.5241297850114806,
+    "corrected": -1.402158860559001,
+    "difference": 0.12197092445247959
+   },
+   "e19": {
+    "committed": -0.4030545853353855,
+    "corrected": -0.2634493103596547,
+    "difference": 0.13960527497573083
+   },
+   "form_190_over_exact": {
+    "committed": 1.0427202906205513,
+    "corrected": 1.0520062962326437
+   },
+   "lw_factor_scene_check_masked_ratio": {
+    "committed": 0.8825198427419432,
+    "corrected": 0.8817912117390332
+   }
+  },
+  "alumina fresh": {
+   "exact": {
+    "committed": 15.160816346250652,
+    "corrected": 15.895569792624118,
+    "difference": 0.7347534463734657
+   },
+   "obs_phys1.9": {
+    "committed": 15.01621130501886,
+    "corrected": 15.63876069096026,
+    "difference": 0.6225493859413991
+   },
+   "obs_phys1.83": {
+    "committed": 13.16482271269171,
+    "corrected": 13.764436068624736,
+    "difference": 0.5996133559330268
+   },
+   "obs_conv166": {
+    "committed": 14.658673285496432,
+    "corrected": 15.202584854266286,
+    "difference": 0.5439115687698539
+   },
+   "q0": {
+    "committed": 6.94140978482701,
+    "corrected": 7.138782191562705,
+    "difference": 0.19737240673569545
+   },
+   "e166": {
+    "committed": -10.033386192969887,
+    "corrected": -9.864286795428052,
+    "difference": 0.16909939754183512
+   },
+   "e19": {
+    "committed": -6.389668807987324,
+    "corrected": -6.196121304776788,
+    "difference": 0.19354750321053604
+   },
+   "form_190_over_exact": {
+    "committed": 0.9904619225027712,
+    "corrected": 0.9838439826307439
+   },
+   "lw_factor_scene_check_masked_ratio": {
+    "committed": 1.7800851707014629,
+    "corrected": 1.7885390483219892
+   }
+  }
+ },
+ "lw_above_layer": {
+  "silica": {
+   "lw_per_tau": {
+    "committed": 7.5604254455860875,
+    "corrected": 7.554575998542293,
+    "ratio": 0.9992263071587844
+   },
+   "masked_over_unmasked": {
+    "committed": 0.9380206829706033,
+    "corrected": 0.9372949430832767
+   },
+   "net_per_tg": {
+    "committed": -0.14041790369200455,
+    "corrected": -0.14046180033685768,
+    "ratio": 1.0003126143013032
+   },
+   "altitude_dependence": {
+    "committed": {
+     "16": 0.9166876007298222,
+     "18": 0.9271167473032362,
+     "20": 0.9380206829706033,
+     "22": 0.9489510277432119,
+     "25": 0.9601175030349494,
+     "28": 0.9760432480998058
+    },
+    "corrected": {
+     "16": 0.9168677255621088,
+     "18": 0.9259489454459668,
+     "20": 0.9372949430832767,
+     "22": 0.9481320731692336,
+     "25": 0.9618430838295319,
+     "28": 0.9764276621956165
+    }
+   }
+  },
+  "calcite": {
+   "lw_per_tau": {
+    "committed": 1.9997041431541325,
+    "corrected": 2.002603288873495,
+    "ratio": 1.0014497873244337
+   },
+   "masked_over_unmasked": {
+    "committed": 0.9483778069083573,
+    "corrected": 0.9497527530315872
+   },
+   "net_per_tg": {
+    "committed": -0.2173121876487969,
+    "corrected": -0.21729511977500657,
+    "ratio": 0.9999214591966745
+   },
+   "altitude_dependence": {
+    "committed": {
+     "16": 0.9184157386518162,
+     "18": 0.9360681728012559,
+     "20": 0.9483778069083573,
+     "22": 0.9633442089353867,
+     "25": 0.9710442134299374,
+     "28": 0.9802626533892365
+    },
+    "corrected": {
+     "16": 0.9203717941675708,
+     "18": 0.9280607733871492,
+     "20": 0.9497527530315872,
+     "22": 0.9638296679321601,
+     "25": 0.9716877010287035,
+     "28": 0.9805034299065927
+    }
+   }
+  },
+  "dolomite": {
+   "lw_per_tau": {
+    "committed": 3.277633305027603,
+    "corrected": 3.279662643198254,
+    "ratio": 1.0006191474096684
+   },
+   "masked_over_unmasked": {
+    "committed": 0.9550061235020726,
+    "corrected": 0.9555974130696564
+   },
+   "net_per_tg": {
+    "committed": -0.22457184176373116,
+    "corrected": -0.22456099365753188,
+    "ratio": 0.9999516942724694
+   },
+   "altitude_dependence": {
+    "committed": {
+     "16": 0.9251694486200287,
+     "18": 0.9432262666095522,
+     "20": 0.9550061235020726,
+     "22": 0.9657128835283988,
+     "25": 0.9749661825509389,
+     "28": 0.9841515261413575
+    },
+    "corrected": {
+     "16": 0.9268389817537233,
+     "18": 0.9419870405360319,
+     "20": 0.9555974130696564,
+     "22": 0.9649539869866759,
+     "25": 0.9755923304123993,
+     "28": 0.9844542951082127
+    }
+   }
+  },
+  "alumina": {
+   "lw_per_tau": {
+    "committed": 18.316079070300955,
+    "corrected": 18.32809183361929,
+    "ratio": 1.0006558588916452
+   },
+   "masked_over_unmasked": {
+    "committed": 0.9680530895560926,
+    "corrected": 0.9686879957824627
+   },
+   "net_per_tg": {
+    "committed": -0.16129013107094511,
+    "corrected": -0.16125009284930747,
+    "ratio": 0.9997517627310996
+   },
+   "altitude_dependence": {
+    "committed": {
+     "16": 0.951351165582567,
+     "18": 0.9610389543170984,
+     "20": 0.9680530895560926,
+     "22": 0.9752475466326777,
+     "25": 0.9821323618594997,
+     "28": 0.9885000495453113
+    },
+    "corrected": {
+     "16": 0.9510817422000224,
+     "18": 0.9618702183738352,
+     "20": 0.9686879957824627,
+     "22": 0.975583524518405,
+     "25": 0.982591486455265,
+     "28": 0.9886519815979422
+    }
+   }
+  },
+  "rrtmg_16band_over_line_resolved_silica": {
+   "committed": 0.9569342923617716,
+   "corrected": 0.9569342923617716
+  }
+ },
+ "heating_observable_q_hat": {
+  "silica": {
+   "masked": {
+    "glob": 8.903560871583432,
+    "eq": 11.961537194760336
+   },
+   "interval": {
+    "glob": 8.91622922062516,
+    "eq": 11.978565657616869
+   },
+   "difference_glob": 0.012668349041728533,
+   "ratio_glob": 1.001422840729057
+  },
+  "calcite": {
+   "masked": {
+    "glob": -1.2948335873971,
+    "eq": -0.8226961841418323
+   },
+   "interval": {
+    "glob": -1.3008609533053468,
+    "eq": -0.8287492536521412
+   },
+   "difference_glob": -0.006027365908246818,
+   "ratio_glob": 1.0046549347861473
+  },
+  "dolomite": {
+   "masked": {
+    "glob": -0.9528610050592147,
+    "eq": -0.15416083723036828
+   },
+   "interval": {
+    "glob": -0.9567392086070805,
+    "eq": -0.15797519544434768
+   },
+   "difference_glob": -0.0038782035478658328,
+   "ratio_glob": 1.004070062188792
+  },
+  "alumina": {
+   "masked": {
+    "glob": 13.533160455304055,
+    "eq": 19.10799388630936
+   },
+   "interval": {
+    "glob": 13.500583783446316,
+    "eq": 19.072120394504687
+   },
+   "difference_glob": -0.03257667185773805,
+   "ratio_glob": 0.9975928260094655
+  }
+ }
+}

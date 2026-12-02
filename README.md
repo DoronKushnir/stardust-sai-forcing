@@ -123,6 +123,9 @@ unchanged.
 | Error budget (with the budget table) | `paper2_error_budget.py` | `error_budget.json` |
 | Part-1 numbers quoted in the paper | `paper2_part1_numbers.py`, `paper2_optics_consistency.py` | `part1_numbers.json`, `optics_consistency.json` |
 | Uncertainty of the delivered product (joint retrieval-to-product experiment, classified budget, partition amplitude, sampling) | `paper2_product_uncertainty.py`, `paper2_product_uncertainty_table.py` | `product_uncertainty.json`, `tables/product_uncertainty.tex` |
+| Uncertainty of the product in local monthly cells (twelve 10-degree bands between 60S and 60N, four months; the table of the paper) | `paper2_product_uncertainty_local.py`, `paper2_product_uncertainty_table.py` | `product_uncertainty_local.json`; cache of the exact local conversions `product_uncertainty_local_points.npz` (rebuilt by `--points` in tier `full`) |
+| Share of the operational forcing carried by thick cloud | `paper2_cloud_depth_share.py` | `cloud_depth_share.json` (tier `full`) |
+| Effect of the layer-column quadrature correction on the line-by-line results | `paper2_lbl_column_fix_effect.py` | `lbl_column_fix_effect.json` (tier `full`, HITRAN) |
 | Closure of the albedo unmixing and of the finite-optical-depth factors on the exact spectral column | `paper2_unmix_closure.py` | `unmix_closure.json` (shipped: the water columns come from the model's reference state) |
 | The unmixing of the product (the layer imprint from the chain itself, iterated on the measured albedo pair) and its test on the operational zonal monthly scenes | `paper2_layer_imprint.py`, `paper2_unmix_closure_scenes.py` | `unmix_closure_scenes.json` (shipped: needs the CERES and surface-reflectivity files; not rerun here) |
 | Local longwave adjustment against a line-by-line full-column adjustment | `paper2_lw_fdh_column.py` | `lw_fdh_column.json` (tier `full`, HITRAN) |
@@ -174,6 +177,55 @@ shipped) and brought to the format that `validate_srf_model.py` reads. The drive
 code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
+
+Round 51 of the paper (2 to 3 December 2026, the revision after the second internal referee report).
+
+**A quadrature error in the line-by-line gas columns was corrected.** In three scripts the column of a gas in a
+layer was integrated with the trapezoid rule over the whole altitude grid after masking the profile to the layer
+with both end points, so neighboring layers counted their shared boundary twice. The excess was 8 to 11 % of the
+column in `paper2_lw_fdh_column.py`, 11 to 14 % in `validate_q_lbl.py`, and 1 to 2 % above 20 km in
+`analyze_lw_above_layer.py`. Each gas is now integrated on the layer's own interval, with the profile interpolated
+to the edges and the representative temperature and pressure taken from the same interval. This is the default;
+`COLUMN_QUADRATURE=overlap` reproduces the earlier construction in `validate_q_lbl.py` and
+`analyze_lw_above_layer.py`. Every dependent record was rerun in the working repository of the paper and is
+replaced here. Effect: the ratios of the full-column longwave test moved by at most 0.004; the silica longwave
+factor moved from 7.560 to 7.555 per unit optical depth and the net forcing per teragram from -0.14042 to
+-0.14046; the single-column heating values of the line-by-line validation moved by 2 to 5 %.
+`lw_fdh_column.json` now stores the column conservation and the angular and vertical convergence of the test, and
+`lbl_column_fix_effect.json` the before and after.
+
+Also new: the joint uncertainty experiment in local monthly cells (`product_uncertainty_local.json`, the
+product-uncertainty table of the paper), the share of the forcing on thick cloud (`cloud_depth_share.json`), the
+exact monthly mean in the Pinatubo response (`pinatubo_temperature_test.json`), and the tested-domain table in
+three floats with the kind of every local value.
+
+| Tier | Compared | Fresh | Cached | Seeded | Differ |
+|---|---|---|---|---|---|
+| `joins` | 58 | 1 | 15 | 42 | 0 |
+| `particle` | 58 | 5 | 18 | 35 | see below |
+
+The `particle` tier was run in this directory with existing phase-table caches. Its fresh records are the particle
+record and its master-curve table, the conditioning record, the diffusivity record and the product-uncertainty
+record; the local-cell experiment (about 19 min) is recomputed from the cached local conversions and reads no
+scene data beyond the shipped AIRS reduction. In that run six files differed from the copies taken from the
+working repository: `block_a_calibrated.json`, `error_budget.json` and its generated table, `product_uncertainty.json`,
+`product_uncertainty_local.json` and the product-uncertainty table. The cause is that these four steps had not been
+rerun in the working repository after the corrected longwave factor changed the net forcing per teragram in its
+fourth digit. The regenerated files are adopted as the reference here (relative changes of 3e-4 in the deployment
+burdens and at the per-mille level in the uncertainty records; three cells of the product-uncertainty table move by
+one in the last digit). The `joins` tier was rerun after the adoption and agrees throughout; the `particle` tier was
+not rerun after it. The manuscript copies of Tables 1--4 and of the product-uncertainty table pass their checks.
+
+Two joins were found stale in the working repository and are regenerated here: `expected_model_heldout.json`
+(its net ratios follow the rerun longwave of the sweep, changes of at most 0.3 %) and `validate_q_rrtmg.json`
+(it reads the line-by-line calibration factor of the corrected column, 0.916 to 0.913). The reference copies in
+this repository are the regenerated ones.
+
+Not rerun from this repository in this round: tier `full`. The records of the corrected line-by-line scripts,
+of the scene chain, of `cloud_depth_share.json`, `lbl_column_fix_effect.json`, the two Pinatubo temperature
+records and the cache `product_uncertainty_local_points.npz` are the copies from the working repository.
+
+Earlier rounds:
 
 Round 48 of the paper, second snapshot (1 December 2026, the revision after the internal referee report): eight
 scripts and their records were added (product uncertainty, unmixing closure, full-column longwave test, heating

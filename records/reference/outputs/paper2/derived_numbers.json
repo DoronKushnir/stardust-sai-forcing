@@ -85,113 +85,113 @@
   },
   "tau_per_wm2_net": {
    "rule": "1 / |net conversion per unit tau| (srf_geometry.json per_tg)",
-   "silica": 0.05344339370246719,
-   "calcite": 0.027091016088274907,
-   "dolomite": 0.023803685472104222,
-   "alumina": 0.020664460151450452
+   "silica": 0.0534266917545534,
+   "calcite": 0.027093144005569718,
+   "dolomite": 0.0238048353819961,
+   "alumina": 0.020669591114297954
   },
   "burden_for_1_wm2_tg": {
    "rule": "1 / |net per Tg|",
-   "silica": 7.1215989820886385,
-   "calcite": 4.6016747188433005,
-   "dolomite": 4.452918015661489,
-   "alumina": 6.200007361641611
+   "silica": 7.119373364158685,
+   "calcite": 4.6020361664607465,
+   "dolomite": 4.453133127497005,
+   "alumina": 6.201546816686343
   }
  },
  "longwave": {
   "rule": "carried-down (above-layer-masked) FDH factor of lw_above_layer.json, per unit tau [W m-2]; 'at_equator' and 'at_60N' interpolated in latitude, 'at_node_59p5N' the 1-deg band 59-60 N that the text quotes as 60 N (as srf_geometry.json 'ranges' does); the local ratio is against the zonal spectral shortwave conversion of srf_geometry.json",
   "silica": {
-   "at_equator": 8.171523014141842,
-   "at_60N": 6.044868331456791,
-   "at_60S": 5.589002113648316,
-   "at_node_59p5N": 6.077138365112696,
-   "at_node_59p5S": 5.620956771859646,
-   "global_mean": 7.5604254455860875,
-   "lw_over_sw_local_min_le60_pct": 26.169515377632386,
-   "lw_over_sw_local_max_le60_pct": 32.31534513688648,
+   "at_equator": 8.163764794692652,
+   "at_60N": 6.042645534719153,
+   "at_60S": 5.5873028847201915,
+   "at_node_59p5N": 6.074861758652309,
+   "at_node_59p5S": 5.619200342019526,
+   "global_mean": 7.554575998542293,
+   "lw_over_sw_local_min_le60_pct": 26.15971180164077,
+   "lw_over_sw_local_max_le60_pct": 32.30524727654064,
    "lw_over_sw_lat_of_max": -59.5,
-   "toa_over_carried_minus_1_max_le60_pct": 7.315115074666267,
-   "toa_over_carried_minus_1_global_pct": 6.607457399885397,
-   "exact_below_compact_form_pct": 3.8457973831593772,
-   "eq8_global": 8.881289382128784,
-   "eq8_over_fresh_minus_1_pct": 17.470762010011498
+   "toa_over_carried_minus_1_max_le60_pct": 7.410666915238884,
+   "toa_over_carried_minus_1_global_pct": 6.690002691196861,
+   "exact_below_compact_form_pct": 3.942869716095465,
+   "eq8_global": 8.874249857399361,
+   "eq8_over_fresh_minus_1_pct": 17.46853640908117
   },
   "calcite": {
-   "at_equator": 2.0109446778632414,
-   "at_60N": 1.852834442693475,
-   "at_60S": 1.8393190178564238,
-   "at_node_59p5N": 1.8545594079376446,
-   "at_node_59p5S": 1.8408514341108764,
-   "global_mean": 1.9997041431541325,
-   "lw_over_sw_local_min_le60_pct": 4.538589858266821,
-   "lw_over_sw_local_max_le60_pct": 7.251448168052618,
+   "at_equator": 2.013850048327206,
+   "at_60N": 1.8552341595649278,
+   "at_60S": 1.8417176580584782,
+   "at_node_59p5N": 1.8569595350430772,
+   "at_node_59p5S": 1.8432462470666153,
+   "global_mean": 2.002603288873495,
+   "lw_over_sw_local_min_le60_pct": 4.5451621873402,
+   "lw_over_sw_local_max_le60_pct": 7.260881771274982,
    "lw_over_sw_lat_of_max": -59.5,
-   "toa_over_carried_minus_1_max_le60_pct": 5.454544443758502,
-   "toa_over_carried_minus_1_global_pct": 5.443209733041665,
-   "exact_below_compact_form_pct": 2.4261855684666767,
-   "eq8_global": 2.424575236783765,
-   "eq8_over_fresh_minus_1_pct": 21.24669767196079
+   "toa_over_carried_minus_1_max_le60_pct": 5.280875594804635,
+   "toa_over_carried_minus_1_global_pct": 5.290560812593048,
+   "exact_below_compact_form_pct": 2.3225179699075116,
+   "eq8_global": 2.4279486679187796,
+   "eq8_over_fresh_minus_1_pct": 21.239622515777956
   },
   "dolomite": {
-   "at_equator": 3.311313622074882,
-   "at_60N": 3.0058385207570613,
-   "at_60S": 2.949091141348335,
-   "at_node_59p5N": 3.0103913972145753,
-   "at_node_59p5S": 2.9538693834159835,
-   "global_mean": 3.277633305027603,
-   "lw_over_sw_local_min_le60_pct": 6.375023751878166,
-   "lw_over_sw_local_max_le60_pct": 10.103475191377873,
+   "at_equator": 3.313306582071223,
+   "at_60N": 3.007728971134043,
+   "at_60S": 2.9509976384908416,
+   "at_node_59p5N": 3.0122830875396307,
+   "at_node_59p5S": 2.955778396823443,
+   "global_mean": 3.279662643198254,
+   "lw_over_sw_local_min_le60_pct": 6.378862818726187,
+   "lw_over_sw_local_max_le60_pct": 10.110004819840988,
    "lw_over_sw_lat_of_max": -59.5,
-   "toa_over_carried_minus_1_max_le60_pct": 4.613407456323126,
-   "toa_over_carried_minus_1_global_pct": 4.711370470896226,
-   "exact_below_compact_form_pct": 2.5491622841400274,
-   "eq8_global": 3.9848002553047293,
-   "eq8_over_fresh_minus_1_pct": 21.57553589635528
+   "toa_over_carried_minus_1_max_le60_pct": 4.547895674904123,
+   "toa_over_carried_minus_1_global_pct": 4.64657881269368,
+   "exact_below_compact_form_pct": 2.5136320351721086,
+   "eq8_global": 3.9871163472625133,
+   "eq8_over_fresh_minus_1_pct": 21.57092911770848
   },
   "alumina": {
-   "at_equator": 19.233727385840872,
-   "at_60N": 15.430922455621364,
-   "at_60S": 14.51783210521475,
-   "at_node_59p5N": 15.499217180352789,
-   "at_node_59p5S": 14.587766657223781,
-   "global_mean": 18.316079070300955,
-   "lw_over_sw_local_min_le60_pct": 24.917212980357114,
-   "lw_over_sw_local_max_le60_pct": 33.949331157080294,
+   "at_equator": 19.246704612945088,
+   "at_60N": 15.441466422076644,
+   "at_60S": 14.527907412525071,
+   "at_node_59p5N": 15.509781904223253,
+   "at_node_59p5S": 14.597871798030095,
+   "global_mean": 18.32809183361929,
+   "lw_over_sw_local_min_le60_pct": 24.93399924271984,
+   "lw_over_sw_local_max_le60_pct": 33.97284831222018,
    "lw_over_sw_lat_of_max": -59.5,
-   "toa_over_carried_minus_1_max_le60_pct": 3.8706521377624092,
-   "toa_over_carried_minus_1_global_pct": 3.3001196720065185,
-   "exact_below_compact_form_pct": 0.9117693973483609,
-   "eq8_global": 21.209315795028534,
-   "eq8_over_fresh_minus_1_pct": 15.79615764718383
+   "toa_over_carried_minus_1_max_le60_pct": 3.798749357684761,
+   "toa_over_carried_minus_1_global_pct": 3.232413775525833,
+   "exact_below_compact_form_pct": 0.8719328498713264,
+   "eq8_global": 21.224146982985058,
+   "eq8_over_fresh_minus_1_pct": 15.80118200877585
   },
-  "silica_over_calcite_global": 3.7807720064334274,
+  "silica_over_calcite_global": 3.7723777048183593,
   "diffusivity": {
    "rule": "D_phys / D_model - 1 on the longwave factor: the factor and the net at D_phys, and the difference per unit tau",
    "D_phys": 1.83,
    "D_model": 1.66,
    "silica": {
-    "lw_at_D_phys": 8.334685882784663,
-    "net_at_D_phys": -17.93712614815286,
-    "difference_W_m2_per_tau": 0.7742604371985765
+    "lw_at_D_phys": 8.328237395983372,
+    "net_at_D_phys": -17.943574634954153,
+    "difference_W_m2_per_tau": 0.7736613974410794
    },
    "calcite": {
-    "lw_at_D_phys": 2.204493121669917,
-    "net_at_D_phys": -36.70781691051928,
-    "difference_W_m2_per_tau": 0.20478897851578498
+    "lw_at_D_phys": 2.207689167854516,
+    "net_at_D_phys": -36.70462086433468,
+    "difference_W_m2_per_tau": 0.2050858789810209
    },
    "dolomite": {
-    "lw_at_D_phys": 3.6132945471087434,
-    "net_at_D_phys": -41.6746401111236,
-    "difference_W_m2_per_tau": 0.3356612420811406
+    "lw_at_D_phys": 3.615531709067955,
+    "net_at_D_phys": -41.67240294916438,
+    "difference_W_m2_per_tau": 0.3358690658697012
    },
    "alumina": {
-    "lw_at_D_phys": 20.191822107620933,
-    "net_at_D_phys": -46.51652042714848,
-    "difference_W_m2_per_tau": 1.8757430373199804
+    "lw_at_D_phys": 20.205065093688738,
+    "net_at_D_phys": -46.50327744108068,
+    "difference_W_m2_per_tau": 1.8769732600694484
    }
   },
-  "convention_undercount_alumina_pct": 42.92681252755227,
-  "threshold_share_of_smallest_burden_pct": 2.6632223542356597
+  "convention_undercount_alumina_pct": 42.93024530529726,
+  "threshold_share_of_smallest_burden_pct": 2.663093705342262
  },
  "separation": {
   "C_spec_silica_zonal_half_range_over_midpoint_pct": 31.877446659222304,
@@ -501,7 +501,7 @@
      {
       "step": "model surface as well (the comparison of the paper)",
       "sw": 1.1550300712685155,
-      "net": 1.2066747956594246,
+      "net": 1.2064425977885236,
       "record": "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json",
       "anchor_nm": 448.0
      }
@@ -529,7 +529,7 @@
    },
    "net_median": {
     "raw": 1.1100243622190658,
-    "matched_zero": 1.2066747956594246
+    "matched_zero": 1.2064425977885236
    },
    "sw_p10_p90": {
     "raw": [
@@ -569,24 +569,24 @@
   }
  },
  "heating": {
-  "retained_fraction_of_net_silica_pct": 47.590773165997476,
+  "retained_fraction_of_net_silica_pct": 47.643577689319436,
   "rule": "column heating per Tg over |net forcing per Tg| (q_profile.json per_tg, srf_geometry.json per_tg)",
   "alumina_over_silica": {
-   "q_hat_global": 1.5196551583674935,
-   "column_heating_per_tg": 0.6749325819078487,
-   "rate_at_equator_per_tg": 0.7109140850378252,
-   "rate_global_per_tg": 0.6749325819078483
+   "q_hat_global": 1.513843533123367,
+   "column_heating_per_tg": 0.6723514336720127,
+   "rate_at_equator_per_tg": 0.7085793699438697,
+   "rate_global_per_tg": 0.6723514336720129
   },
   "four_over_D_phys": 2.1052631578947367,
   "carbonate_column_cooling_W_m2_per_tg": {
-   "calcite": 0.007585168586325664,
-   "dolomite": 0.00445650837624642
+   "calcite": 0.007620651771222009,
+   "dolomite": 0.004477239344444135
   },
   "lofting_perturbation_pct": {
    "rule": "heating tendency of the 10-Tg shell at the equator over a background upwelling of 20-30 m/day",
-   "tendency_m_day": 12.836419540624602,
-   "over_30": 42.788065135415344,
-   "over_20": 64.182097703123
+   "tendency_m_day": 12.854674269953309,
+   "over_30": 42.8489142331777,
+   "over_20": 64.27337134976653
   }
  },
  "config": {

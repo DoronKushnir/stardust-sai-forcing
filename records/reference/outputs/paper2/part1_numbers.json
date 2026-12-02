@@ -8,54 +8,54 @@
  },
  "materials": {
   "silica": {
-   "net_per_tg": -0.14041790369200455,
-   "forcing_at_threshold_W_m2": -0.016652314783119546,
-   "seidel_limit_over_forcing_at_threshold": 42.03619791703614,
-   "burden_for_1_W_m2_tg": 7.1215989820886385,
-   "threshold_over_burden_for_1_W_m2": 0.016652314783119546,
-   "forcing_of_0p1_tg_W_m2": -0.014041790369200455
+   "net_per_tg": -0.14046180033685768,
+   "forcing_at_threshold_W_m2": -0.016657520534870553,
+   "seidel_limit_over_forcing_at_threshold": 42.023060907212006,
+   "burden_for_1_W_m2_tg": 7.119373364158685,
+   "threshold_over_burden_for_1_W_m2": 0.016657520534870553,
+   "forcing_of_0p1_tg_W_m2": -0.014046180033685768
   },
   "calcite": {
-   "net_per_tg": -0.2173121876487969,
-   "forcing_at_threshold_W_m2": -0.08919428187164971,
-   "seidel_limit_over_forcing_at_threshold": 7.848036727368888,
-   "burden_for_1_W_m2_tg": 4.6016747188433005,
-   "threshold_over_burden_for_1_W_m2": 0.08919428187164971,
-   "forcing_of_0p1_tg_W_m2": -0.02173121876487969
+   "net_per_tg": -0.21729511977500657,
+   "forcing_at_threshold_W_m2": -0.08918727648109948,
+   "seidel_limit_over_forcing_at_threshold": 7.848653166893639,
+   "burden_for_1_W_m2_tg": 4.6020361664607465,
+   "threshold_over_burden_for_1_W_m2": 0.08918727648109948,
+   "forcing_of_0p1_tg_W_m2": -0.021729511977500657
   },
   "dolomite": {
-   "net_per_tg": -0.22457184176373124,
-   "forcing_at_threshold_W_m2": -0.1758183291807685,
-   "seidel_limit_over_forcing_at_threshold": 3.9813823920502136,
-   "burden_for_1_W_m2_tg": 4.452918015661489,
-   "threshold_over_burden_for_1_W_m2": 0.1758183291807685,
-   "forcing_of_0p1_tg_W_m2": -0.022457184176373126
+   "net_per_tg": -0.22456099365753188,
+   "forcing_at_threshold_W_m2": -0.17580983614846415,
+   "seidel_limit_over_forcing_at_threshold": 3.981574724914019,
+   "burden_for_1_W_m2_tg": 4.453133127497005,
+   "threshold_over_burden_for_1_W_m2": 0.17580983614846415,
+   "forcing_of_0p1_tg_W_m2": -0.02245609936575319
   },
   "alumina": {
-   "net_per_tg": -0.16129013107094511,
-   "forcing_at_threshold_W_m2": -0.02908301210788187,
-   "seidel_limit_over_forcing_at_threshold": 24.06903375081603,
-   "burden_for_1_W_m2_tg": 6.200007361641611,
-   "threshold_over_burden_for_1_W_m2": 0.02908301210788187,
-   "forcing_of_0p1_tg_W_m2": -0.01612901310709451
+   "net_per_tg": -0.16125009284930747,
+   "forcing_at_threshold_W_m2": -0.02907579262038481,
+   "seidel_limit_over_forcing_at_threshold": 24.075010065563458,
+   "burden_for_1_W_m2_tg": 6.201546816686343,
+   "threshold_over_burden_for_1_W_m2": 0.02907579262038481,
+   "forcing_of_0p1_tg_W_m2": -0.01612500928493075
   }
  },
- "threshold_over_smallest_1W_burden": 0.026632223542356597,
+ "threshold_over_smallest_1W_burden": 0.026630937053422617,
  "plume": {
   "f_spatial_core": 3.78,
   "core_lat_deg": 41.0,
-  "dTdt_K_day_per_tg_at_core_lat": 0.010225519331542508,
-  "plume_dTdt_K_day_core": 0.038652463073230676,
-  "check_dTdt_eq_rebuilt": 0.016407436252351727,
-  "check_dTdt_eq_record": 0.016407436252351727,
-  "previous_f_9p2_equator": 0.15094841352163588
+  "dTdt_K_day_per_tg_at_core_lat": 0.010239401890637887,
+  "plume_dTdt_K_day_core": 0.03870493914661121,
+  "check_dTdt_eq_rebuilt": 0.016430769340431063,
+  "check_dTdt_eq_record": 0.016430769340431063,
+  "previous_f_9p2_equator": 0.15116307793196576
  },
  "threshold_density": {
   "n0_cm3_per_tg_20km": 0.9323448347053552,
   "n_cm3_at_threshold": 0.11056780699406764,
   "n_cm3_at_0p1_tg": 0.09323448347053553,
-  "lofting_m_day_per_cm3": 0.30120978703008056,
-  "lofting_cm_day_at_threshold": 3.3304105597066167
+  "lofting_m_day_per_cm3": 0.30163720942680444,
+  "lofting_cm_day_at_threshold": 3.335136475413207
  },
  "config": {
   "anchor_nm": 448.0,

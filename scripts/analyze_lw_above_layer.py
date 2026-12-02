@@ -88,7 +88,23 @@ CACHE_DIR = _PARENT / "CSVFiles" / "cache"
 HAPI_DIR = CACHE_DIR / "hapi_lw"
 SRC_HAPI = _PARENT / "CSVFiles" / "trace_gases" / "hitran_cache"
 FIG_DIR = _PARENT / "figures"
-OUT_JSON = _PARENT / "outputs" / "paper2" / "lw_above_layer.json"
+# round 51 (referee report 2, comment 1): the gas columns above the layer are integrated on the physical interval
+# [z_layer, top] only.  Until round 51 they came from trace_gases.representative_tp, which masks the profile to z >= z_layer and
+# integrates over the whole grid: half a grid cell (125 m) too much below the layer, 1-3 % of the column above 20 km.
+# COLUMN_QUADRATURE=overlap reproduces that construction for the record, with its own caches (lw_above_overlap_z*.npz) and
+# tagged outputs (lw_above_layer_overlap.json).  ABOVE_COLUMNS can be switched at run time.
+ABOVE_COLUMNS = {"interval": "interval", "overlap": "masked"}[os.environ.get("COLUMN_QUADRATURE", "interval")]
+OUT_JSON = _PARENT / "outputs" / "paper2" / ("lw_above_layer_overlap.json" if ABOVE_COLUMNS == "masked" else "lw_above_layer.json")
+
+
+def _interval_tp(z, n_gas, p, T, z_min):
+    zz = np.linspace(z_min, z[-1], 4097)
+    ni = np.exp(np.interp(zz, z, np.log(np.maximum(n_gas, 1e-300))))
+    col = float(np.trapezoid(ni, zz))
+    if col <= 0:
+        return float(np.mean(T)), float(np.mean(p)), 0.0
+    return (float(np.trapezoid(ni * np.interp(zz, z, T), zz) / col),
+            float(np.trapezoid(ni * np.exp(np.interp(zz, z, np.log(p))), zz) / col), col)
 SAI = ext2alb.SAI_MATERIALS
 COL = ext2alb.MATERIAL_COLORS
 
@@ -116,7 +132,7 @@ def hapi_local():
 
 def gas_spectra_above(alt_min_km: float) -> dict:
     """{gas: tau_vertical(nu)} + representative temperatures, cached."""
-    cache = CACHE_DIR / f"lw_above_z{alt_min_km:.0f}_s{NU_STEP}.npz"
+    cache = CACHE_DIR / f"lw_above{'_overlap' if ABOVE_COLUMNS == 'masked' else ''}_z{alt_min_km:.0f}_s{NU_STEP}.npz"
     if cache.exists():
         d = np.load(cache)
         return {k: d[k] for k in d.files}
@@ -130,9 +146,12 @@ def gas_spectra_above(alt_min_km: float) -> dict:
     out = {"nu": nu}
     t_reps, tau_tot = {}, np.zeros_like(nu)
     for gas, tables in GASES.items():
-        t_rep, p_rep, col = tg.representative_tp(
-            z, dens[gas], prof.pressure_pa, prof.temperature_k,
-            alt_min_m=alt_min_km * 1e3)
+        if ABOVE_COLUMNS == "interval":
+            t_rep, p_rep, col = _interval_tp(z, dens[gas], prof.pressure_pa, prof.temperature_k, alt_min_km * 1e3)
+        else:
+            t_rep, p_rep, col = tg.representative_tp(
+                z, dens[gas], prof.pressure_pa, prof.temperature_k,
+                alt_min_m=alt_min_km * 1e3)
         sig = np.zeros_like(nu)
         if col > 0:
             for table in tables:
@@ -151,7 +170,7 @@ def gas_spectra_above(alt_min_km: float) -> dict:
             vmr = 5.0e-6
             sig += tg.mt_ckd_h2o_continuum(lam, t_rep, p_rep, vmr)
         out[f"tau_{gas}"] = sig * col
-        out[f"trep_{gas}"] = np.array(t_rep)
+        out[f"trep_{gas}"] = np.array(t_rep); out[f"col_{gas}"] = np.array(col)
         print(f"    z>{alt_min_km:.0f} km {gas}: col {col:.2e} m^-2, "
               f"T_rep {t_rep:.0f} K, p_rep {p_rep / 100:.1f} hPa, "
               f"max tau {out[f'tau_{gas}'].max():.2f}")
@@ -463,7 +482,7 @@ def main() -> None:
            plt.Line2D([], [], color="0.3", lw=0.8, alpha=0.35, label="unmasked"),
            plt.Line2D([], [], color=COL["silica"], ls="--", lw=1.2, label="coagulated silica")]
     fig.legend(h_s, [h.get_label() for h in h_s], loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False)
-    out = FIG_DIR / "lw_above_layer.png"
+    out = FIG_DIR / ("lw_above_layer_overlap.png" if ABOVE_COLUMNS == "masked" else "lw_above_layer.png")
     fig.savefig(out)
     print(f"\nsaved -> {out}")
 
