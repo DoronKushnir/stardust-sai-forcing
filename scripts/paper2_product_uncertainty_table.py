@@ -32,7 +32,7 @@ cap = (r"\caption{Uncertainty of the delivered product, the forcing of the injec
        r"$60^\circ$N in January, April, July, and October that contain a sounding (" + f"{n_c} of {n_all}" + r"). Entries are the median over the "
        r"cells and the range in parentheses, as one standard deviation. Shortwave entries are in percent of the shortwave forcing. Net entries "
        r"are the absolute error in percent of the net forcing of the injected size distribution in the cell, and in "
-       r"$\mathrm{mW\,m^{-2}}$ per teragram. The spread is an ensemble error distribution over the pooled particle states and the "
+       r"$\mathrm{mW\,m^{-2}}$ per teragram at the optical depth per teragram of the injected size distribution. The spread is an ensemble error distribution over the pooled particle states and the "
        r"measurement noise. It is not wholly random measurement noise. The estimator row is the part that remains without noise, and it "
        r"does not average down. The lower part is the same experiment on the global annual scene with $1\,\%$ per channel, a benchmark "
        r"and not a local result.}")

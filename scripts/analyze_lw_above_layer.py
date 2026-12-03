@@ -105,6 +105,26 @@ def _interval_tp(z, n_gas, p, T, z_min):
         return float(np.mean(T)), float(np.mean(p)), 0.0
     return (float(np.trapezoid(ni * np.interp(zz, z, T), zz) / col),
             float(np.trapezoid(ni * np.exp(np.interp(zz, z, np.log(p))), zz) / col), col)
+
+
+def cache_columns_match(d, densities: dict, column_fn, rtol: float = 1e-6, allow_legacy: bool = False) -> bool:
+    """True if every stored column col_<gas> of the cache equals the column that column_fn (returning
+    (T, p, col)) gives now.  Rejects caches of the other quadrature and the pre-round-51 caches, which store
+    no columns.  allow_legacy (only for COLUMN_QUADRATURE=overlap, the record of the old construction)
+    accepts a column-less cache, since those were written by that construction."""
+    if allow_legacy and not any(f.startswith("col_") for f in d.files):
+        return True
+    for gas, n_gas in densities.items():
+        key = f"col_{gas}"
+        if key not in d.files:
+            return False
+        want = column_fn(n_gas)[2]
+        have = float(d[key])
+        if abs(have - want) > rtol * max(abs(want), 1e-300):
+            return False
+    return True
+
+
 SAI = ext2alb.SAI_MATERIALS
 COL = ext2alb.MATERIAL_COLORS
 
@@ -133,25 +153,28 @@ def hapi_local():
 def gas_spectra_above(alt_min_km: float) -> dict:
     """{gas: tau_vertical(nu)} + representative temperatures, cached."""
     cache = CACHE_DIR / f"lw_above{'_overlap' if ABOVE_COLUMNS == 'masked' else ''}_z{alt_min_km:.0f}_s{NU_STEP}.npz"
-    if cache.exists():
-        d = np.load(cache)
-        return {k: d[k] for k in d.files}
-
     z = np.linspace(0.0, 60e3, 241)
     prof = us_standard_atmosphere(z)
     n_air = prof.number_density_m3
     dens = tg.number_density_profiles(z, n_air, gases=list(GASES))
+
+    def column(n_gas):
+        if ABOVE_COLUMNS == "interval":
+            return _interval_tp(z, n_gas, prof.pressure_pa, prof.temperature_k, alt_min_km * 1e3)
+        return tg.representative_tp(z, n_gas, prof.pressure_pa, prof.temperature_k, alt_min_m=alt_min_km * 1e3)
+
+    # Round 54 (referee report 3): accept a cache only if its stored columns are those of the current quadrature.
+    if cache.exists():
+        d = np.load(cache)
+        if cache_columns_match(d, {g: dens[g] for g in GASES}, column, allow_legacy=ABOVE_COLUMNS == "masked"):
+            return {k: d[k] for k in d.files}
+        print(f"  stale cache {cache.name}: stored columns differ from the {ABOVE_COLUMNS} quadrature; rebuilding")
     hapi = hapi_local()
     nu = np.arange(NU_MIN, NU_MAX + NU_STEP, NU_STEP)
-    out = {"nu": nu}
+    out = {"nu": nu, "column_quadrature": np.array(ABOVE_COLUMNS)}
     t_reps, tau_tot = {}, np.zeros_like(nu)
     for gas, tables in GASES.items():
-        if ABOVE_COLUMNS == "interval":
-            t_rep, p_rep, col = _interval_tp(z, dens[gas], prof.pressure_pa, prof.temperature_k, alt_min_km * 1e3)
-        else:
-            t_rep, p_rep, col = tg.representative_tp(
-                z, dens[gas], prof.pressure_pa, prof.temperature_k,
-                alt_min_m=alt_min_km * 1e3)
+        t_rep, p_rep, col = column(dens[gas])
         sig = np.zeros_like(nu)
         if col > 0:
             for table in tables:

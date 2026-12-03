@@ -92,15 +92,10 @@ def layer_spectra(z_lo_km: float, z_hi_km: float) -> dict:
     temperature for the emission source.  Cached."""
     cache = (CACHE_DIR /
              f"lbl_layer{COL_TAG}_z{z_lo_km:g}-{z_hi_km:g}_s{NU_STEP}.npz")
-    if cache.exists():
-        d = np.load(cache)
-        return {k: d[k] for k in d.files}
-
     z = np.linspace(0.0, 60e3, 241)
     prof = us_standard_atmosphere(z)
     n_air = prof.number_density_m3
     dens = tg.number_density_profiles(z, n_air, gases=list(GASES))
-    hapi = lwab.hapi_local()
     nu = np.arange(NU_MIN, NU_MAX + NU_STEP, NU_STEP)
     in_layer = (z >= z_lo_km * 1e3) & (z <= z_hi_km * 1e3)
 
@@ -122,7 +117,17 @@ def layer_spectra(z_lo_km: float, z_hi_km: float) -> dict:
         p = float(np.trapezoid(w * prof.pressure_pa, z) / col)
         return t, p, float(col)
 
-    out = {"nu": nu}
+    # Round 54 (referee report 3): a cache is accepted only if its stored gas columns are those of the current quadrature.
+    # A cache written before the round-51 interval fix (or by the other quadrature) has columns 8-14 % larger and is
+    # rebuilt instead of read; the check needs only the columns, which are cheap to recompute.
+    if cache.exists():
+        d = np.load(cache)
+        if lwab.cache_columns_match(d, {"air": n_air, **{g: dens[g] for g in GASES}}, col_weighted,
+                                     allow_legacy=LBL_COLUMNS == "masked"):
+            return {k: d[k] for k in d.files}
+        print(f"  stale cache {cache.name}: stored columns differ from the {LBL_COLUMNS} quadrature; rebuilding")
+    hapi = lwab.hapi_local()
+    out = {"nu": nu, "column_quadrature": np.array(LBL_COLUMNS)}
     t_air, p_air, col_air = col_weighted(n_air)
     out["t_emis"] = np.array(t_air)
     _, _, col_h2o = col_weighted(dens["h2o"])
