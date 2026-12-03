@@ -25,6 +25,7 @@ Usage: python scripts/paper2_derived_numbers.py
 """
 from __future__ import annotations
 
+import inspect
 import json
 from pathlib import Path
 
@@ -48,7 +49,8 @@ def _sweep_target(OUT):
     untracked Models/transport_paper_rerun2611/aggregated; where those files are absent the stored block is kept."""
     raw = json.load(open(OUT / "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611.json"))
     az = json.load(open(OUT / "validate_srf_model_spectral_lwabove_lwbands_modelstate_rerun2611_az.json"))
-    out = dict(rule=_sweep_target.__doc__, sw_median=dict(raw=raw["ratio_sw"]["median"], matched_zero=az["ratio_sw"]["median"]),
+    out = dict(rule=inspect.cleandoc(_sweep_target.__doc__),  # same text on every Python (3.13+ dedents docstrings)
+               sw_median=dict(raw=raw["ratio_sw"]["median"], matched_zero=az["ratio_sw"]["median"]),
                net_median=dict(raw=raw["ratio_net"]["median"], matched_zero=az["ratio_net"]["median"]),
                sw_p10_p90=dict(raw=[raw["ratio_sw"]["p10"], raw["ratio_sw"]["p90"]], matched_zero=[az["ratio_sw"]["p10"], az["ratio_sw"]["p90"]]))
     agg = _PARENT / "Models" / "transport_paper_rerun2611" / "aggregated"
