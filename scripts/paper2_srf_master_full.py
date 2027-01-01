@@ -110,7 +110,7 @@ def all_keys() -> list[tuple]:
     keys += [("sulfate", rm, sg) for rm in SULF_RMED for sg in SULF_SIGMA]
     keys += [(m, ea.NOMINAL_RMED_NM * N ** (1 / 3), ea.NOMINAL_SIGMA) for m in (["silica"] if QUICK else SAI)
              for fn in ea.COAG_EQUILIBRIUM_FN.values() for N in fn]
-    keys += [("sulfate", rm, sg) for comps in (blockA.CAL_QUIET, [(60.0, 1.6, 0.5), (1500.0, 1.8, 0.5)]) for rm, sg, _ in comps]
+    keys += [("sulfate", rm, sg) for rm, sg, _ in blockA.CAL_QUIET]
     keys += [("sulfate_ht", rm, sg) for rm, sg, _ in blockA.CAL_POSTHT]      # round 42: Paper 1's post-HT member
     seen, out = set(), []
     for m, rm, sg in keys:
@@ -361,7 +361,7 @@ def main() -> None:
         den = sum(w * c["k449"] for c, w in parts)
         return float(num / den)
 
-    R["mixtures"] = {"agglomerate": {}, "two_component_sulfate": {}, "bimodal_family": []}
+    R["mixtures"] = {"agglomerate": {}, "sulfate_background": {}}
     for mat in (["silica"] if QUICK else SAI):
         for scen, fn in ea.COAG_EQUILIBRIUM_FN.items():
             spx = ea.coag_equilibrium_spectra(tabs_a[mat], fn)
@@ -376,8 +376,8 @@ def main() -> None:
             print(f"  agglomerate {mat:8s} {scen}: ratio {rec['colour']:.2f}  SRF/tau {srf:7.2f}"
                   f"  (x{rec['ratio_to_fresh']:.3f} fresh; fit {rec['fit_error'] * 100:+.1f}%)")
     tab_coarse_ht = blockA.build_tables_range("sulfate_ht", blockA.COARSE_RAD_RANGE_M, blockA.COARSE_N_RAD, "coarse")
-    for name, comps, smat, tco in (("calibrated quiet (2-comp)", blockA.CAL_QUIET, "sulfate", tab_coarse),
-                                   ("post-Hunga Tonga (2-comp)", blockA.CAL_POSTHT, "sulfate_ht", tab_coarse_ht)):   # round 42
+    for name, comps, smat, tco in (("calibrated quiet", blockA.CAL_QUIET, "sulfate", tab_coarse),
+                                   ("post-Hunga Tonga", blockA.CAL_POSTHT, "sulfate_ht", tab_coarse_ht)):   # round 42
         spx = blockA.two_component_spectrum(tabs_a[smat], tco, comps)
         parts = []
         for (rmed, sg, frac), tab_a in zip(comps, (tabs_a[smat], tco)):
@@ -387,18 +387,8 @@ def main() -> None:
         rec = dict(colour=float(ea.colour_ratio(spx)), k_ext_channels=_channels(spx), srf_sw_glob=srf,
                    phi=float(ea.solar_upscatter_per_tau(spx, ea.ANCHOR_NM)),
                    fit_error=float(mc_low(ea.colour_ratio(spx)) / (-srf) - 1.0))
-        R["mixtures"]["two_component_sulfate"][name] = rec
+        R["mixtures"]["sulfate_background"][name] = rec
         print(f"  {name}: ratio {rec['colour']:.2f}  SRF/tau {srf:7.2f}  (fit {rec['fit_error'] * 100:+.1f}%)")
-    for fc in (np.array([0.0, 0.40]) if QUICK else np.linspace(0.0, 0.40, 9)):   # bimodal family: coarse share 0..40 % at 525 nm
-        comps = [(60.0, 1.6, 1 - fc), (1500.0, 1.8, fc)]
-        spx = blockA.two_component_spectrum(tabs_a["sulfate"], tab_coarse, comps)
-        parts = []
-        for (rmed, sg, frac), tab_a in zip(comps, (tabs_a["sulfate"], tab_coarse)):
-            c = component("sulfate", rmed, sg, tab_a)
-            parts.append((c, frac / c["k525"]))
-        srf = mixture_srf(parts)
-        R["mixtures"]["bimodal_family"].append(dict(coarse_share_525=float(fc), colour=float(ea.colour_ratio(spx)),
-                                                    k_ext_channels=_channels(spx), srf_sw_glob=srf))
     R["mixtures"]["components"] = {f"{k[0]} r{k[1]:.0f} s{k[2]:.2f}": v for k, v in comp_cache.items()}
 
     # Phi master curve of Block A, for the comparison in the text
@@ -454,14 +444,11 @@ def main() -> None:
     for key, rec in R["mixtures"]["agglomerate"].items():
         ax.plot(rec["colour"], -rec["srf_sw_glob"], "x", color="k", ms=6, mew=1.3, zorder=4)   # black crosses (round 10)
     handles.append(plt.Line2D([], [], ls="none", marker="x", ms=6, mew=1.3, color="k", label="agglomerate mixtures"))
-    for name, mk, lbl in (("calibrated quiet (2-comp)", "s", "quiet background"),
-                          ("post-Hunga Tonga (2-comp)", "D", "post-Hunga Tonga")):
-        rec = R["mixtures"]["two_component_sulfate"][name]
+    for name, mk, lbl in (("calibrated quiet", "s", "quiet background"),
+                          ("post-Hunga Tonga", "D", "post-Hunga Tonga")):
+        rec = R["mixtures"]["sulfate_background"][name]
         handles.append(ax.plot(rec["colour"], -rec["srf_sw_glob"], mk, color="darkgreen", ms=7, mfc="none",
                                mew=1.4, label=lbl)[0])
-    bim = R["mixtures"]["bimodal_family"]
-    handles.append(ax.plot([b["colour"] for b in bim], [-b["srf_sw_glob"] for b in bim], "-", color="darkgreen",
-                           lw=1, alpha=0.7, label="coarse share 0–40 %")[0])
     ax.set_xscale("log")
     ax.set_xlabel(f"measured color ratio ${ea.RATIO_LABEL}$")
     ax.set_ylabel(f"$-\\langle\\mathrm{{SRF_{{SW}}}}\\rangle_\\mathrm{{yr}}/\\tau_\\mathrm{{meas}}({ea.ANCHOR_LABEL})$  (W m$^{{-2}}$)")

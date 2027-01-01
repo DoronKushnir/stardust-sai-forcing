@@ -329,13 +329,19 @@ def budget(R, B, g, n_month) -> dict:
     T["longwave: difference from the model sweep"] = dict(cls="sensitivity bracket (a difference between two calculations, not a bound on either)",
                                                          value=lwterm(comb["longwave_residual_of_lw"]))
     T["longwave: broadband closure of the observed scene"] = dict(cls="sensitivity bracket", value=lwterm(rows["longwave offset and adjustment"][6]))
-    D0, D1, D2 = 1.66, 1.83, 1.90
-    T["longwave: diffusivity convention"] = dict(
-        cls="systematic bias (signed, known, NOT applied: the forcing product uses D = 1.66)",
-        code_convention="analyze_srf_lw.py and analyze_lw_above_layer.py: D_LW = 1.66 (the convention of the model radiation code); "
-                        "the heating observable uses D_phys = 1.90 (analyze_q_profile.py D_PHYS); paper2_error_budget.py books D_phys = 1.83",
-        rule="the longwave term scales with D; change of the net forcing = (D/1.66 - 1) x LW/|net|, signed: the net cooling is SMALLER by this fraction",
-        D_1p83=lwterm((D1 / D0 - 1) * 100), D_1p90=lwterm((D2 / D0 - 1) * 100))
+    # round 62: the product carries the full-column adjusted longwave factor (paper2_lw_adopted.py); the diffusivity convention of the
+    # local form is no longer a bias of the product.  Its place is taken by the construction bracket of the full-column factor (the
+    # cloud dependence of the escape share) and, as a signed difference outside every total, by the local form of the model comparison.
+    fc = comb["full_column"]
+    T["longwave: full-column adjustment, cloud dependence of the escape share"] = dict(
+        cls="sensitivity bracket", value={m: dict(of_lw=fc["cloud_of_lw"][m], of_net=fc["cloud_of_net"][m], of_sw=fc["cloud_of_net"][m] / f[m]) for m in MATS})
+    T["longwave: local form of the model comparison (D = 1.66)"] = dict(
+        cls="signed difference from the adopted full-column value (the net cooling of the local form is LARGER by of_net); in no total",
+        code_convention="analyze_lw_above_layer.py: local adjustment with D_LW = 1.66 (the convention of the model radiation code); the adopted "
+                        "factor is paper2_lw_full_column.py with the physical secant 1.90",
+        value={m: dict(of_lw=fc["local_form_of_lw"][m], of_net=fc["local_form_of_net"][m]) for m in MATS})
+    if fc.get("disort"):
+        T["longwave: independent discrete-ordinate check (silica)"] = dict(cls="difference between two calculations, not a bound on either", **fc["disort"])
     # totals: random terms in quadrature (one standard deviation); brackets as an envelope, kept apart
     def tot(case, with_radiometry):
         out = {}
@@ -357,7 +363,8 @@ def budget(R, B, g, n_month) -> dict:
         with_concurrent_radiometry=dict(deployment=tot("monthly, deployment", True), at_1tg=tot("monthly, 1 Tg", True)),
         scene_bracket_envelope={m: dict(of_sw=[float(br_lo(m)), float(br_hi(m))], of_net=[float(br_lo(m) * f[m]), float(br_hi(m) * f[m])]) for m in MATS},
         longwave_bracket_of_net={m: float(comb["longwave_residual_of_lw"] * lsh[m]) for m in MATS},
-        signed_not_applied_of_net={m: dict(D_1p83=float(-(D1 / D0 - 1) * 100 * lsh[m]), D_1p90=float(-(D2 / D0 - 1) * 100 * lsh[m])) for m in MATS})
+        full_column_cloud_bracket_of_net={m: float(fc["cloud_of_net"][m]) for m in MATS},
+        local_form_signed_difference_of_net={m: float(fc["local_form_of_net"][m]) for m in MATS})
     T["sw_over_net"] = f; T["lw_over_net"] = lsh
     return T
 

@@ -115,7 +115,10 @@ def main(args) -> None:
     CH = pu.CH; ERRS = mb.ERR_LEVELS["sounding"]
     rng = np.random.default_rng(51)
     M = J("srf_master_full.json"); A4 = J("block_a_calibrated.json")["A4"]; g = J("srf_geometry.json"); B = J("error_budget.json")
-    LWZ = J("lw_above_layer.json"); maps = J("srf_maps.json"); G = J("product_uncertainty.json")
+    import paper2_lw_adopted as _lwa
+    LW_ADOPTED = _lwa.adopted(); LWZ = J("lw_above_layer.json")
+    assert np.allclose(LW_ADOPTED["lat"], LWZ["lat"])
+    maps = J("srf_maps.json"); G = J("product_uncertainty.json")
     blockA = _load("blocka", "paper2_block_a_calibrated.py"); lw = _load("srflw", "analyze_srf_lw.py"); airs = _load("airs", "paper2_airs_lw_scene.py")
     P = np.load(PTS); lat = P["lat"]; wl = np.cos(np.deg2rad(lat))
     bsel = [(lat >= lo) & (lat < hi) for lo, hi in BANDS]
@@ -163,7 +166,7 @@ def main(args) -> None:
         # longwave absorption per unit anchor extinction of every truth state and family member (independent of the cell)
         r_t = np.array([lw.lw_abs_ratio(m, [(p["rmed_nm"], p["sigma"], 1.0)], lam) for p in pts])
         r_f = np.array([lw.lw_abs_ratio(m, [(a, b, 1.0)], lam) for a, b in zip(fam["rmed"], fam["sigma"])])
-        lwz = bmean(np.array(LWZ["fresh"][m]["sarf_masked_zonal"]))                                         # (band,) adopted zonal annual term
+        lwz = bmean(np.asarray(LW_ADOPTED["fresh"][m]["zonal"]))                                            # (band,) adopted zonal annual term (round 62: full-column factor)
         S_fam = np.stack([fam["s"][c] for c in CH[1:]], axis=1)
         ka = np.array([p["k_ext_channels"]["448"] for p in pts])
         a_true = np.stack([np.array([p["k_ext_channels"][f"{c:.0f}"] for p in pts]) / ka for c in CH], axis=1)

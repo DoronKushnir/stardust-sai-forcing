@@ -99,8 +99,8 @@ def main() -> None:
             phi={m: (1.0 / (1.0 + A["A3"]["nominal_vs_master"][m]["error"]) - 1.0) * pc for m in MATS}),
         sulfate_background_vs_single_ratio_curve=dict(
             rule="exact / fit - 1 per cent (negative: below the curve)",
-            conversion={k: (1.0 / (1.0 + v["fit_error"]) - 1.0) * pc for k, v in mf["mixtures"]["two_component_sulfate"].items()},
-            phi={k: (1.0 / (1.0 + v["error"]) - 1.0) * pc for k, v in A["A3"]["bimodal_vs_master"].items()
+            conversion={k: (1.0 / (1.0 + v["fit_error"]) - 1.0) * pc for k, v in mf["mixtures"]["sulfate_background"].items()},
+            phi={k: (1.0 / (1.0 + v["error"]) - 1.0) * pc for k, v in A["A3"]["background_vs_master"].items()
                  if isinstance(v, dict) and "error" in v}),
         ignored_coagulation_error_pct=dict(rule="(raw drift of Phi over N = 1-12) - 1, block A2",
                                            **{m: (A["A2"][m]["raw_drift"] - 1.0) * pc for m in MATS}),
@@ -130,31 +130,46 @@ def main() -> None:
 
     # ------------------------------------------------------------------ longwave
     lat = np.array(ab["lat"]); s60 = np.abs(lat) <= 60.0
+    # round 62: the adopted factor is the full-column adjustment on the observed scene (paper2_lw_adopted.py); the same quantities
+    # of the local form of the model comparison are kept under 'local_form', and the masking statistics stay on the local form
+    import paper2_lw_adopted as _lwa
+    ad = _lwa.adopted()
     Lw = {}
     for m in MATS:
-        z = np.array(ab["fresh"][m]["sarf_masked_zonal"]); toa = np.array(lw["fresh"][m]["sarf_zonal"])
-        swz = np.abs(np.array(g["zonal"]["srf_spectral"][m])); r = z / swz
+        zl = np.array(ab["fresh"][m]["sarf_masked_zonal"]); toa = np.array(lw["fresh"][m]["sarf_zonal"])
+        z = np.asarray(ad["fresh"][m]["zonal"]); zg = ad["fresh"][m]["glob"]; z8 = ad["eq8"][m]["glob"]
+        swz = np.abs(np.array(g["zonal"]["srf_spectral"][m])); r = z / swz; rl = zl / swz
         Lw[m] = dict(at_equator=float(np.interp(0.0, lat, z)), at_60N=float(np.interp(60.0, lat, z)), at_60S=float(np.interp(-60.0, lat, z)),
                      at_node_59p5N=float(z[np.argmin(np.abs(lat - 59.5))]), at_node_59p5S=float(z[np.argmin(np.abs(lat + 59.5))]),
-                     global_mean=ab["fresh"][m]["sarf_masked_glob"],
+                     global_mean=zg,
                      lw_over_sw_local_min_le60_pct=float(r[s60].min() * pc), lw_over_sw_local_max_le60_pct=float(r[s60].max() * pc),
                      lw_over_sw_lat_of_max=float(lat[s60][np.argmax(r[s60])]),
-                     toa_over_carried_minus_1_max_le60_pct=float(np.max(np.abs(toa[s60] / z[s60] - 1.0)) * pc),
+                     toa_over_carried_minus_1_max_le60_pct=float(np.max(np.abs(toa[s60] / zl[s60] - 1.0)) * pc),
                      toa_over_carried_minus_1_global_pct=(ab["fresh"][m]["sarf_unmasked_glob"] / ab["fresh"][m]["sarf_masked_glob"] - 1.0) * pc,
                      exact_below_compact_form_pct=(1.0 - ab["fresh"][m]["sarf_masked_glob"] / ab["fresh"][m]["sarf_masked_simple_glob"]) * pc,
-                     eq8_global=ab["eq8"][m]["sarf_masked_glob"],
-                     eq8_over_fresh_minus_1_pct=(ab["eq8"][m]["sarf_masked_glob"] / ab["fresh"][m]["sarf_masked_glob"] - 1.0) * pc)
+                     eq8_global=z8,
+                     eq8_over_fresh_minus_1_pct=(z8 / zg - 1.0) * pc,
+                     form=ad["form"],
+                     full_over_local_global=zg / ab["fresh"][m]["sarf_masked_glob"],
+                     full_over_local_min_le60=float((z[s60] / zl[s60]).min()), full_over_local_max_le60=float((z[s60] / zl[s60]).max()),
+                     local_form=dict(at_equator=float(np.interp(0.0, lat, zl)), at_60N=float(np.interp(60.0, lat, zl)),
+                                     at_node_59p5N=float(zl[np.argmin(np.abs(lat - 59.5))]), global_mean=ab["fresh"][m]["sarf_masked_glob"],
+                                     lw_over_sw_local_min_le60_pct=float(rl[s60].min() * pc), lw_over_sw_local_max_le60_pct=float(rl[s60].max() * pc),
+                                     eq8_global=ab["eq8"][m]["sarf_masked_glob"],
+                                     eq8_over_fresh_minus_1_pct=(ab["eq8"][m]["sarf_masked_glob"] / ab["fresh"][m]["sarf_masked_glob"] - 1.0) * pc,
+                                     net_per_tau=g["per_tg"][m]["net_per_tau_spectral_local"], net_per_tg=g["per_tg"][m]["net_per_tg_spectral_local"],
+                                     net_cooling_over_adopted_minus_1_pct=(g["per_tg"][m]["net_per_tau_spectral_local"] / g["per_tg"][m]["net_per_tau_spectral"] - 1.0) * pc))
     D_PHYS, D_MODEL = 1.83, 1.66
     R["longwave"] = dict(
-        rule="carried-down (above-layer-masked) FDH factor of lw_above_layer.json, per unit tau [W m-2]; 'at_equator' and 'at_60N' "
+        rule="adopted longwave factor per unit tau [W m-2]: since round 62 the full-column adjustment on the observed scene (lw_full_column.json); 'local_form' is the carried-down local FDH factor of lw_above_layer.json; 'at_equator' and 'at_60N' "
              "interpolated in latitude, 'at_node_59p5N' the 1-deg band 59-60 N that the text quotes as 60 N (as srf_geometry.json 'ranges' does); the local ratio is against the zonal spectral shortwave conversion of srf_geometry.json",
         **Lw,
-        silica_over_calcite_global=ab["fresh"]["silica"]["sarf_masked_glob"] / ab["fresh"]["calcite"]["sarf_masked_glob"],
+        silica_over_calcite_global=ad["fresh"]["silica"]["glob"] / ad["fresh"]["calcite"]["glob"],
         diffusivity=dict(rule="D_phys / D_model - 1 on the longwave factor: the factor and the net at D_phys, and the difference per unit tau",
                          D_phys=D_PHYS, D_model=D_MODEL,
-                         **{m: dict(lw_at_D_phys=g["per_tg"][m]["lw_per_tau"] * D_PHYS / D_MODEL,
-                                    net_at_D_phys=g["per_tg"][m]["net_per_tau_spectral"] + g["per_tg"][m]["lw_per_tau"] * (D_PHYS / D_MODEL - 1.0),
-                                    difference_W_m2_per_tau=g["per_tg"][m]["lw_per_tau"] * (D_PHYS / D_MODEL - 1.0)) for m in MATS}),
+                         **{m: dict(lw_at_D_phys=g["per_tg"][m]["lw_per_tau_local"] * D_PHYS / D_MODEL,
+                                    net_at_D_phys=g["per_tg"][m]["net_per_tau_spectral_local"] + g["per_tg"][m]["lw_per_tau_local"] * (D_PHYS / D_MODEL - 1.0),
+                                    difference_W_m2_per_tau=g["per_tg"][m]["lw_per_tau_local"] * (D_PHYS / D_MODEL - 1.0)) for m in MATS}),
         convention_undercount_alumina_pct=(1.0 - 1.0 / ab["airs_over_piecewise_masked"]["alumina fresh"]) * pc,
         threshold_share_of_smallest_burden_pct=p1["threshold_over_smallest_1W_burden"] * pc,
     )

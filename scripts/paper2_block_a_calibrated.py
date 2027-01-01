@@ -46,8 +46,19 @@ import analyze_extinction_to_albedo as ea  # noqa: E402
 from sage3.psd import LognormalPSD  # noqa: E402
 
 # ---- Paper-1 calibrated background (Appendix app:acefloor_anchor) ---------
-CAL_QUIET = [(60.0, 1.6, 0.8211), (1500.0, 1.8, 0.1789)]
-CAL_POSTHT = [(100.0, 1.5, 0.9561), (1500.0, 1.8, 0.0439)]
+# Paper 1 since its round 127 (a coauthor's comment on the coarse sulfate mode): one sulfate mode that carries the
+# GloSSAC 525-nm extinction, and a gray extinction of GRAY_SHARE_525 of it at every wavelength.  Paper 1 attributes
+# most of the gray term to cloud in the field of view of the occultation, so it is not a property of the layer and
+# carries no forcing here (the author, 2026-12-31).  BACKGROUND=twocomp restores the two-mode backgrounds used before.
+BACKGROUND = os.environ.get("BACKGROUND", "mode_gray")
+if BACKGROUND == "twocomp":
+    CAL_QUIET = [(60.0, 1.6, 0.8211), (1500.0, 1.8, 0.1789)]
+    CAL_POSTHT = [(100.0, 1.5, 0.9561), (1500.0, 1.8, 0.0439)]
+    GRAY_SHARE_525 = {"calibrated quiet": 0.0, "post-Hunga Tonga": 0.0}
+else:
+    CAL_QUIET = [(60.0, 1.8, 1.0)]
+    CAL_POSTHT = [(80.0, 1.8, 1.0)]
+    GRAY_SHARE_525 = {"calibrated quiet": 0.05, "post-Hunga Tonga": 0.04}
 SPLIT_ANCHOR_NM = 525.0           # the shares are shares of the 525-nm extinction
 SAOD_525_QUIET = 0.004464843570303856     # outputs/calibrated_background_thresholds.json
 SAOD_525_RANGE = (0.003, 0.010)   # pristine minimum .. elevated modern state (Paper 1)
@@ -65,13 +76,17 @@ if _P1_RESULTS.exists():
 # (its Table "Four-material comparison": 0.12 / 0.41 / 0.78 / 0.18 Tg, 3 sigma per 0.5-km shell at 20 km, band with the
 # heritage triplet), record outputs/paper1/restored_results_adopted_round81.json 'materials'[m]['base'].
 # P1_THRESHOLDS=r36 restores the earlier baseline values (0.101 / 0.78 / 0.75 / 0.150).
-_P1_ADOPTED = _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json"
+# since Paper 1's round 127 the adopted thresholds are those of the public pipeline (stardust-sai-monitor,
+# outputs/restored_results_adopted.json: 0.105 / 0.27 / 0.55 / 0.14 Tg); the round-81 record is the fallback
+_P1_ADOPTED = next((p for p in (_PARENT.parent / "stardust-sai-monitor" / "outputs" / "restored_results_adopted.json",
+                                _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json") if p.exists()),
+                   _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json")
 MMIN_SOURCE = "outputs/materials_calibrated/results.json band/quiet (pre-round-37)"
 if _P1_ADOPTED.exists() and os.environ.get("P1_THRESHOLDS", "adopted") != "r36":
     with _P1_ADOPTED.open() as _fh:
         _p1a = json.load(_fh)["materials"]
     MMIN_3SIGMA_TG = {m: float(_p1a[m]["base"]) for m in ea.SAI_MATERIALS}
-    MMIN_SOURCE = "outputs/paper1/restored_results_adopted_round81.json materials.base (Paper 1 adopted model)"
+    MMIN_SOURCE = f"{_P1_ADOPTED.parent.parent.name}/outputs/{_P1_ADOPTED.name} materials.base (Paper 1 adopted model)"
 # Deployment-scale burden: the burden that offsets a doubling-CO2 forcing of
 # 3.7 W m^-2 with the net conversion of the geometry script (per material;
 # the historical 17 Tg of the Notes as a fallback).
@@ -162,8 +177,8 @@ def main() -> None:
     nominal = {m: ea.psd_spectra(tabs[m], ea.NOMINAL_RMED_NM, ea.NOMINAL_SIGMA) for m in SAI}
     n8 = {m: ea.psd_spectra(tabs[m], ea.NOMINAL_RMED_NM * 8 ** (1 / 3), 1.45) for m in SAI}
     sulf = {
-        "calibrated quiet (2-comp)": two_component_spectrum(tabs["sulfate"], tab_coarse, CAL_QUIET),
-        "post-Hunga Tonga (2-comp)": two_component_spectrum(tabs["sulfate_ht"], tab_coarse_ht, CAL_POSTHT),
+        "calibrated quiet": two_component_spectrum(tabs["sulfate"], tab_coarse, CAL_QUIET),
+        "post-Hunga Tonga": two_component_spectrum(tabs["sulfate_ht"], tab_coarse_ht, CAL_POSTHT),
         "fine mode alone (60 nm, 1.6)": ea.psd_spectra(tabs["sulfate"], 60.0, 1.6),
         "coarse mode alone (1.5 um, 1.8)": ea.psd_spectra(tab_coarse, 1500.0, 1.8),
         "Notes single mode (80 nm, 1.6)": ea.psd_spectra(tabs["sulfate"], 80.0, 1.6),
@@ -202,7 +217,7 @@ def main() -> None:
         row["omega_solar"] = float(np.trapezoid(_S * sp["k_sca"], sp["lam_m"])
                                    / np.trapezoid(_S * sp["k_ext"], sp["lam_m"]))
         row["omega_449"] = float(np.interp(ea.ANCHOR_NM * 1e-9, sp["lam_m"], sp["k_sca"] / sp["k_ext"]))
-        if "number_fractions" in sp:
+        if "number_fractions" in sp and len(sp["number_fractions"]) > 1:
             row["number_fraction_coarse"] = sp["number_fractions"][1]
         R["A1"][name] = row
         print(f"  {name:32s} Phi{ea.ANCHOR_NM:.0f} {row['phi_449']:.3f}  "
@@ -232,7 +247,7 @@ def main() -> None:
         R["A1"]["solar_weighting_robustness"][mat] = dict(max_abs=float(max(abs(x) for x in dev.values())), **dev)
         print(f"  solar weighting {mat:9s}: max |dPhi/Phi| {R['A1']['solar_weighting_robustness'][mat]['max_abs'] * 100:.1f}%")
     # round 39: the same for the sulfate backgrounds (the sentence of Appendix A on the fine sulfate background)
-    for name in ("calibrated quiet (2-comp)", "post-Hunga Tonga (2-comp)", "fine mode alone (60 nm, 1.6)"):
+    for name in ("calibrated quiet", "post-Hunga Tonga", "fine mode alone (60 nm, 1.6)"):
         base = phi_of(sulf[name])
         dev = {}
         for t_sun, cut in [(6000.0, None), (5772.0, None), (None, 0.30), (None, 0.35)]:
@@ -363,34 +378,31 @@ def main() -> None:
                np.c_[pooled_r, pooled_p, pooled_m], delimiter=",",
                header=f"colour_{ea.RATIO_PAIR[0]:.0f}_{ea.RATIO_PAIR[1]:.0f},phi_{ea.ANCHOR_NM:.0f},composition_index(" + ";".join(fam) + ")")
     # bimodal backgrounds against the single-mode master curve
-    R["A3"]["bimodal_vs_master"] = {}
-    for name in ("calibrated quiet (2-comp)", "post-Hunga Tonga (2-comp)"):
+    R["A3"]["background_vs_master"] = {}
+    for name in ("calibrated quiet", "post-Hunga Tonga"):
         sp = sulf[name]
         rat, p = ea.colour_ratio(sp), phi_of(sp)
-        R["A3"]["bimodal_vs_master"][name] = dict(colour=rat, phi_exact=p, phi_master=float(mc(rat)),
+        R["A3"]["background_vs_master"][name] = dict(colour=rat, phi_exact=p, phi_master=float(mc(rat)),
                                                   error=float(mc(rat)) / p - 1.0)
         print(f"  {name}: ratio {rat:.2f}, Phi exact {p:.3f}, master {float(mc(rat)):.3f} "
               f"({(float(mc(rat)) / p - 1) * 100:+.1f}%)")
-    # a family of bimodal sulfates: coarse share 0..40 % at 525 nm
-    bim = []
-    for fc in np.linspace(0.0, 0.40, 9):
-        sp = two_component_spectrum(tabs["sulfate"], tab_coarse, [(60.0, 1.6, 1 - fc), (1500.0, 1.8, fc)])
-        bim.append((fc, ea.colour_ratio(sp), phi_of(sp), float(mc(ea.colour_ratio(sp)))))
-    R["A3"]["bimodal_family_coarse_share"] = [dict(coarse_share_525=a, colour=b, phi_exact=c, phi_master=d,
-                                                  error=d / c - 1) for a, b, c, d in bim]
     for (mat, scen), (rat, p) in eq_pts.items():
         R["A3"][f"equilibrium {mat} {scen} vs master"] = dict(colour=rat, phi_exact=p, phi_master=float(mc(rat)),
                                                               error=float(mc(rat)) / p - 1)
 
     # ---- A4: the sulfate background ----------------------------------------
     print("\n--- A4. sulfate background: scale, partition precision, blind bound ---")
-    cal = sulf["calibrated quiet (2-comp)"]
+    cal = sulf["calibrated quiet"]
     saod_449 = SAOD_525_QUIET * ea.k_ext_at(cal, ea.ANCHOR_NM) / ea.k_ext_at(cal, 525.0)
     saod_449_range = tuple(s * ea.k_ext_at(cal, ea.ANCHOR_NM) / ea.k_ext_at(cal, 525.0) for s in SAOD_525_RANGE)
     tau_per_tg = {m: R["A1"][m]["tau449_per_tg"] for m in SAI}
     A4 = dict(km_449=dict((m, R["A1"][m]["k_m_449_m2_g"]) for m in SAI),
               tau449_per_tg=tau_per_tg,
               saod449_calibrated=saod_449, saod449_range=saod_449_range,
+              background=BACKGROUND, gray_share_of_525=GRAY_SHARE_525,
+              # the gray term of Paper 1 at the anchor channel: not part of saod449_calibrated and with no forcing
+              saod449_gray=GRAY_SHARE_525["calibrated quiet"] * SAOD_525_QUIET,
+              gray_over_sulfate_mode_at_anchor=GRAY_SHARE_525["calibrated quiet"] * SAOD_525_QUIET / saod_449,
               tg_equivalent_of_background={m: saod_449 / tau_per_tg[m] for m in SAI},
               tg_equivalent_range={m: [s / tau_per_tg[m] for s in saod_449_range] for m in SAI},
               background_fraction_at_deployment={
@@ -476,7 +488,7 @@ def main() -> None:
               f"dlnPhi/dlnratio fresh {loc[0]:+.2f}, median {np.median(loc):+.2f}, max |.| {np.max(np.abs(loc)):.2f} -> "
               f"Phi error {abs(loc[0]) * sig_ratio * 100:.1f} / {np.median(np.abs(loc)) * sig_ratio * 100:.1f} / {np.max(np.abs(loc)) * sig_ratio * 100:.1f} %; "
               f"resid vs master rms {np.sqrt(np.mean(res_master ** 2)) * 100:.1f} %")
-    for name in ("calibrated quiet (2-comp)", "post-Hunga Tonga (2-comp)"):
+    for name in ("calibrated quiet", "post-Hunga Tonga"):
         occupied.append(float(ea.colour_ratio(sulf[name])))
     lo_o, hi_o = min(occupied), max(occupied)
     in_occ = (10.0 ** lr_grid >= lo_o) & (10.0 ** lr_grid <= hi_o)
@@ -499,7 +511,7 @@ def main() -> None:
                                            injected_psd=1 / (1 + R["A3"]["alumina_vs_low_index_curve"]["nominal_offset"]) - 1),
         fit_rms_low_index=R["A3"]["master_fit"]["rms_resid_low_index"], fit_max_low_index=R["A3"]["master_fit"]["max_abs_resid_low_index"],
         fit_rms_all=R["A3"]["master_fit_all_compositions"]["rms_resid"],
-        backgrounds_above_curve={k: 1 / (1 + v["error"]) - 1 for k, v in R["A3"]["bimodal_vs_master"].items()},
+        backgrounds_above_curve={k: 1 / (1 + v["error"]) - 1 for k, v in R["A3"]["background_vs_master"].items()},
         blind_mixture_max={k: v["max_abs_error"] for k, v in A4["blind_mixture"].items()},
         partition_dphi_1Tg={k: v["dphi_mix_rel"] for k, v in A4["partition"].items() if k.endswith(" 1 Tg")})
     R["A5_ratio_performance"] = A5
@@ -574,9 +586,8 @@ def main() -> None:
         dump[f"coag_rat_{mat}"] = np.asarray(rat_c).reshape(len(ea.COAG_SIGMA), len(ea.COAG_N))
         dump[f"coag_phi_{mat}"] = np.asarray(phi_c).reshape(len(ea.COAG_SIGMA), len(ea.COAG_N))
     dump["eq_pts"] = np.array([[rat, p] for (mat, scen), (rat, p) in eq_pts.items()])
-    for name, key in (("calibrated quiet (2-comp)", "quiet"), ("post-Hunga Tonga (2-comp)", "hunga")):
+    for name, key in (("calibrated quiet", "quiet"), ("post-Hunga Tonga", "hunga")):
         dump[f"sulf_{key}"] = np.array([ea.colour_ratio(sulf[name]), phi_of(sulf[name])])
-    dump["bim"] = np.array([[b[1], b[2]] for b in bim])
     np.savez_compressed(OUT_DIR / "block_a_master_figure.npz", **dump)
     W_IN = 12.0 / 2.54
     fig, ax = plt.subplots(figsize=(W_IN, 0.66 * W_IN))
@@ -602,13 +613,11 @@ def main() -> None:
     for (mat, scen), (rat, p) in eq_pts.items():
         ax.plot(rat, p, "x", color="k", ms=6, mew=1.3, zorder=4)   # black crosses (round 10)
     handles.append(plt.Line2D([], [], ls="none", marker="x", ms=6, mew=1.3, color="k", label="agglomerate mixtures"))
-    for name, mk, lbl in (("calibrated quiet (2-comp)", "s", "quiet background"),
-                          ("post-Hunga Tonga (2-comp)", "D", "post-Hunga Tonga")):
+    for name, mk, lbl in (("calibrated quiet", "s", "quiet background"),
+                          ("post-Hunga Tonga", "D", "post-Hunga Tonga")):
         sp = sulf[name]
         handles.append(ax.plot(ea.colour_ratio(sp), phi_of(sp), mk, color="darkgreen", ms=7, mfc="none",
                                mew=1.4, label=lbl)[0])
-    handles.append(ax.plot([b[1] for b in bim], [b[2] for b in bim], "-", color="darkgreen", lw=1, alpha=0.7,
-                           label="coarse share 0–40 %")[0])
     ax.set_xscale("log"); ax.set_xlabel(f"measured color ratio ${ea.RATIO_LABEL}$")
     ax.set_xticks([0.5, 1, 2, 5, 10, 20]); ax.set_xticklabels(["0.5", "1", "2", "5", "10", "20"])
     ax.xaxis.set_minor_formatter(plt.NullFormatter())

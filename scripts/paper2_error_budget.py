@@ -81,6 +81,20 @@ def main() -> None:
     lw_res = (sw["ratio_lw"]["median"] - 1.0) * pc
     lw_share = {m: g["per_tg"][m]["lw_per_tau"] / abs(g["per_tg"][m]["net_per_tau_spectral"]) for m in MATS}
     d_sys = (D_PHYS / D_MODEL - 1.0) * pc
+    # round 62: the product carries the full-column adjusted longwave factor (lw_full_column.json); its construction bracket is the
+    # cloud dependence of the escape share, and the local form of the model comparison is kept as a signed difference
+    FC = json.load(open(P / "lw_full_column.json"))["states"]
+    fc_local_of_lw = {m: (g["per_tg"][m]["lw_per_tau_local"] / g["per_tg"][m]["lw_per_tau"] - 1.0) * pc for m in MATS}
+    fc_local_of_net = {m: (g["per_tg"][m]["net_per_tau_spectral_local"] / g["per_tg"][m]["net_per_tau_spectral"] - 1.0) * pc for m in MATS}
+    fc_cloud_of_net = {m: abs(FC[m]["net_variants_relative"]["overcast_e"]) * pc for m in MATS}
+    fc_cloud_of_lw = {m: abs(FC[m]["variants_relative"]["overcast_e"]) * pc for m in MATS}
+    try:
+        dis = json.load(open(P / "disort_compare.json"))["calibrated_at_airs_window"]
+        fc_disort = dict(top_difference_of_net_silica=dis["top_difference_over_net_full"] * pc,
+                         top_ours_over_disort_minus_1=(dis["global"]["all_sky"]["top"]["ours_over_disort"] - 1.0) * pc,
+                         column_heating_ours_over_disort_minus_1=(dis["global"]["all_sky"]["heating"]["ours_over_disort"] - 1.0) * pc)
+    except Exception:
+        fc_disort = {}
     seas = [v["sw"] for v in sw["by_season"].values()]
     r11 = ss["sensitivity_round11"]; rel = lambda k: r11[k]["rel"] * pc
     central = ar["central (ozone above the scattering altitude, Lacis-Hansen profile)"]["silica_conversion"]["rel_change_global"] * pc
@@ -142,7 +156,13 @@ def main() -> None:
         longwave_residual_of_lw=lw_res,
         longwave_residual_of_net={m: lw_res * lw_share[m] for m in MATS},
         diffusivity_systematic_of_lw=d_sys,
-        diffusivity_systematic_of_net={m: d_sys * lw_share[m] for m in MATS},
+        diffusivity_systematic_of_net_local_form={m: d_sys * g["per_tg"][m]["lw_per_tau_local"] / abs(g["per_tg"][m]["net_per_tau_spectral_local"]) for m in MATS},
+        longwave_form=g["per_tg"]["silica"].get("lw_form", "local"),
+        full_column=dict(rule="the adopted longwave factor is the full-column adjustment on the observed scene (lw_full_column.json). 'cloud_of_net': "
+                              "|change of the net| when the escape share is taken from the overcast line-by-line columns (the construction bracket); "
+                              "'local_form_of_net' and 'local_form_of_lw': the local form with the secant 1.66 (the form of the model comparison) "
+                              "relative to the adopted value, signed, per cent; 'disort': the independent discrete-ordinate check of the instantaneous terms",
+                         cloud_of_net=fc_cloud_of_net, cloud_of_lw=fc_cloud_of_lw, local_form_of_net=fc_local_of_net, local_form_of_lw=fc_local_of_lw, disort=fc_disort),
         lw_over_sw={m: g["per_tg"][m]["lw_over_sw_spectral"] * pc for m in MATS},
         layer_in_window_olr_per_wm2=dict(
             rule="longwave forcing of the layer per W m-2 of net forcing (lw_per_tau x tau_per_wm2) over the global OLR: the relative "
@@ -177,7 +197,10 @@ def main() -> None:
         "longwave offset and adjustment": [min(combined["lw_over_sw"].values()), max(combined["lw_over_sw"].values()), lw_res,
                                            combined["longwave_residual_of_net"]["silica"], combined["longwave_residual_of_net"]["calcite"], d_sys,
                                            (airs["airs_over_ceres_global_all"] - 1) * pc, (min(airs["airs_over_ceres_zonal_all"].values()) - 1) * pc,
-                                           (max(airs["airs_over_ceres_zonal_all"].values()) - 1) * pc],
+                                           (max(airs["airs_over_ceres_zonal_all"].values()) - 1) * pc,
+                                           # round 62 (appended, indices 0-8 unchanged): the full-column construction bracket and the local form
+                                           fc_cloud_of_net["silica"], fc_cloud_of_net["alumina"], max(fc_cloud_of_net["calcite"], fc_cloud_of_net["dolomite"]),
+                                           fc_local_of_net["silica"], fc_local_of_net["alumina"], fc_local_of_net["calcite"], fc_local_of_net["dolomite"]],
         "spectral scene": [ss["cloud_form_single_tau_vs_spread"] * pc, ss["cloud_form_modis_tau_vs_solved"] * pc, rel("cloud at the surface (observed surface)"),
                            max(abs(rel("cloud pressure -100 hPa")), abs(rel("cloud pressure +100 hPa"))), rel("cloud fraction -0.1"), rel("cloud fraction +0.1"),
                            rel("min-LER surface"), rel("O3 400 DU"), rel("O3 250 DU"),

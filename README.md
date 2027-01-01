@@ -100,7 +100,7 @@ particle record and the conditioning record are `fresh`; the master-curve record
 | `CSVFiles/`, `external/`, `GloSSAC/` | shipped input data (optical constants, digitized curves, gas tables, the GloSSAC subset) |
 | `records/shipped/` | records of the steps that are not regenerated here |
 | `records/reference/` | records, generated tables and figures of the paper for every other step |
-| `manuscript_tables/` | the six tables of the manuscript, review markers stripped |
+| `manuscript_tables/` | the six tables of the manuscript, review markers and comments stripped |
 | `reproduce.py`, `tools/compare_records.py` | the driver and the record comparison |
 | `data/PROVENANCE.md` | sources and licenses of all data |
 | `external_data/` | external data placed by the user (not tracked) |
@@ -129,12 +129,20 @@ unchanged.
 | Closure of the albedo unmixing and of the finite-optical-depth factors on the exact spectral column | `paper2_unmix_closure.py` | `unmix_closure.json` (shipped: the water columns come from the model's reference state) |
 | The unmixing of the product (the layer imprint from the chain itself, iterated on the measured albedo pair) and its test on the operational zonal monthly scenes | `paper2_layer_imprint.py`, `paper2_unmix_closure_scenes.py` | `unmix_closure_scenes.json` (shipped: needs the CERES and surface-reflectivity files; not rerun here) |
 | Local longwave adjustment against a line-by-line full-column adjustment | `paper2_lw_fdh_column.py` | `lw_fdh_column.json` (tier `full`, HITRAN) |
+| The adopted longwave factor: the full-column adjustment on the observed scene by latitude (instantaneous effect at the top minus the escape share times the layer heating) | `paper2_lw_full_column.py`, `paper2_lw_adopted.py` | `lw_full_column.json` (tier `full`) |
+| Temperature of the layer from a reanalysis climatology | `paper2_layer_temperature.py`, `fetch/fetch_layer_temperature.py` | `layer_temperature.json` (tier `full`) |
+| Time scale of the stratospheric temperature adjustment | `paper2_adjustment_time.py` | `adjustment_time.json` (tier `full`, HITRAN) |
+| Heating form against the exact line-by-line heating on cloudy columns | `paper2_cloudy_lbl.py` | `cloudy_lbl.json` (tier `full`, HITRAN) |
+| Term-by-term longwave budget of the layer on the observed scene (particle heating, column heating, effects at the top and below the layer) | `paper2_heating_terms.py` | `heating_terms.json` (tier `full`) |
+| Change of the solar heating of the stratosphere by the scattering layer | `paper2_solar_heating.py` | `solar_heating.json` (shipped: read from the MODTRAN columns) |
+| Independent discrete-ordinate check of the instantaneous longwave terms | none here | `disort_compare.json` (shipped: the ratios the paper uses; the runs are a coauthor's and are not part of this repository) |
 | Spectral and temperature sensitivity of the heating observable | `paper2_heating_scene_uncertainty.py` | `heating_scene_uncertainty.json` (shipped: AIRS yearly spectra) |
 | Held-out test of the expected model forcing | `paper2_expected_model_heldout.py` | `expected_model_components.json` (shipped: needs the sweep fields), `expected_model_heldout.json` (join) |
 | Kernel against the exact column for calcite, dolomite and alumina | `paper2_modtran_latitude_cloudy.py --material` | `modtran_latitude_cloudy_o3b_rab_o3m_b0.1_<material>.json` (shipped: on the MODTRAN columns) |
 | Tested domain of the conversion with the largest local departures | `paper2_validation_domain.py` | `validation_domain.json`, `tables/validation_domain.tex` |
 | Pinatubo: what the calculation ingests and the range of the export fraction | `paper2_pinatubo_export_range.py` | `pinatubo_export_range.json` |
 | Pinatubo: the calculated heating against observed tropical temperature series (two reanalyses, the microwave lower-stratosphere channel; the QBO regressed out) | `paper2_pinatubo_temperature_series.py`, `fetch/fetch_pinatubo_temperature.py` | `pinatubo_heating_series.json`, `pinatubo_temperature_test.json` (tier `full`, after the fetch), Fig. `pinatubo_temperature_series` |
+| Temperature scale of the heating under the damping times fitted to Pinatubo, and the averaging time against the tropical variability | `paper2_heating_temperature_scale.py` | `heating_temperature_scale.json` (join) |
 | The six tables | `paper2_tables.py` (Tables 1--4), `paper2_product_uncertainty_table.py`, `paper2_validation_domain.py` | `outputs/paper2/tables/*.tex` |
 
 ## The model sweep and the model group's radiation code
@@ -177,6 +185,31 @@ shipped) and brought to the format that `validate_srf_model.py` reads. The drive
 code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
+
+Rounds 59 to 68 of the paper (31 December 2026 to 1 January 2027).
+
+**The sulfate background is that of Part 1's current text.** One sulfate mode (median radius 60 nm, width 1.8;
+80 nm and 1.8 after Hunga Tonga) carries the 525-nm extinction. Part 1's gray term (5 % and 4 % of that extinction)
+carries no forcing here and is not counted. `BACKGROUND=twocomp` in `paper2_block_a_calibrated.py` restores the
+two-mode backgrounds used before. The particle record, the master curve, the partition, the error budget, the
+product uncertainty and their tables were rerun in the working repository of the paper and are replaced here.
+
+**The longwave factor of the product is the full-column adjustment on the observed scene.** The local form
+(secant 1.66, return of the layer heating by the aerosol alone) remains the form of the comparison with the model
+sweep. The net forcing per teragram moved from -0.140 to -0.134 W m^-2 for silica, and to -0.215, -0.221 and
+-0.154 for calcite, dolomite and alumina. `LW_FORM=local` in `paper2_lw_adopted.py` restores the local form.
+
+**The temperature of the layer is a reanalysis climatology** (`layer_temperature.json`) in place of a nine-point
+table; `T_LAYER=table` restores the table.
+
+New records: `lw_full_column.json`, `layer_temperature.json`, `adjustment_time.json`, `cloudy_lbl.json`,
+`heating_terms.json`, `solar_heating.json`, `disort_compare.json`, `heating_temperature_scale.json`.
+
+What was tested here for this update: tiers `joins` and `particle` (all 64 compared records agree at a relative
+tolerance of 1e-6, 8 of them calculated from the input data), the manuscript-table test, and a rerun of
+`paper2_layer_temperature.py`, `paper2_lw_full_column.py` and `paper2_heating_terms.py`, which reproduce their records. Tier `full` was not rerun here; its records are those of the
+working repository. `part1_numbers.json` is the join of this repository on its shipped Part-1 density table.
+
 
 Round 51 of the paper (2 to 3 December 2026, the revision after the second internal referee report).
 

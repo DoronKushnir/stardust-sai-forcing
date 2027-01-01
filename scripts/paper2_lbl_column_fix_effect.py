@@ -19,8 +19,8 @@ records of the earlier construction (COLUMN_QUADRATURE=overlap -> validate_q_lbl
 'committed' in the output means that earlier construction, 'corrected' the present default), and (iii) evaluates the heating
 observable with the two slabs.  Since the adoption of round 51 the corrected construction is the default of both scripts.
 
-Usage:  COLUMN_QUADRATURE=overlap .venv/bin/python scripts/validate_q_lbl.py; COLUMN_QUADRATURE=overlap .venv/bin/python scripts/analyze_lw_above_layer.py
-        .venv/bin/python scripts/paper2_lbl_column_fix_effect.py
+Usage:  COLUMN_QUADRATURE=overlap python scripts/validate_q_lbl.py; COLUMN_QUADRATURE=overlap python scripts/analyze_lw_above_layer.py
+        python scripts/paper2_lbl_column_fix_effect.py
 Output: outputs/paper2/lbl_column_fix_effect.json
 """
 from __future__ import annotations
@@ -96,7 +96,7 @@ def main() -> None:
         g = J("srf_geometry.json")["per_tg"]; cmp = {}
         for mat in a0["materials"]:
             l0, l1 = a0["fresh"][mat]["sarf_masked_glob"], a1["fresh"][mat]["sarf_masked_glob"]
-            sw = g[mat]["net_per_tau_spectral"] - g[mat]["lw_per_tau"]; tpt = g[mat]["tau449_per_tg"]
+            sw = g[mat]["sw_per_tg_spectral"] / g[mat]["tau449_per_tg"]; tpt = g[mat]["tau449_per_tg"]
             cmp[mat] = dict(lw_per_tau=dict(committed=l0, corrected=l1, ratio=l1 / l0),
                             masked_over_unmasked=dict(committed=a0["fresh"][mat]["masked_over_unmasked"], corrected=a1["fresh"][mat]["masked_over_unmasked"]),
                             net_per_tg=dict(committed=(sw + l0) * tpt, corrected=(sw + l1) * tpt, ratio=(sw + l1) / (sw + l0)),

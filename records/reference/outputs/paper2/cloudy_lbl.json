@@ -1,0 +1,410 @@
+{
+ "column": "US standard, HITRAN line by line, 4 Gauss nodes",
+ "T_lay": 216.65,
+ "cases": [
+  {
+   "cloud_top_km": null,
+   "emissivity": 0.0,
+   "cloud_top_T": null,
+   "olr": 232.49333864938822,
+   "window_flux_toa": 96.63411700257056,
+   "D_window": 1.9131318430144035,
+   "silica": {
+    "exact": 9.691173764509537,
+    "form_phys19": 9.65230676361018,
+    "form_conv166": 8.964260946162725,
+    "top_exact": 15.413712968921594,
+    "D_absorption_weighted": 1.9065075999922907,
+    "form_over_exact": 0.995989443400376,
+    "heating_over_clear": 1.0,
+    "top_over_clear": 1.0
+   },
+   "alumina": {
+    "exact": 15.89556979262412,
+    "form_phys19": 15.638760690960256,
+    "form_conv166": 15.202584854266286,
+    "top_exact": 32.59529037738795,
+    "D_absorption_weighted": 1.9038635333017062,
+    "form_over_exact": 0.9838439826307436,
+    "heating_over_clear": 1.0,
+    "top_over_clear": 1.0
+   },
+   "calcite": {
+    "exact": -1.3190004024867834,
+    "form_phys19": -1.3631111762754018,
+    "form_conv166": -0.9393834565253716,
+    "top_exact": 1.451805079185949,
+    "D_absorption_weighted": 1.918449917105912
+   },
+   "window_over_clear": 1.0
+  },
+  {
+   "cloud_top_km": 3.0,
+   "emissivity": 1.0,
+   "cloud_top_T": 268.7852071988315,
+   "olr": 198.72995455583273,
+   "window_flux_toa": 71.18267264840608,
+   "D_window": 1.9528025511108231,
+   "silica": {
+    "exact": 4.926896735712816,
+    "form_phys19": 4.612512364245575,
+    "form_conv166": 4.561072155138911,
+    "top_exact": 10.64943594012487,
+    "D_absorption_weighted": 1.939707241054341,
+    "form_over_exact": 0.9361901845459002,
+    "heating_over_clear": 0.5083900934431509,
+    "top_over_clear": 0.6909065947703287
+   },
+   "alumina": {
+    "exact": 7.869448152151149,
+    "form_phys19": 6.739350595946903,
+    "form_conv166": 7.427310771254615,
+    "top_exact": 24.569168736914982,
+    "D_absorption_weighted": 1.9446976090630272,
+    "form_over_exact": 0.8563943068999916,
+    "heating_over_clear": 0.49507178759975873,
+    "top_over_clear": 0.7537643767689562
+   },
+   "calcite": {
+    "exact": -1.4289138277105007,
+    "form_phys19": -1.4812345460817489,
+    "form_conv166": -1.0425859796193384,
+    "top_exact": 1.3418916539622314,
+    "D_absorption_weighted": 1.9226692213523118
+   },
+   "window_over_clear": 0.736620511020063
+  },
+  {
+   "cloud_top_km": 3.0,
+   "emissivity": 0.5,
+   "cloud_top_T": 268.7852071988315,
+   "olr": 215.61164660261048,
+   "window_flux_toa": 83.90839482548833,
+   "D_window": 1.9299092628156795,
+   "silica": {
+    "exact": 7.309035250111178,
+    "form_phys19": 7.1324095639278795,
+    "form_conv166": 6.7626665506508195,
+    "top_exact": 13.031574454523232,
+    "D_absorption_weighted": 1.920897439596227,
+    "form_over_exact": 0.9758346101586237,
+    "heating_over_clear": 0.7541950467215756,
+    "top_over_clear": 0.8454532973851643
+   },
+   "alumina": {
+    "exact": 11.882508972387631,
+    "form_phys19": 11.18905564345358,
+    "form_conv166": 11.31494781276045,
+    "top_exact": 28.582229557151464,
+    "D_absorption_weighted": 1.9222922978552606,
+    "form_over_exact": 0.941640832710879,
+    "heating_over_clear": 0.7475358937998792,
+    "top_over_clear": 0.8768821883844781
+   },
+   "calcite": {
+    "exact": -1.373957115098642,
+    "form_phys19": -1.422172861178575,
+    "form_conv166": -0.9909847180723551,
+    "top_exact": 1.3968483665740903,
+    "D_absorption_weighted": 1.9205301381417044
+   },
+   "window_over_clear": 0.8683102555100316
+  },
+  {
+   "cloud_top_km": 6.0,
+   "emissivity": 1.0,
+   "cloud_top_T": 249.32231172096579,
+   "olr": 160.11980433940786,
+   "window_flux_toa": 48.73268268705979,
+   "D_window": 1.971966171322788,
+   "silica": {
+    "exact": 0.28556906101023727,
+    "form_phys19": -0.0964918698966719,
+    "form_conv166": 0.44688950846726494,
+    "top_exact": 6.008108265422291,
+    "D_absorption_weighted": 1.9661883202328667,
+    "form_over_exact": -0.3378932912246148,
+    "heating_over_clear": 0.02946692195903369,
+    "top_over_clear": 0.38978981102971993
+   },
+   "alumina": {
+    "exact": -1.9865432779948766,
+    "form_phys19": -3.312870343302248,
+    "form_conv166": -1.3551559440893794,
+    "top_exact": 14.713177306768955,
+    "D_absorption_weighted": 1.9710235160582386,
+    "form_over_exact": 1.6676557616434633,
+    "heating_over_clear": -0.12497465041590863,
+    "top_over_clear": 0.4513896681520531
+   },
+   "calcite": {
+    "exact": -1.6561412799611759,
+    "form_phys19": -1.7420327245879843,
+    "form_conv166": -1.2704412303142598,
+    "top_exact": 1.114664201711556,
+    "D_absorption_weighted": 1.9404274311276364
+   },
+   "window_over_clear": 0.5043010087810236
+  },
+  {
+   "cloud_top_km": 6.0,
+   "emissivity": 0.5,
+   "cloud_top_T": 249.32231172096579,
+   "olr": 196.30657149439804,
+   "window_flux_toa": 72.68339984481517,
+   "D_window": 1.9326718473709952,
+   "silica": {
+    "exact": 4.9883714127598875,
+    "form_phys19": 4.777907446856755,
+    "form_conv166": 4.705575227314997,
+    "top_exact": 10.710910617171942,
+    "D_absorption_weighted": 1.9275682607129612,
+    "form_over_exact": 0.9578090826667836,
+    "heating_over_clear": 0.5147334609795169,
+    "top_over_clear": 0.6948949055148599
+   },
+   "alumina": {
+    "exact": 6.954513257314622,
+    "form_phys19": 6.162945173829007,
+    "form_conv166": 6.923714455088453,
+    "top_exact": 23.654233842078455,
+    "D_absorption_weighted": 1.929616242400015,
+    "form_over_exact": 0.886179225749112,
+    "heating_over_clear": 0.43751267479204575,
+    "top_over_clear": 0.7256948340760266
+   },
+   "calcite": {
+    "exact": -1.48757084122398,
+    "form_phys19": -1.5525719504316935,
+    "form_conv166": -1.1049123434198158,
+    "top_exact": 1.2832346404487525,
+    "D_absorption_weighted": 1.9289311764340116
+   },
+   "window_over_clear": 0.7521505043905117
+  },
+  {
+   "cloud_top_km": 9.0,
+   "emissivity": 1.0,
+   "cloud_top_T": 229.87937294741835,
+   "olr": 121.59578724234377,
+   "window_flux_toa": 31.472439799383338,
+   "D_window": 1.98704243949942,
+   "silica": {
+    "exact": -3.6166679609195613,
+    "form_phys19": -3.9529808997399103,
+    "form_conv166": -2.9224640649747218,
+    "top_exact": 2.1058712434924933,
+    "D_absorption_weighted": 1.987242059197846,
+    "form_over_exact": 1.0929897193921112,
+    "heating_over_clear": -0.3731919423593782,
+    "top_over_clear": 0.13662322944111685
+   },
+   "alumina": {
+    "exact": -11.271041851816294,
+    "form_phys19": -12.460294147408758,
+    "form_conv166": -9.347115688729803,
+    "top_exact": 5.428678732947536,
+    "D_absorption_weighted": 1.9888393045037955,
+    "form_over_exact": 1.1055139632367543,
+    "heating_over_clear": -0.7090681239401871,
+    "top_over_clear": 0.16654794818804644
+   },
+   "calcite": {
+    "exact": -2.229972416548652,
+    "form_phys19": -2.3705734235665363,
+    "form_conv166": -1.819587314684994,
+    "top_exact": 0.5408330651240801,
+    "D_absorption_weighted": 1.9797486686948507
+   },
+   "window_over_clear": 0.325686628859517
+  },
+  {
+   "cloud_top_km": 9.0,
+   "emissivity": 0.5,
+   "cloud_top_T": 229.87937294741835,
+   "olr": 177.04456294586598,
+   "window_flux_toa": 64.05327840097695,
+   "D_window": 1.9308840698013456,
+   "silica": {
+    "exact": 3.037252901794988,
+    "form_phys19": 2.849662931935136,
+    "form_conv166": 3.020898440594003,
+    "top_exact": 8.759792106207042,
+    "D_absorption_weighted": 1.9281121705664463,
+    "form_over_exact": 0.938236960857297,
+    "heating_over_clear": 0.31340402882031093,
+    "top_over_clear": 0.5683116147205584
+   },
+   "alumina": {
+    "exact": 2.312263970403913,
+    "form_phys19": 1.5892332717757496,
+    "form_conv166": 2.9277345827682404,
+    "top_exact": 19.011984555167743,
+    "D_absorption_weighted": 1.9298022825681798,
+    "form_over_exact": 0.687306160592961,
+    "heating_over_clear": 0.14546593802990646,
+    "top_over_clear": 0.5832739740940233
+   },
+   "calcite": {
+    "exact": -1.7744864095177175,
+    "form_phys19": -1.8668422999209686,
+    "form_conv166": -1.3794853856051827,
+    "top_exact": 0.9963190721550146,
+    "D_absorption_weighted": 1.9450226148657135
+   },
+   "window_over_clear": 0.6628433144297585
+  },
+  {
+   "cloud_top_km": 12.0,
+   "emissivity": 1.0,
+   "cloud_top_T": 216.9702854823381,
+   "olr": 98.59660722272355,
+   "window_flux_toa": 22.817182278275848,
+   "D_window": 1.999645563256368,
+   "silica": {
+    "exact": -5.676542585723321,
+    "form_phys19": -5.959772363005656,
+    "form_conv166": -4.675766080249005,
+    "top_exact": 0.04599661868873322,
+    "D_absorption_weighted": 1.9997092643239294,
+    "form_over_exact": 1.0498947683392117,
+    "heating_over_clear": -0.5857435563183926,
+    "top_over_clear": 0.0029841361897341295
+   },
+   "alumina": {
+    "exact": -16.57707108005914,
+    "form_phys19": -17.620282090688157,
+    "form_conv166": -13.855315681279174,
+    "top_exact": 0.12264950470468675,
+    "D_absorption_weighted": 1.9997401486228918,
+    "form_over_exact": 1.062930960818761,
+    "heating_over_clear": -1.0428736620533887,
+    "top_over_clear": 0.0037627983455478385
+   },
+   "calcite": {
+    "exact": -2.756807675523094,
+    "form_phys19": -2.90402392643657,
+    "form_conv166": -2.285654596139866,
+    "top_exact": 0.013997806149638112,
+    "D_absorption_weighted": 1.9997102636370836
+   },
+   "window_over_clear": 0.23611932292679705
+  },
+  {
+   "cloud_top_km": 12.0,
+   "emissivity": 0.5,
+   "cloud_top_T": 216.9702854823381,
+   "olr": 165.54497293605584,
+   "window_flux_toa": 59.72564964042321,
+   "D_window": 1.9290345351142228,
+   "silica": {
+    "exact": 2.0073155893931083,
+    "form_phys19": 1.8462672003022633,
+    "form_conv166": 2.144247432956861,
+    "top_exact": 7.7298547938051625,
+    "D_absorption_weighted": 1.9264217899171021,
+    "form_over_exact": 0.9197692729823633,
+    "heating_over_clear": 0.2071282218408037,
+    "top_over_clear": 0.501492068094867
+   },
+   "alumina": {
+    "exact": -0.34075064371751257,
+    "form_phys19": -0.9907606998639494,
+    "form_conv166": 0.673634586493555,
+    "top_exact": 16.35896994104632,
+    "D_absorption_weighted": 1.9279958333950513,
+    "form_over_exact": 2.9075827680176154,
+    "heating_over_clear": -0.0214368310266945,
+    "top_over_clear": 0.501881399172774
+   },
+   "calcite": {
+    "exact": -2.0379040390049386,
+    "form_phys19": -2.133567551355986,
+    "form_conv166": -1.6125190263326188,
+    "top_exact": 0.7329014426677936,
+    "D_absorption_weighted": 1.9501875214735107
+   },
+   "window_over_clear": 0.6180596614633985
+  },
+  {
+   "cloud_top_km": 16.0,
+   "emissivity": 1.0,
+   "cloud_top_T": 216.64999999999998,
+   "olr": 98.05207878212643,
+   "window_flux_toa": 22.628352529622695,
+   "D_window": 2.0,
+   "silica": {
+    "exact": -5.722539204412058,
+    "form_phys19": -6.004333206836388,
+    "form_conv166": -4.714698185911646,
+    "top_exact": -4.455753197844229e-15,
+    "D_absorption_weighted": 2.0,
+    "form_over_exact": 1.0492428260180493,
+    "heating_over_clear": -0.5904897944734842,
+    "top_over_clear": -2.8907721370109123e-16
+   },
+   "alumina": {
+    "exact": -16.699720584763842,
+    "form_phys19": -17.738952657353327,
+    "form_conv166": -13.958996281628743,
+    "top_exact": -1.1796423680516612e-14,
+    "D_absorption_weighted": 2.0,
+    "form_over_exact": 1.062230506631209,
+    "heating_over_clear": -1.0505896172726608,
+    "top_over_clear": -3.6190577055573784e-16
+   },
+   "calcite": {
+    "exact": -2.770805481672734,
+    "form_phys19": -2.917724090279596,
+    "form_conv166": -2.297624212971142,
+    "top_exact": -1.4146904087523897e-15,
+    "D_absorption_weighted": 2.0
+   },
+   "window_over_clear": 0.23416525375836733
+  },
+  {
+   "cloud_top_km": 16.0,
+   "emissivity": 0.5,
+   "cloud_top_T": 216.64999999999998,
+   "olr": 165.27270871575732,
+   "window_flux_toa": 59.631234766096625,
+   "D_window": 1.9289845529089424,
+   "silica": {
+    "exact": 1.9843172800487399,
+    "form_phys19": 1.823986778386898,
+    "form_conv166": 2.1247813801255413,
+    "top_exact": 7.706856484460794,
+    "D_absorption_weighted": 1.9263635034632416,
+    "form_over_exact": 0.9192011765084745,
+    "heating_over_clear": 0.20475510276325795,
+    "top_over_clear": 0.49999999999999983
+   },
+   "alumina": {
+    "exact": -0.402075396069862,
+    "form_phys19": -1.0500959831965342,
+    "form_conv166": 0.6217942863187704,
+    "top_exact": 16.297645188693966,
+    "D_absorption_weighted": 1.927933491846572,
+    "form_over_exact": 2.6116892340611573,
+    "heating_over_clear": -0.02529480863633045,
+    "top_over_clear": 0.4999999999999998
+   },
+   "calcite": {
+    "exact": -2.044902942079758,
+    "form_phys19": -2.140417633277499,
+    "form_conv166": -1.618503834748257,
+    "top_exact": 0.7259025395929737,
+    "D_absorption_weighted": 1.9502037802962962
+   },
+   "window_over_clear": 0.6170826268791836
+  }
+ ],
+ "silica_dlnH_dlnFwin": {
+  "min": 1.9978179415989799,
+  "max": 5.148378417852619
+ },
+ "silica_dlnTop_dlnFwin": {
+  "min": 1.188916347828449,
+  "max": 4.028247516215543
+ }
+}

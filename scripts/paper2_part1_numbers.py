@@ -8,7 +8,7 @@ Reads the adopted single-sounding thresholds of Paper 1 (outputs/paper1/restored
     ratio to the global broadband detection limit quoted in the introduction (Seidel et al. 2014, 0.7 W m-2), and
     the threshold as a fraction of the burden that offsets 1 W m-2;
   - the heating-rate profile (outputs/paper2/q_profile.json) -> the transient heating of a plume core at the local
-    enhancement of Paper 1's sustained-injection field (f_spatial = 3.78 at +-41 deg, 20.5 km; Paper 1 Sect. 6);
+    enhancement of Paper 1's sustained-injection field (f_spatial = 3.80 at +-41 deg, 20.5 km; Paper 1 Sect. 6);
   - the particle number density (outputs/particle_number_density.csv) and the lofting rate per particle
     (q_profile.json 'lofting_silica') -> the density and the lofting at the threshold.
 
@@ -26,14 +26,16 @@ import numpy as np
 _PARENT = Path(__file__).resolve().parent.parent
 OUT = _PARENT / "outputs" / "paper2"
 SEIDEL_GLOBAL_LIMIT_W_M2 = 0.7      # Seidel et al. (2014): global albedo step of 0.002 detected within a year
-F_SPATIAL_CORE = 3.78               # Paper 1 Sect. 6: enhancement over the injection latitude on the 20.5-km level
+F_SPATIAL_CORE = 3.80               # Paper 1 Sect. 6: enhancement over the injection latitude on the 20.5-km level
 CORE_LAT_DEG = 41.0                 # the +-41 deg sustained-injection field of Lederer et al. (2026)
 RHO_20KM, CP = 0.0889, 1004.0       # as in analyze_q_profile.py
 MATS = ("silica", "calcite", "dolomite", "alumina")
 
 
 def main() -> None:
-    p1 = json.load(open(_PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json"))["materials"]
+    src = next((p for p in (_PARENT.parent / "stardust-sai-monitor" / "outputs" / "restored_results_adopted.json",
+                            _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json") if p.exists()))
+    p1 = json.load(open(src))["materials"]       # Paper 1's current adopted thresholds (public pipeline since its round 127)
     geo = json.load(open(OUT / "srf_geometry.json"))["per_tg"]
     q = json.load(open(OUT / "q_profile.json"))
     thr = {m: float(p1[m]["base"]) for m in MATS}

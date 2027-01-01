@@ -66,7 +66,7 @@ def main() -> None:
         zonal_rel_change_median_abs_le60=float(np.median(np.abs(rel[sel]))))
 
     # (3) albedo imprint of the background sulfate
-    a1 = json.load(open(OUT / "block_a_calibrated.json"))["A1"]["calibrated quiet (2-comp)"]
+    a1 = json.load(open(OUT / "block_a_calibrated.json"))["A1"]["calibrated quiet"]
     A = g["finite_tau_closure_silica"]["A_glob_insolation_weighted"]
     saod525 = 0.0045
     saod449 = saod525 * a1["k449_over_k525"]

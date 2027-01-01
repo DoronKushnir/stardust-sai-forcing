@@ -363,8 +363,8 @@ def budget_conditioning() -> dict:
                     q=np.array([ext2alb.solar_upscatter_per_tau(sp, ANCHOR_NM) for _, sp in named]), names=[n for n, _ in named])
     tab_ht = ext2alb.build_tables("sulfate_ht")       # round 42: Paper 1's post-HT member (72 wt %, 213 K)
     tab_coarse_ht = blockA.build_tables_range("sulfate_ht", blockA.COARSE_RAD_RANGE_M, blockA.COARSE_N_RAD, "coarse")
-    bg = [("calibrated quiet (2-comp)", blockA.two_component_spectrum(tabs["sulfate"], tab_coarse, blockA.CAL_QUIET)),
-          ("post-Hunga Tonga (2-comp)", blockA.two_component_spectrum(tab_ht, tab_coarse_ht, blockA.CAL_POSTHT))]
+    bg = [("calibrated quiet", blockA.two_component_spectrum(tabs["sulfate"], tab_coarse, blockA.CAL_QUIET)),
+          ("post-Hunga Tonga", blockA.two_component_spectrum(tab_ht, tab_coarse_ht, blockA.CAL_POSTHT))]
     R["d_mixtures"]["sulfate_backgrounds_with_sulfate_family"] = _both(env["sulfate"], truth_of(bg), rng, per_state=True)
     R["d_mixtures"]["sulfate_backgrounds_with_low_index_family"] = _both(fam_low, truth_of(bg), rng, per_state=True)
     for m in sai:

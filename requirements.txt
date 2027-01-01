@@ -2,6 +2,7 @@ numpy>=1.24
 scipy>=1.10
 matplotlib>=3.7
 netCDF4>=1.6
+xarray>=2023.1      # only for the layer-temperature climatology (scripts/paper2_layer_temperature.py)
 pyyaml>=6.0
 pandas>=2.0
 miepython>=3.0

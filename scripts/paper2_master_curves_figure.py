@@ -65,8 +65,6 @@ def main() -> None:
     handles.append(plt.Line2D([], [], ls="none", marker="x", ms=5, mew=1.2, color="k", label="agglomerate mixtures"))
     for key, mk, lbl in (("quiet", "s", "quiet background"), ("hunga", "D", "post-Hunga Tonga")):
         handles.append(ax.plot(*z[f"sulf_{key}"], mk, color="darkgreen", ms=6, mfc="none", mew=1.3, label=lbl)[0])
-    handles.append(ax.plot(z["bim"][:, 0], z["bim"][:, 1], "-", color="darkgreen", lw=1, alpha=0.7,
-                           label="coarse share 0–40 %")[0])
     ax.set_ylabel(f"$\\Phi({ea.ANCHOR_LABEL})$")
     letter(ax, "(a)")
 
@@ -93,11 +91,9 @@ def main() -> None:
             ax.plot([q["colour"] for q in seq], [-q["srf_sw_glob"] for q in seq], "-", lw=0.8, color=COL[mat], alpha=0.9)
     for key, rec in R["mixtures"]["agglomerate"].items():
         ax.plot(rec["colour"], -rec["srf_sw_glob"], "x", color="k", ms=5, mew=1.2, zorder=4)
-    for name, mk in (("calibrated quiet (2-comp)", "s"), ("post-Hunga Tonga (2-comp)", "D")):
-        rec = R["mixtures"]["two_component_sulfate"][name]
+    for name, mk in (("calibrated quiet", "s"), ("post-Hunga Tonga", "D")):
+        rec = R["mixtures"]["sulfate_background"][name]
         ax.plot(rec["colour"], -rec["srf_sw_glob"], mk, color="darkgreen", ms=6, mfc="none", mew=1.3)
-    bim = R["mixtures"]["bimodal_family"]
-    ax.plot([b["colour"] for b in bim], [-b["srf_sw_glob"] for b in bim], "-", color="darkgreen", lw=1, alpha=0.7)
     ax.set_ylabel(f"$-\\langle\\mathrm{{SRF_{{SW}}}}\\rangle_\\mathrm{{yr}}/\\tau_\\mathrm{{meas}}({ea.ANCHOR_LABEL})$ [W m$^{{-2}}$]")
     letter(ax, "(b)")
 

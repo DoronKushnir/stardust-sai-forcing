@@ -1,0 +1,113 @@
+{
+ "note": "The line-by-line columns and the longwave temperature Jacobian of paper2_lw_fdh_column.py are used\nas they stand.  The stratospheric layers S obey\n    C_i d(dT_i)/dt = dH_i + sum_k J_ik dT_k ,     C_i = c_p dp_i / g ,\nwith dH the instantaneous heating perturbation of the layer (shell at 20 km) and J the longwave\nJacobian at fixed gas optical depths.  The steady state is the full-column adjustment of the paper.\nThe script reports, at 10, 30, 90 and 180 days after the layer appears, the fraction of the final\ntemperature change at the layer and the fraction of the final change of the longwave flux at the\ntop (instantaneous -> adjusted).  Longwave only: the change of solar heating is not included.",
+ "columns": {
+  "tropical": {
+   "atmosphere": "tropical",
+   "material": "silica",
+   "z_trop_km": 17.0,
+   "dT_layer_final_K_per_tau448": 81.20614406093385,
+   "slowest_time_days": 33.02309606616827,
+   "layer_local_time_days": 8.457902287377637,
+   "fractions": {
+    "10 d": {
+     "layer_temperature": 0.28012073325958775,
+     "toa_longwave_adjustment": 0.22227535774491977
+    },
+    "30 d": {
+     "layer_temperature": 0.6189411798794228,
+     "toa_longwave_adjustment": 0.5520845904519623
+    },
+    "90 d": {
+     "layer_temperature": 0.9394406913437688,
+     "toa_longwave_adjustment": 0.9244666138907638
+    },
+    "180 d": {
+     "layer_temperature": 0.9960413508581862,
+     "toa_longwave_adjustment": 0.9950300185199888
+    }
+   },
+   "layer_time_to_63pct_days": 31.12660202921293
+  },
+  "midlatitude summer": {
+   "atmosphere": "midlatitude summer",
+   "material": "silica",
+   "z_trop_km": 13.0,
+   "dT_layer_final_K_per_tau448": 44.27900160257356,
+   "slowest_time_days": 39.17270116597156,
+   "layer_local_time_days": 6.217062018347158,
+   "fractions": {
+    "10 d": {
+     "layer_temperature": 0.30841993361870645,
+     "toa_longwave_adjustment": 0.20896007442009132
+    },
+    "30 d": {
+     "layer_temperature": 0.638545826935867,
+     "toa_longwave_adjustment": 0.5201455393198533
+    },
+    "90 d": {
+     "layer_temperature": 0.931323066857843,
+     "toa_longwave_adjustment": 0.8984386268250788
+    },
+    "180 d": {
+     "layer_temperature": 0.9932795300866307,
+     "toa_longwave_adjustment": 0.9899381238988006
+    }
+   },
+   "layer_time_to_63pct_days": 29.420971427658078
+  },
+  "midlatitude winter": {
+   "atmosphere": "midlatitude winter",
+   "material": "silica",
+   "z_trop_km": 10.0,
+   "dT_layer_final_K_per_tau448": 25.194044888108333,
+   "slowest_time_days": 43.76896045029048,
+   "layer_local_time_days": 6.106987409217586,
+   "fractions": {
+    "10 d": {
+     "layer_temperature": 0.30815356308718156,
+     "toa_longwave_adjustment": 0.2003691650464718
+    },
+    "30 d": {
+     "layer_temperature": 0.6341511296676192,
+     "toa_longwave_adjustment": 0.49339028658802875
+    },
+    "90 d": {
+     "layer_temperature": 0.9241941050703397,
+     "toa_longwave_adjustment": 0.8739558803205061
+    },
+    "180 d": {
+     "layer_temperature": 0.9908772818868167,
+     "toa_longwave_adjustment": 0.9841745326927649
+    }
+   },
+   "layer_time_to_63pct_days": 29.81368735568592
+  },
+  "US standard": {
+   "atmosphere": "US standard",
+   "material": "silica",
+   "z_trop_km": 11.0,
+   "dT_layer_final_K_per_tau448": 39.88348138622851,
+   "slowest_time_days": 40.00190951768694,
+   "layer_local_time_days": 6.124181340793283,
+   "fractions": {
+    "10 d": {
+     "layer_temperature": 0.3139167967162629,
+     "toa_longwave_adjustment": 0.21050099178111584
+    },
+    "30 d": {
+     "layer_temperature": 0.645157289396954,
+     "toa_longwave_adjustment": 0.5179372089408982
+    },
+    "90 d": {
+     "layer_temperature": 0.932729475695172,
+     "toa_longwave_adjustment": 0.8946310194890926
+    },
+    "180 d": {
+     "layer_temperature": 0.9931888156539955,
+     "toa_longwave_adjustment": 0.9890748513039007
+    }
+   },
+   "layer_time_to_63pct_days": 28.830735640561922
+  }
+ }
+}

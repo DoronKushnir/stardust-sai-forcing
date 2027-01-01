@@ -46,6 +46,7 @@ W = "scripts/paper2_make_figures.py"       # figure wrapper: journal style, figu
 # calculates its record from the input data.  The distinction is carried into the comparison (see KIND below).
 STEPS = [
     ("particle", ["scripts/paper2_block_a_calibrated.py"], {}, "block_a_calibrated.json; Figs. ext2alb_details, ext2alb_master"),
+    ("full", ["scripts/paper2_layer_temperature.py"], {}, "layer_temperature.json: the temperature of the layer from a reanalysis climatology (needs fetch/fetch_layer_temperature.py)"),
     ("full", ["scripts/analyze_spectral_scene_correction.py"], {}, "spectral_scene.json (about 50 min)"),
     ("full", [W, "scripts/analyze_srf_lw.py"], {}, "srf_lw.json; Fig. srf_lw"),
     ("full", [W, "scripts/analyze_lw_above_layer.py"], {}, "lw_above_layer.json; Fig. lw_above_layer"),
@@ -66,6 +67,10 @@ STEPS = [
     ("full", [W, "scripts/paper2_column_test_figure.py"], {}, "Fig. column_test"),
     ("full", ["scripts/paper2_geometry_audit.py"], {}, "geometry_audit.json"),
     ("full", ["scripts/paper2_lw_fdh_column.py"], {}, "lw_fdh_column.json: the local longwave adjustment against a line-by-line full-column adjustment (HITRAN; the layer spectra are cached, about 40 s per layer)"),
+    ("full", ["scripts/paper2_lw_full_column.py"], {}, "lw_full_column.json: the full-column longwave factor on the observed scene by latitude, the adopted longwave factor of the product"),
+    ("full", ["scripts/paper2_adjustment_time.py"], {}, "adjustment_time.json: the time scale of the stratospheric temperature adjustment (HITRAN)"),
+    ("full", ["scripts/paper2_cloudy_lbl.py"], {}, "cloudy_lbl.json: the heating form against the exact line-by-line heating on cloudy columns (HITRAN)"),
+    ("full", ["scripts/paper2_heating_terms.py"], {}, "heating_terms.json: the term-by-term longwave budget of the layer on the observed scene"),
     ("full", ["scripts/paper2_product_uncertainty_local.py", "--points"], {}, "product_uncertainty_local_points.npz: the exact local shortwave conversion of every particle state in every band and month (about 40 min on 6 cores)"),
     ("full", ["scripts/paper2_cloud_depth_share.py"], {}, "cloud_depth_share.json: the share of the operational forcing carried by thick cloud (about 25 min)"),
     ("full", ["scripts/paper2_lbl_column_fix_effect.py"], {}, "lbl_column_fix_effect.json: the effect of the layer-column quadrature correction, both constructions (HITRAN)"),
@@ -86,6 +91,7 @@ STEPS = [
     ("joins", ["scripts/paper2_derived_numbers.py"], {}, "JOIN: derived_numbers.json"),
     ("joins", ["scripts/paper2_expected_model_heldout.py"], {}, "JOIN: expected_model_heldout.json from the shipped per-case components and sweep records"),
     ("joins", ["scripts/paper2_pinatubo_export_range.py"], {}, "JOIN: pinatubo_export_range.json"),
+    ("joins", ["scripts/paper2_heating_temperature_scale.py"], {}, "JOIN: heating_temperature_scale.json: the temperature scale of the heating under the damping times fitted to Pinatubo"),
     ("joins", ["scripts/paper2_validation_domain.py"], {}, "JOIN: validation_domain.json and tables/validation_domain.tex"),
     ("joins", ["scripts/paper2_error_budget.py"], {}, "JOIN: error_budget.json"),
     ("joins", ["scripts/paper2_tables.py"], {}, "JOIN: outputs/paper2/tables/*.tex and the manuscript-table check"),

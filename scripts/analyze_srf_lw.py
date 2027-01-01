@@ -101,8 +101,22 @@ SAI = ext2alb.SAI_MATERIALS
 COL = ext2alb.MATERIAL_COLORS
 
 
+# Round 60: the layer temperature is the annual zonal mean of a reanalysis climatology at the layer pressure
+# (paper2_layer_temperature.py -> outputs/paper2/layer_temperature.json).  T_LAYER=table restores the table above.
+T_LAYER = os.environ.get("T_LAYER", "climatology")
+_T_CLIM_JSON = _PARENT / "outputs" / "paper2" / "layer_temperature.json"
+_T_CLIM = None
+
+
 def t_layer(lat_deg: np.ndarray) -> np.ndarray:
-    return np.interp(lat_deg, T_LAYER_LAT, T_LAYER_K)
+    global _T_CLIM
+    if T_LAYER == "table":
+        return np.interp(lat_deg, T_LAYER_LAT, T_LAYER_K)
+    if _T_CLIM is None:
+        import json as _json
+        _d = _json.load(open(_T_CLIM_JSON))
+        _T_CLIM = (np.array(_d["lat"], float), np.array(_d["T_annual_K"], float))
+    return np.interp(lat_deg, _T_CLIM[0], _T_CLIM[1])
 
 
 def piecewise_B_fast(lam_m: np.ndarray, t_win: float,
@@ -425,24 +439,37 @@ def main() -> None:
         if _m.get("scene", "piecewise") == LW_SCENE and np.allclose(_m["lat"], lat):
             masked = _m
     lw_plot = {}
+    # round 62: the adopted factor is the full-column adjustment on the observed scene (paper2_lw_adopted.py); the faint
+    # curves are the local adjustment of the model comparison (they were the factor with the spectrum at the top)
+    adopted = None
+    if masked:
+        try:
+            sys.path.insert(0, str(_THIS.parent))
+            import paper2_lw_adopted as _lwa
+            adopted = _lwa.adopted()
+            if adopted["form"] != "full":
+                adopted = None
+        except Exception as _e:
+            print("adopted longwave factor not available:", _e)
     for (mat, st), res in results.items():
         if st != "fresh" and mat != "silica":
             continue
         key = "fresh" if st == "fresh" else "eq8"
-        y = np.array(masked[key][mat]["sarf_masked_zonal"]) if masked else res["sarf"]
+        y_loc = np.array(masked[key][mat]["sarf_masked_zonal"]) if masked else res["sarf"]
+        y = adopted[key][mat]["zonal"] if adopted else y_loc
         lw_plot[(mat, st)] = y
         if masked:
-            ax.plot(lat, res["sarf"], color=COL[mat], ls="-" if st == "fresh" else "--", lw=0.8, alpha=0.35)
+            ax.plot(lat, y_loc if adopted else res["sarf"], color=COL[mat], ls="-" if st == "fresh" else "--", lw=0.8, alpha=0.35)
         ax.plot(lat, y, color=COL[mat], ls="-" if st == "fresh" else "--", lw=1.1)
     ax.plot(lat, results[("silica", "fresh")]["irf"], color=COL["silica"], ls=":", lw=1.0)
-    h_c = [plt.Line2D([], [], color="0.3", ls="-", lw=1.1, label="carried to the layer"),
-           plt.Line2D([], [], color="0.3", ls="-", lw=0.8, alpha=0.35, label="spectrum at the top of the atmosphere"),
+    h_c = [plt.Line2D([], [], color="0.3", ls="-", lw=1.1, label="full-column adjustment" if adopted else "carried to the layer"),
+           plt.Line2D([], [], color="0.3", ls="-", lw=0.8, alpha=0.35, label="local adjustment" if adopted else "spectrum at the top of the atmosphere"),
            plt.Line2D([], [], color="0.3", ls="--", lw=1.1, label="coagulated (silica)"),
            plt.Line2D([], [], color="0.3", ls=":", lw=1.0, label="instantaneous (silica)")]
     l_c = [h.get_label() for h in h_c]
     ax.set_xlabel("latitude [deg]")
     ax.set_ylabel(f"$\\mathrm{{SRF_{{LW}}}}/\\tau_\\mathrm{{meas}}({ext2alb.ANCHOR_LABEL})$ [W m$^{{-2}}$]")
-    ax.set_xlim(-90, 90); ax.set_ylim(0, 24)
+    ax.set_xlim(-90, 90); ax.set_ylim(0, 28)   # round 62: the full-column alumina factor peaks near 26
     letter(ax, "(c)")
     if masked:
         lw = {m: lw_plot[(m, "fresh")] for m in SAI}

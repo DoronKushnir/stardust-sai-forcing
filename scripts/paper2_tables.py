@@ -36,7 +36,7 @@ def generated() -> dict:
     S = J("validate_srf_model_spectral_lwabove_lwbands_modelstate" + __import__("paper2_config").SWEEP_TAG + ".json")["by_injection_band"]
     a1 = A["A1"]
     phi_rows = [("silica", "silica"), ("calcite", "calcite"), ("dolomite", "dolomite"), ("alumina", "alumina"),
-                ("sulfate, calibrated quiet", "calibrated quiet (2-comp)"), ("sulfate, post--Hunga Tonga", "post-Hunga Tonga (2-comp)")]
+                ("sulfate, calibrated quiet", "calibrated quiet"), ("sulfate, post--Hunga Tonga", "post-Hunga Tonga")]
     # round 41: channels named as in Paper 1; the key names with 449/1020 are historical (anchor / ratio pair of the record)
     phi = [(lab, [a1[k]["phi_449"], a1[k]["phi_521"], a1[k]["phi_756"], a1[k]["phi_1544"], a1[k]["k_m_449_m2_g"], a1[k]["colour_449_1020"]])
            for lab, k in phi_rows]
@@ -70,6 +70,7 @@ def manuscript_rows(name: str) -> list:
     txt = "\n".join(l for l in open(MAN / f"{name}.tex").read().split("\n") if not l.lstrip().startswith("%"))
     m = re.search(r"\\(?:midrule|middlehline)(.*)\\(?:bottomrule|bottomhline)", txt, flags=re.S)
     body = m.group(1)
+    body = re.sub(r"\\(?:Claude|Doron)TextOut\{(?:[^{}]|\{[^{}]*\})*\}", "", body)      # struck-out text is not part of the table
     body = re.sub(r"\\Claude(?:Text)?\{", "{", body)
     rows = []
     for row in body.split("\\\\"):

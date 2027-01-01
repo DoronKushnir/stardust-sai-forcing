@@ -741,7 +741,7 @@
   },
   {
    "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
-   "who": "local longwave adjustment of the product",
+   "who": "local longwave adjustment of the model comparison",
    "quantity": "adjusted LW forcing",
    "material": "silica, fresh PSD",
    "state": "six model atmospheres, clear and overcast; five vertical distributions",
@@ -765,7 +765,7 @@
   },
   {
    "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
-   "who": "local longwave adjustment of the product",
+   "who": "local longwave adjustment of the model comparison",
    "quantity": "adjusted LW forcing",
    "material": "calcite, fresh PSD",
    "state": "six model atmospheres, clear and overcast; five vertical distributions",
@@ -789,7 +789,7 @@
   },
   {
    "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
-   "who": "local longwave adjustment of the product",
+   "who": "local longwave adjustment of the model comparison",
    "quantity": "adjusted LW forcing",
    "material": "dolomite, fresh PSD",
    "state": "six model atmospheres, clear and overcast; five vertical distributions",
@@ -813,7 +813,7 @@
   },
   {
    "test": "full-column FDH adjustment, line by line (8 columns, 32 cases)",
-   "who": "local longwave adjustment of the product",
+   "who": "local longwave adjustment of the model comparison",
    "quantity": "adjusted LW forcing",
    "material": "alumina, fresh PSD",
    "state": "six model atmospheres, clear and overcast; five vertical distributions",
@@ -834,6 +834,86 @@
     1.0462683369319734
    ],
    "source": "lw_fdh_column.json summary_local_over_full/alumina/product_166 (shell20_median; all_cases_min, all_cases_max)"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (2 overcast columns)",
+   "who": "full-column longwave factor of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "silica, fresh PSD",
+   "state": "tropical and midlatitude winter atmospheres, shell at 20 km",
+   "cloud": "black cloud top at 6 km",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the cloud; the escape share comes from the clear columns of the same set",
+   "result": 0.9832995036953508,
+   "local": 0.9562954365264427,
+   "where": "tropical, overcast top 6 km",
+   "kind": "single case",
+   "all_cases_range": [
+    0.9562954365264427,
+    1.010303570864259
+   ],
+   "source": "lw_full_column.json column_tests/overcast_test/silica/*/form_over_full"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (2 overcast columns)",
+   "who": "full-column longwave factor of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "calcite, fresh PSD",
+   "state": "tropical and midlatitude winter atmospheres, shell at 20 km",
+   "cloud": "black cloud top at 6 km",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the cloud; the escape share comes from the clear columns of the same set",
+   "result": 0.9731221056295988,
+   "local": 0.9718121444197535,
+   "where": "tropical, overcast top 6 km",
+   "kind": "single case",
+   "all_cases_range": [
+    0.9718121444197535,
+    0.974432066839444
+   ],
+   "source": "lw_full_column.json column_tests/overcast_test/calcite/*/form_over_full"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (2 overcast columns)",
+   "who": "full-column longwave factor of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "dolomite, fresh PSD",
+   "state": "tropical and midlatitude winter atmospheres, shell at 20 km",
+   "cloud": "black cloud top at 6 km",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the cloud; the escape share comes from the clear columns of the same set",
+   "result": 0.962904793117598,
+   "local": 0.9591552170422862,
+   "where": "tropical, overcast top 6 km",
+   "kind": "single case",
+   "all_cases_range": [
+    0.9591552170422862,
+    0.9666543691929099
+   ],
+   "source": "lw_full_column.json column_tests/overcast_test/dolomite/*/form_over_full"
+  },
+  {
+   "test": "full-column FDH adjustment, line by line (2 overcast columns)",
+   "who": "full-column longwave factor of the product",
+   "quantity": "adjusted LW forcing",
+   "material": "alumina, fresh PSD",
+   "state": "tropical and midlatitude winter atmospheres, shell at 20 km",
+   "cloud": "black cloud top at 6 km",
+   "tau": "0.01",
+   "reference": "full-column FDH adjustment, line by line",
+   "independent": "yes for the cloud; the escape share comes from the clear columns of the same set",
+   "result": 1.0138927837333873,
+   "local": 1.0648790861870736,
+   "where": "midlatitude winter, overcast top 6 km",
+   "kind": "single case",
+   "all_cases_range": [
+    0.9629064812797009,
+    1.0648790861870736
+   ],
+   "source": "lw_full_column.json column_tests/overcast_test/alumina/*/form_over_full"
   },
   {
    "test": "line-by-line heating on 6 atmospheres",

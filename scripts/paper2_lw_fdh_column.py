@@ -443,7 +443,8 @@ def main() -> None:
         clear = [c for k, c in out["columns"].items() if "overcast" not in k]
         sec = {}
         for mat in SAI:
-            lw, net, tpt = g[mat]["lw_per_tau"], g[mat]["net_per_tau_spectral"], g[mat]["tau449_per_tg"]
+            # round 62: the 'code' values are those of the local form (srf_geometry.json '*_local' keys since the product carries the full column)
+            lw, net, tpt = g[mat].get("lw_per_tau_local", g[mat]["lw_per_tau"]), g[mat].get("net_per_tau_spectral_local", g[mat]["net_per_tau_spectral"]), g[mat]["tau449_per_tg"]
             sw = net - lw
             e = dict(sw_per_tau=sw, lw_per_tau_code_166=lw, net_per_tau_code_166=net, net_per_tg_code_166=net * tpt)
             for D in (1.83, 1.90):

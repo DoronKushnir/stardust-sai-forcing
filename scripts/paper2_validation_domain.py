@@ -163,12 +163,23 @@ def main() -> None:
                     for form, val in (kc[m]["ratio_local_over_full"].items() if isinstance(kc[m]["ratio_local_over_full"], dict) else []):
                         if form == "product_166" and abs(val - ex) < 1e-9:
                             cw, kw = cn, kn
-        add(test=f"full-column FDH adjustment, line by line ({len(cols)} columns, {sm['n_all']} cases)", who="local longwave adjustment of the product", quantity="adjusted LW forcing",
+        add(test=f"full-column FDH adjustment, line by line ({len(cols)} columns, {sm['n_all']} cases)", who="local longwave adjustment of the model comparison", quantity="adjusted LW forcing",
             material=f"{m}, fresh PSD", state="six model atmospheres, clear and overcast; five vertical distributions", cloud="clear and black cloud top", tau="0.01",
             reference="full-column FDH adjustment, line by line", independent="yes for the adjustment; same particle optics and line data",
             result=sm["shell20_median"], local=ex, where=(f"{cw}, layer `{kw}'" if cw else "one column and vertical distribution"), kind="single case",
             shell20_range=[sm["shell20_min"], sm["shell20_max"]], all_cases_range=[sm["all_cases_min"], sm["all_cases_max"]],
             source=f"lw_fdh_column.json summary_local_over_full/{m}/product_166 (shell20_median; all_cases_min, all_cases_max)")
+    # 9b'. round 62: the full-column longwave factor of the product (I - e H, e from the clear columns) on the two overcast columns,
+    # which did not enter its construction
+    fc = J("lw_full_column.json")["column_tests"]["overcast_test"]
+    for m in ("silica", "calcite", "dolomite", "alumina"):
+        v = {c: x["form_over_full"] for c, x in fc[m].items()}
+        cw = max(v, key=lambda c: abs(v[c] - 1))
+        add(test=f"full-column FDH adjustment, line by line ({len(v)} overcast columns)", who="full-column longwave factor of the product", quantity="adjusted LW forcing",
+            material=f"{m}, fresh PSD", state="tropical and midlatitude winter atmospheres, shell at 20 km", cloud="black cloud top at 6 km", tau="0.01",
+            reference="full-column FDH adjustment, line by line", independent="yes for the cloud; the escape share comes from the clear columns of the same set",
+            result=float(np.median(list(v.values()))), local=v[cw], where=cw, kind="single case", all_cases_range=[min(v.values()), max(v.values())],
+            source=f"lw_full_column.json column_tests/overcast_test/{m}/*/form_over_full")
     clear6 = [c for c in cols if cols[c].get("cloud_top_km") is None]
     for grp, ms in (("silica, alumina", ("silica", "alumina")), ("calcite, dolomite", ("calcite", "dolomite"))):
         rat = {(c, m): cols[c]["q_hat_20km"][m]["form_190"] / cols[c]["q_hat_20km"][m]["exact"] for c in clear6 for m in ms}

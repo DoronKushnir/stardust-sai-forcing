@@ -327,6 +327,22 @@ elif _LW_JSON.exists():
         _lw = _json.load(_fh)
     LW_PER_TAU = {m: v["sarf_glob"] for m, v in _lw["fresh"].items()}
     LW_SOURCE = "srf_lw.json (transparent-above FDH factor)"
+# Round 62: the product carries the full-column adjusted longwave factor on the observed scene
+# (paper2_lw_adopted.py; LW_FORM=local restores the local form).  The local form with the secant 1.66
+# stays the form of the model comparison and is written alongside ('*_local' keys of per_tg).
+LW_PER_TAU_LOCAL = dict(LW_PER_TAU)
+LW_FORM = "local"
+try:
+    import sys as _sys
+    _sys.path.insert(0, str(_THIS.parent))
+    import paper2_lw_adopted as _lwa
+    _ad = _lwa.adopted()
+    LW_FORM = _ad["form"]
+    if LW_FORM == "full":
+        LW_PER_TAU = {m: v["glob"] for m, v in _ad["fresh"].items()}
+        LW_SOURCE = "lw_full_column.json (full-column adjusted factor on the observed scene)"
+except Exception as _e:
+    print("paper2_lw_adopted not available, local longwave factor kept:", _e)
 _LBL_JSON = _PARENT / "outputs" / "paper2" / "validate_q_lbl.json"
 LW_SCENE_CAL = {}
 LW_SCENE = _lw.get("scene", "piecewise") if "_lw" in dir() else "piecewise"
@@ -360,7 +376,7 @@ def main() -> None:
     tabs = {m: ss.material_tables(m, NOMINAL_RMED_NM, NOMINAL_SIGMA)
             for m in SAI}
     tabs["silica_N8"] = ss.material_tables("silica", rmed_coag, 1.45)
-    R: dict = {"materials": SAI, "lw_per_tau_used": LW_PER_TAU, "lw_source": LW_SOURCE}
+    R: dict = {"materials": SAI, "lw_per_tau_used": LW_PER_TAU, "lw_source": LW_SOURCE, "lw_form": LW_FORM, "lw_per_tau_local": LW_PER_TAU_LOCAL}
     print(f"LW factors from {LW_SOURCE}: {LW_PER_TAU}")
     ens = {k: t["ens"] for k, t in tabs.items()}
     beta_mu = {k: t["beta_mu"] for k, t in tabs.items()}
@@ -504,7 +520,13 @@ def main() -> None:
                               net_per_tg_spectral=net_sp * tau_tg[k],
                               net_per_tg_broadband=net_bb * tau_tg[k],
                               lw_over_sw_spectral=-LW_PER_TAU[k] / g_sp[k],
-                              lw_over_sw_broadband=-LW_PER_TAU[k] / g_bb[k])
+                              lw_over_sw_broadband=-LW_PER_TAU[k] / g_bb[k],
+                              lw_form=LW_FORM, sw_per_tau_spectral=g_sp[k],
+                              lw_per_tau_local=LW_PER_TAU_LOCAL[k],
+                              net_per_tau_spectral_local=g_sp[k] + LW_PER_TAU_LOCAL[k],
+                              net_per_tg_spectral_local=(g_sp[k] + LW_PER_TAU_LOCAL[k]) * tau_tg[k],
+                              lw_over_sw_spectral_local=-LW_PER_TAU_LOCAL[k] / g_sp[k],
+                              net_adopted_over_local=(g_sp[k] + LW_PER_TAU[k]) / (g_sp[k] + LW_PER_TAU_LOCAL[k]))
         print(f"  {k}: SW/tau {g_sp[k]:7.2f} ({g_bb[k]:7.2f});  "
               f"SW/Tg {g_sp[k] * tau_tg[k]:7.3f} "
               f"({g_bb[k] * tau_tg[k]:7.3f})  [k_m tau/Tg = "

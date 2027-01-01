@@ -1,0 +1,16 @@
+{
+ "note": "Comparison of the instantaneous longwave terms of the full-column factor (lw_full_column.json, silica, global mean, all-sky) with an independent discrete-ordinate calculation by a coauthor (libRadtran/DISORT, 16 streams, clouds calibrated on the observed window flux; Appendix C of the paper). Only the ratios that the paper and scripts/paper2_error_budget.py use are shipped; the discrete-ordinate runs themselves are not part of this repository (data/PROVENANCE.md, Sect. 3).",
+ "calibrated_at_airs_window": {
+  "top_difference_over_net_full": 0.049225747748299686,
+  "global": {
+   "all_sky": {
+    "top": {
+     "ours_over_disort": 1.072158035246273
+    },
+    "heating": {
+     "ours_over_disort": 1.1052820670853265
+    }
+   }
+  }
+ }
+}
