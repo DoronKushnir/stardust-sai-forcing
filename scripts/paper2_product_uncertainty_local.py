@@ -40,6 +40,12 @@ the truth of each state, AND the absolute error in W m-2 per unit optical depth 
 the totals of the two products (albedo climatology alone with the interannual albedo term of that latitude; concurrent
 radiometry).  Reported over the domain: the distribution over cells.
 
+State prior (--prior).  wide (default): the 63 states and the full reference family, as above.  coagulation (round 71): every
+material is assumed to lie on its coagulation sequence.  The simulated states are the 36 coagulation states (12 stages at
+each of the widths 1.31, 1.45, 1.60) and the reference family is restricted to the median radii of the sequence and the
+widths 1.31-1.60 (the same restriction as the 'narrow_prior' family of paper2_monitoring_target.py).  The composition is
+known from Part 1, so the two colours only place the layer along the sequence.  Written to product_uncertainty_local_coag.json.
+
 Outputs: outputs/paper2/product_uncertainty_local.json (spectral form, fresh e: the record of Table D1);
          product_uncertainty_local_proxy_replay.json (--lw-form proxy; the archived record of the proxy form is
          product_uncertainty_local_proxy.json and is not overwritten); product_uncertainty_local_e_state.json (--truth-e state)
@@ -135,6 +141,10 @@ def main(args) -> None:
     SPECTRAL = args.lw_form == "spectral"; E_STATE = SPECTRAL and args.truth_e == "state"
     assert SPECTRAL or args.truth_e == "fresh", "--truth-e state needs --lw-form spectral"
     out_name = ("product_uncertainty_local_e_state.json" if E_STATE else "product_uncertainty_local.json") if SPECTRAL else "product_uncertainty_local_proxy_replay.json"
+    COAG = args.prior == "coagulation"
+    if COAG:
+        assert SPECTRAL and not E_STATE, "--prior coagulation is defined for the adopted spectral form with the fresh e"
+        out_name = "product_uncertainty_local_coag.json"
     P = np.load(PTS); lat = P["lat"]; wl = np.cos(np.deg2rad(lat))
     bsel = [(lat >= lo) & (lat < hi) for lo, hi in BANDS]
     bmean = lambda y: np.array([np.sum(y[..., b] * wl[b], axis=-1) / wl[b].sum() for b in bsel])       # (band, ...) from (..., lat)
@@ -201,6 +211,9 @@ def main(args) -> None:
             r_t = np.array([lw.lw_abs_ratio(m, [(p["rmed_nm"], p["sigma"], 1.0)], lam) for p in pts])
             r_f = np.array([lw.lw_abs_ratio(m, [(a, b, 1.0)], lam) for a, b in zip(fam["rmed"], fam["sigma"])])
         S_fam = np.stack([fam["s"][c] for c in CH[1:]], axis=1)
+        rm_c = np.array([pts[i]["rmed_nm"] for i in coag_i])
+        fmask = ((fam["rmed"] >= rm_c.min() - 1e-6) & (fam["rmed"] <= rm_c.max() + 1e-6) & (fam["sigma"] >= ea.NOMINAL_SIGMA - 0.03)) if COAG else np.ones(len(fam["rmed"]), bool)
+        st_i = coag_i if COAG else list(range(len(pts)))                                                    # the simulated states
         ka = np.array([p["k_ext_channels"]["448"] for p in pts])
         a_true = np.stack([np.array([p["k_ext_channels"][f"{c:.0f}"] for p in pts]) / ka for c in CH], axis=1)
         tau_tg = A4["tau449_per_tg"][m]; dtau_b = A4["dtau449_per_sounding"][m]; dep = blockA.DEPLOYMENT_TG[m]
@@ -208,13 +221,14 @@ def main(args) -> None:
         def est_all(q, s_obs, Cinv):
             d = S_fam[None, :, :] - s_obs[:, None, :]
             chi2 = np.einsum("nij,jk,nik->ni", d, Cinv, d)
+            chi2 = np.where(fmask[None, :], chi2, np.inf)
             w = np.exp(-0.5 * (chi2 - chi2.min(axis=1, keepdims=True))); w /= w.sum(axis=1, keepdims=True)
             return w @ q
 
         def run(t_sw, t_net, f_sw, f_net, errs, sb, noise=1.0):
             C = mb._cov(CH, errs); Cinv = np.linalg.inv(C); sig = np.array([errs[c] for c in CH])
             E = {k: [] for k in ("sw", "net", "sw_abs", "net_abs")}
-            for i in range(len(pts)):
+            for i in st_i:
                 n_d = args.n_mc if noise else 1
                 eps = rng.normal(size=(n_d, 3)) * sig[None, :] * noise; db = rng.normal(size=n_d) * sb * noise
                 a_obs = np.clip(a_true[i][None, :] * (1 + eps) + db[:, None] * s_b[None, :], 1e-6, None)
@@ -242,8 +256,8 @@ def main(args) -> None:
                 t_net = t_sw + t_lw; f_net = f_sw + f_lw
                 c = dict(n_soundings=N, K_sw_nominal=float(t_sw[i_nom]), K_lw_nominal=float(t_lw[i_nom]), K_net_nominal=float(t_net[i_nom]),
                          sw_over_net_nominal=float(abs(t_sw[i_nom]) / abs(t_net[i_nom])),
-                         lw_over_sw_states=[float(np.min(-t_lw / t_sw)), float(np.max(-t_lw / t_sw))],
-                         n_states_net_warming=int(np.sum(t_net >= 0)), min_abs_net_over_sw=float(np.min(np.abs(t_net) / np.abs(t_sw))),
+                         lw_over_sw_states=[float(np.min((-t_lw / t_sw)[st_i])), float(np.max((-t_lw / t_sw)[st_i]))],
+                         n_states_net_warming=int(np.sum(t_net[st_i] >= 0)), min_abs_net_over_sw=float(np.min((np.abs(t_net) / np.abs(t_sw))[st_i])),
                          net_per_tg_nominal_W_m2=float(t_net[i_nom] * tau_tg),
                          scene_part_interpolation_residual_pct=dict(max_abs=float(np.max(np.abs(res_itp)) * 100), rms=float(np.sqrt(np.mean(res_itp ** 2)) * 100)),
                          interannual_albedo_pct_of_sw=float(ia_band[ib]))
@@ -317,6 +331,8 @@ def main(args) -> None:
     R["config"]["lw_form"] = args.lw_form
     R["config"]["lw_truth_e"] = ("state (ref6_e_states.json); estimator fresh" if E_STATE else "fresh (lw_full_column.json), both sides") if SPECTRAL else "not used (annual adopted factor)"
     R["config"]["seed"] = 51
+    R["config"]["state_prior"] = ("coagulation: the 36 coagulation states; reference family restricted to the median radii of the sequence and the widths 1.31-1.60"
+                                  if COAG else "wide: the 63 states (36 coagulation, 27 envelope) and the full reference family")
     R["config"]["lw_form_rule"] = ("spectral: L = I - e H on the monthly scene of the band, terms of ref6_lw_monthly_terms.npz; "
                                    "proxy: adopted annual zonal factor times the ratio of absorption-weighted outgoing spectra (archived record "
                                    "product_uncertainty_local_proxy.json)")
@@ -331,6 +347,7 @@ if __name__ == "__main__":
     ap.add_argument("--n-mc", type=int, default=200)
     ap.add_argument("--lw-form", choices=("spectral", "proxy"), default="spectral", help="longwave of truth and estimator (default: the explicit spectral monthly form)")
     ap.add_argument("--truth-e", choices=("fresh", "state"), default="fresh", help="spectral form: e of the simulated truth (the estimator always uses the fresh value)")
+    ap.add_argument("--prior", choices=("wide", "coagulation"), default="wide", help="assumed particle states and reference family")
     args = ap.parse_args()
     if args.points:
         points(args.jobs)

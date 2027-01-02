@@ -100,7 +100,7 @@ STEPS = [
     ("joins", ["scripts/paper2_tables.py"], {}, "JOIN: outputs/paper2/tables/*.tex and the manuscript-table check"),
     ("joins", ["scripts/paper2_product_uncertainty_table.py"], {}, "JOIN: outputs/paper2/tables/product_uncertainty.tex"),
     ("joins", ["scripts/paper2_product_uncertainty_table.py", "--check"], {}, "the manuscript copy of the product-uncertainty table against the record"),
-    ("joins", ["scripts/paper2_monitoring_target_table.py"], {}, "JOIN: outputs/paper2/tables/monitoring_target.tex from monitoring_target.json"),
+    ("joins", ["scripts/paper2_monitoring_target_table.py"], {}, "JOIN: outputs/paper2/tables/monitoring_target.tex from monitoring_target_coag.json"),
     ("joins", ["scripts/paper2_monitoring_target_table.py", "--check"], {}, "the manuscript copy of the monitoring-target table against the record"),
 ]
 ORDER = {"joins": 0, "particle": 1, "full": 2}

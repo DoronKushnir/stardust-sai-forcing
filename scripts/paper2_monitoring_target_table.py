@@ -1,4 +1,4 @@
-"""paper2_monitoring_target_table.py -- the table of the monitoring-target study (monitoring_target.json, summary_table).
+"""paper2_monitoring_target_table.py -- the table of the monitoring-target study (monitoring_target_coag.json, summary_table).
 
 Writes outputs/paper2/tables/monitoring_target.tex (--check compares manuscript_tables/monitoring_target.tex with it): for each material and
 each burden rung (the uniform burden that gives a global instantaneous forcing of 0.03, 0.1, 0.3 and 1 W m-2) the total
@@ -12,7 +12,9 @@ import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REC = ROOT / "outputs" / "paper2" / "monitoring_target.json"
+# the table is the adopted case, every material on its coagulation sequence (paper2_monitoring_target.py --prior
+# coagulation); the record of the wide ensemble (monitoring_target.json) is quoted in the text as the case without it.
+REC = ROOT / "outputs" / "paper2" / "monitoring_target_coag.json"
 OUTS = [ROOT / "outputs" / "paper2" / "tables" / "monitoring_target.tex"]
 MAN = ROOT / "manuscript_tables" / "monitoring_target.tex"      # the manuscript copy (compared by --check)
 RUNGS = [("irf_0p03", "0.03"), ("irf_0p1", "0.1"), ("irf_0p3", "0.3"), ("irf_1", "1")]
@@ -35,7 +37,7 @@ def body() -> str:
 
 
 HEAD = r"""\begin{table*}[t]
-\caption{The error of the locally averaged monthly instantaneous forcing against the monitoring target of \citet{Waxman2026}. Each row is a uniform burden that gives the stated instantaneous forcing in the global mean. The entries are the total root-mean-square error in per cent of the nominal instantaneous forcing of the cell, over the assumed particle states and the measurement noise, in January, April, July, and October between $60^\circ$S and $60^\circ$N. The bands are the $46$ sampled $10^\circ$ band-months. The boxes are $1546$ box-months of $\approx1000$~km along the band, with the retrieval of the band and the scene of the box. The last column of each group counts the cells within $10\,\%$, as a number of the $46$ bands or as a percentage of the boxes. The rows at $1~\mathrm{W\,m^{-2}}$ use the thin-layer conversion.}
+\caption{The error of the locally averaged monthly instantaneous forcing against the monitoring target of \citet{Waxman2026}. Each row is a uniform burden that gives the stated instantaneous forcing in the global mean. The entries are the total root-mean-square error in per cent of the nominal instantaneous forcing of the cell, over the particle states of the coagulation sequence of each material and the measurement noise, in January, April, July, and October between $60^\circ$S and $60^\circ$N. The bands are the $46$ sampled $10^\circ$ band-months. The boxes are $1546$ box-months of $\approx1000$~km along the band, with the retrieval of the band and the scene of the box. The last column of each group counts the cells within $10\,\%$, as a number of the $46$ bands or as a percentage of the boxes. The rows at $1~\mathrm{W\,m^{-2}}$ use the thin-layer conversion.}
 \label{tab:monitoring_target}
 \centering
 \begin{tabular}{llr rrrr rrr rr}

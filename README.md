@@ -186,6 +186,14 @@ code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
 
+Round 71 of the paper (2 January 2027). The monitoring-target study adopts one assumption on the particle states: every
+material lies on its coagulation family (36 states; reference family limited to the radii of the sequence and widths
+1.31 to 1.60). `scripts/paper2_monitoring_target.py --prior coagulation` writes `monitoring_target_coag.json`, which is now
+the source of the monitoring-target table. `monitoring_target.json` is the case without the assumption.
+`scripts/paper2_product_uncertainty_local.py --prior coagulation` writes `product_uncertainty_local_coag.json`; the
+product-uncertainty table is unchanged and uses the wide set of states. Both new records are seeded copies of the working
+repository, as the other records of this study.
+
 Rounds 69 and 70 of the paper (1 to 2 January 2027, the revision after the sixth internal referee report).
 
 **The Part-1 record is pinned.** `scripts/paper2_part1_record.py` reads the bundled adopted record

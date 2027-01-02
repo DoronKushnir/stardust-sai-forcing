@@ -82,6 +82,13 @@ VARIANTS = {
     "no_zonal_uniformity": "as 'full' with the soundings expected inside ONE 1000-km box-month, N -> N / n_box (channel and partition errors and kernel)",
 }
 SUBSETS = ["all", "coagulation", "envelope", "coagulation_N_le_2", "coagulation_injected_width", "injected_state"]
+# --prior coagulation (round 71): every material is assumed to lie on its coagulation sequence.  The simulated states are the
+# 36 coagulation states (12 coagulation stages at each of the widths 1.31, 1.45, 1.60) and the reference family of EVERY
+# variant is restricted to the median radii of the sequence and the widths 1.31-1.60 (the 'narrow_prior' family).  The
+# composition is known from Part 1, so the two colours only place the layer along the sequence.  Written to its own record
+# (monitoring_target_coag.json); the default (--prior wide) is the record of round 70 and is unchanged.
+PRIOR = "wide"
+SFX = lambda: "_coag" if PRIOR == "coagulation" else ""
 
 
 def orbit_counts() -> np.ndarray:
@@ -179,6 +186,9 @@ def run_material(m: str) -> None:
            "injected_state": np.arange(len(pts)) == i_nom}
     narrow = (fam["rmed"] >= rmed_st[is_coag].min() - 1e-6) & (fam["rmed"] <= rmed_st[is_coag].max() + 1e-6) & (fam["sigma"] >= ea.NOMINAL_SIGMA - 0.03)
     sig1 = np.array([ERRS[c] for c in CH])
+    COAG = PRIOR == "coagulation"
+    PM = narrow if COAG else None; PS = is_coag if COAG else None
+    subsets = [sn for sn in SUBSETS if not (COAG and sn == "envelope")]
 
     def retrieve(ze, zb, N, sb, eps_on=1.0, part_on=1.0, kernel_partition=False, fam_mask=None):
         """Posterior weights (state, draw, member) and amplitude (state, draw) of the published estimator."""
@@ -195,6 +205,8 @@ def run_material(m: str) -> None:
         else:
             Ci = np.linalg.inv(Cm)
             chi2 = Ci[0, 0] * d0 ** 2 + 2 * Ci[0, 1] * d0 * d1 + Ci[1, 1] * d1 ** 2
+        if fam_mask is None:
+            fam_mask = PM
         if fam_mask is not None:
             chi2 = np.where(fam_mask[None, None, :], chi2, np.inf)
         w = np.exp(-0.5 * (chi2 - chi2.min(axis=2, keepdims=True))); w /= w.sum(axis=2, keepdims=True)
@@ -202,6 +214,8 @@ def run_material(m: str) -> None:
 
     def cellstats(mu, q, den, sel=None):
         """mu, q: per-state mean and mean square of the absolute error (state, ...); statistics in per cent of den."""
+        if PS is not None:
+            sel = PS if sel is None else (sel & PS)
         if sel is not None:
             mu, q = mu[sel], q[sel]
         bias = mu.mean(axis=0); rms2 = q.mean(axis=0); var = np.clip(rms2 - bias ** 2, 0.0, None)
@@ -249,7 +263,7 @@ def run_material(m: str) -> None:
                                                     + (SIGMA_F_LW_W_M2 / olr_b * SC["Iup_box"][im, km, ib, :nb]) ** 2))
             c = dict(n_soundings=N, n_boxes=nb, soundings_expected_per_box=N / nb, probability_box_without_sounding=float(np.exp(-N / nb)),
                      K_sw_nominal=float(t_sw[i_nom]), K_I_nominal=float(t_I[i_nom]), K_irf_nominal=float(t_sw[i_nom] + t_I[i_nom]),
-                     sw_over_irf_nominal=float(sw_nom / den_band), n_states_net_warming=int(np.sum(t_sw + t_I >= 0)),
+                     sw_over_irf_nominal=float(sw_nom / den_band), n_states_net_warming=int(np.sum((t_sw + t_I >= 0) if PS is None else (t_sw + t_I >= 0)[PS])),
                      scene_terms_pct_of_irf={k: float(v / den_band * 100) for k, v in sc_band.items()},
                      scene_term_components_pct_of_irf=dict(
                          albedo_global=float(alb_glob / 100 * sw_nom / den_band * 100), interannual_albedo_record=float(ia_band[ib] / 100 * sw_nom / den_band * 100),
@@ -300,17 +314,19 @@ def run_material(m: str) -> None:
                 # subsets of the assumed particle states (the estimator is unchanged)
                 mu, ms = e.mean(axis=1), (e ** 2).mean(axis=1)
                 q["full"]["by_state_subset"] = {}
-                for sn in SUBSETS:
+                for sn in subsets:
                     st = cellstats(mu, ms, den_band, sub[sn])
                     q["full"]["by_state_subset"][sn] = fl(st) | {rec: fl(with_scene(st, sc_band[rec], den_band)) for rec in ("climatology_published", "radiometry_published")}
                 # shortwave and longwave parts of the error, and the amplitude alone (state known)
-                es, el = E[..., 0], E[..., 1]; ea_ = (amp - 1) * (t_sw + t_I)[:, None]
+                es, el = E[..., 0], E[..., 1]; ea_ = (amp - 1) * (t_sw + t_I)[:, None]; amp_d = amp
+                if PS is not None:
+                    es, el, ea_, amp_d = es[PS], el[PS], ea_[PS], amp[PS]
                 q["full"]["decomposition"] = dict(
                     sw_error_rms_pct_of_irf=float(np.sqrt(np.mean(es ** 2)) / den_band * 100), lw_error_rms_pct_of_irf=float(np.sqrt(np.mean(el ** 2)) / den_band * 100),
                     sw_error_rms_pct_of_sw=float(np.sqrt(np.mean(es ** 2)) / sw_nom * 100), sw_error_bias_pct_of_sw=float(np.mean(es) / sw_nom * 100),
                     correlation_sw_lw_errors=float(np.corrcoef(es.ravel(), el.ravel())[0, 1]),
                     amplitude_alone_rms_pct_of_irf=float(np.sqrt(np.mean(ea_ ** 2)) / den_band * 100),
-                    amplitude_sigma_pct=float((amp - 1).std() * 100))
+                    amplitude_sigma_pct=float((amp_d - 1).std() * 100))
                 st_b, tot_b = box_record(E)
                 box_arrays[f"{rn}|bias"][im, ib, :nb] = st_b["bias"]; box_arrays[f"{rn}|std"][im, ib, :nb] = st_b["std"]
                 for rec, t in tot_b.items():
@@ -332,9 +348,10 @@ def run_material(m: str) -> None:
             cells[f"{bn} {mn}"] = c
         print(f"{m} band {bn} done", flush=True)
 
-    rec = dict(burden=BUR, n_family_members_narrow_prior=int(narrow.sum()), n_states_by_subset={k: int(v.sum()) for k, v in sub.items()}, cells=cells)
-    json.dump(rec, open(OUT / f"monitoring_target_part_{m}.json", "w"), default=float)
-    np.savez_compressed(OUT / f"monitoring_target_part_{m}.npz", **box_arrays)
+    rec = dict(burden=BUR, n_family_members_narrow_prior=int(narrow.sum()), n_states_by_subset={k: int((v & is_coag).sum() if COAG else v.sum()) for k, v in sub.items() if k in subsets},
+               prior=PRIOR, cells=cells)
+    json.dump(rec, open(OUT / f"monitoring_target{SFX()}_part_{m}.json", "w"), default=float)
+    np.savez_compressed(OUT / f"monitoring_target{SFX()}_part_{m}.npz", **box_arrays)
     print("wrote part", m)
 
 
@@ -366,10 +383,14 @@ def merge() -> None:
                                          expected_fraction_of_box_months_without_sounding=float(np.sum(np.exp(-per_box) * nbx[:, None]) / (nbx.sum() * 12))),
         expected_fraction_of_box_months_without_sounding_four_months=float(np.sum(np.exp(-per_box[:, MONTHS]) * nbx[:, None]) / (nbx.sum() * 4)))
     boxes_out = {}
-    REF = C.J("ref6_lw_monthly_seed51.json") if (OUT / "ref6_lw_monthly_seed51.json").exists() else None
+    REF = C.J("ref6_lw_monthly_seed51.json") if (OUT / "ref6_lw_monthly_seed51.json").exists() and PRIOR == "wide" else None
+    subsets = [sn for sn in SUBSETS if not (PRIOR == "coagulation" and sn == "envelope")]
+    R["state_subsets"] = subsets
+    R["prior"] = dict(name=PRIOR, rule="wide: the 63 states (36 coagulation, 27 envelope) and the full reference family; coagulation: the 36 coagulation "
+                                       "states and, in every variant, the reference family restricted to the median radii of the sequence and the widths 1.31-1.60")
     table = []
     for m in MATS:
-        part = json.load(open(OUT / f"monitoring_target_part_{m}.json")); BA = np.load(OUT / f"monitoring_target_part_{m}.npz")
+        part = json.load(open(OUT / f"monitoring_target{SFX()}_part_{m}.json")); BA = np.load(OUT / f"monitoring_target{SFX()}_part_{m}.npz")
         cells = part["cells"]; live = {k: c for k, c in cells.items() if not c.get("no_product")}
         live_mask = np.array([[not cells[f"{bn} {mn}"].get("no_product", False) for bn in BAND_NAMES] for mn in MONTH_NAMES])   # (month, band)
         for k in BA.files:
@@ -416,7 +437,7 @@ def merge() -> None:
                 sn: {rec: pct([c["rungs"][rn]["full"]["by_state_subset"][sn][rec]["rms_total"] for c in live.values()]) for rec in ("climatology_published", "radiometry_published")}
                     | dict(rms=pct([c["rungs"][rn]["full"]["by_state_subset"][sn]["rms"] for c in live.values()]),
                            bias_signed_median=float(np.median([c["rungs"][rn]["full"]["by_state_subset"][sn]["bias"] for c in live.values()])))
-                for sn in SUBSETS}
+                for sn in subsets}
             zr["full"]["decomposition_median_over_cells"] = {k: float(np.median([c["rungs"][rn]["full"]["decomposition"][k] for c in live.values()]))
                                                              for k in next(iter(live.values()))["rungs"][rn]["full"]["decomposition"]}
             zr["partition_amplitude_sigma_pct"] = pct([c["rungs"][rn]["partition_amplitude_sigma_pct"] for c in live.values()])
@@ -493,9 +514,9 @@ def merge() -> None:
                                    "(zonal: band-months; box: box-months) and the number within 10 %", rows=table)
     R["terms_outside_the_experiment"] = outside(R)
     R["config"] = __import__("paper2_config").record_meta()
-    json.dump(R, open(OUT / "monitoring_target.json", "w"), indent=1, default=float)
-    np.savez_compressed(OUT / "monitoring_target_boxes.npz", n_box=nbx, **boxes_out)
-    print("wrote", OUT / "monitoring_target.json")
+    json.dump(R, open(OUT / f"monitoring_target{SFX()}.json", "w"), indent=1, default=float)
+    np.savez_compressed(OUT / f"monitoring_target{SFX()}_boxes.npz", n_box=nbx, **boxes_out)
+    print("wrote", OUT / f"monitoring_target{SFX()}.json")
     f = lambda d: f"{d['median']:5.1f}/{d['p90']:5.1f}/{d['max']:6.1f} {d['n_within_10pct']:4d}/{d['n']:<4d}"
     for m in MATS:
         rp = R["materials"][m].get("reproduction_of_ref6_lw_monthly_seed51")
@@ -585,7 +606,8 @@ def outside(R) -> dict:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--material", choices=MATS); ap.add_argument("--merge", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--prior", choices=("wide", "coagulation"), default="wide", help="assumed particle states and reference family (see PRIOR)")
+    a = ap.parse_args(); PRIOR = a.prior
     if a.material:
         run_material(a.material)
     if a.merge:
