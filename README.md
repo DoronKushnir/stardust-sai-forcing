@@ -207,11 +207,18 @@ has a sounding (`soundings.per_band_month_four_months` in the JSON record). Rege
 coagulation` for the four materials, then `python scripts/paper2_monitoring_target.py --merge --prior coagulation`.
 The box records are seeded copies and are not steps of the driver.
 
-**A model input of the shortwave scene is not shipped.** The seasonal zonal-mean water-vapor columns of the shortwave scene
-(`gas_absorption.H2OClimatology`) are read from four files of the reference states of the two-dimensional model, which
-belong to the model group. A run of `analyze_srf_lw.py` or of any step that builds the annual shortwave scene stops without
-them. The records computed with them are shipped. Their release, or a substitute from a public reanalysis with a stated
-difference, is open.
+**The humidity input of the shortwave scene is shipped (round 74).** The seasonal zonal-mean water vapor of the shortwave
+scene is that of the four seasonal reference states of the two-dimensional model, an ERA5-based climatology.
+`CSVFiles/h2o_seasonal_reference_states.npz` holds the only fields that are read: the latitude grid (90), the pressure
+bounds (51, hPa) and the specific humidity (kg/kg) per season. `gas_absorption.H2OClimatology` reads it, and
+`tests/test_h2o_climatology.py` checks the water columns against the values obtained from the original model files. The
+scene steps of the full tier were not rerun here with it; the reader returns identical columns.
+
+**The discrete-ordinate runs are shipped (round 74).** `data/disort/` holds the set-up of the runs (`README.txt`: solver,
+streams, spectral range, columns, layer, cloud sub-columns and the seven cloud cases, definitions) and their results per
+latitude band and per latitude with the no-aerosol fluxes, the window parts and the layer temperatures. They are a
+coauthor's calculations with libRadtran. `scripts/paper2_disort_compare.py` is now a step of the default tier and
+regenerates `disort_compare.json` in full.
 
 **Fig. 4.** `records/reference/figures/srf_lw.png` is the figure of the manuscript.
 

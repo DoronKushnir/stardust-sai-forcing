@@ -96,6 +96,7 @@ STEPS = [
     ("joins", ["scripts/paper2_pinatubo_export_range.py"], {}, "JOIN: pinatubo_export_range.json"),
     ("joins", ["scripts/paper2_heating_temperature_scale.py"], {}, "JOIN: heating_temperature_scale.json: the temperature scale of the heating under the damping times fitted to Pinatubo"),
     ("joins", ["scripts/paper2_validation_domain.py"], {}, "JOIN: validation_domain.json and tables/validation_domain.tex"),
+    ("joins", ["scripts/paper2_disort_compare.py"], {}, "JOIN: disort_compare.json: the instantaneous longwave terms against the discrete-ordinate runs of data/disort/"),
     ("joins", ["scripts/paper2_error_budget.py"], {}, "JOIN: error_budget.json"),
     ("joins", ["scripts/paper2_tables.py"], {}, "JOIN: outputs/paper2/tables/*.tex and the manuscript-table check"),
     ("joins", ["scripts/paper2_product_uncertainty_table.py"], {}, "JOIN: outputs/paper2/tables/product_uncertainty.tex"),

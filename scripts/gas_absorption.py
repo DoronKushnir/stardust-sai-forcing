@@ -130,15 +130,25 @@ if __name__ == "__main__":
 # Models/transport_paper/ref/n_rrtmg_test), mapped to months
 # ---------------------------------------------------------------------------
 REF_TPL = _PARENT / "Models" / "transport_paper" / "ref" / "n_rrtmg_test" / "model_ref_era5ref_minimal_notransp_{s}_n_rrtmg20.nc"
+H2O_REDUCED = _PARENT / "CSVFiles" / "h2o_seasonal_reference_states.npz"
 SEASON_OF_MONTH = {12: "DJF", 1: "DJF", 2: "DJF", 3: "MAM", 4: "MAM", 5: "MAM", 6: "JJA", 7: "JJA", 8: "JJA", 9: "SON", 10: "SON", 11: "SON"}
 
 
 class H2OClimatology:
     """water-vapour columns [g cm-2] per latitude and month, full and above a pressure."""
 
-    def __init__(self, tpl: Path = REF_TPL):
-        import netCDF4 as nc
+    def __init__(self, tpl: Path = REF_TPL, reduced: Path = None):
+        # round 74 (referee report 7, comment 5): the reduced archive CSVFiles/h2o_seasonal_reference_states.npz holds the
+        # only fields that are read here (latitude, pressure bounds and specific humidity of the four seasonal reference
+        # states) and is used when present, so that the shortwave scene does not need the model files.
+        reduced = H2O_REDUCED if reduced is None else reduced
         self.q = {}; self.lat = None; self.lo = None; self.hi = None
+        if Path(reduced).exists():
+            z = np.load(reduced); lev_b = z["lev_bounds_hPa"] * 100.0
+            self.q = {s: z[f"q_{s}"] for s in ("DJF", "MAM", "JJA", "SON")}
+            self.lat = z["lat"]; self.lo = np.minimum(lev_b[:-1], lev_b[1:]); self.hi = np.maximum(lev_b[:-1], lev_b[1:])
+            return
+        import netCDF4 as nc
         for s in ("DJF", "MAM", "JJA", "SON"):
             d = nc.Dataset(str(tpl).format(s=s))
             lat = d.variables["lat"][:].filled(np.nan); lev_b = d.variables["lev_bounds"][:].filled(np.nan) * 100.0

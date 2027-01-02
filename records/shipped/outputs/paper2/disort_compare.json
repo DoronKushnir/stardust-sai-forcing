@@ -1,16 +1,464 @@
 {
- "note": "Comparison of the instantaneous longwave terms of the full-column factor (lw_full_column.json, silica, global mean, all-sky) with an independent discrete-ordinate calculation by a coauthor (libRadtran/DISORT, 16 streams, clouds calibrated on the observed window flux; Appendix C of the paper). Only the ratios that the paper and scripts/paper2_error_budget.py use are shipped; the discrete-ordinate runs themselves are not part of this repository (data/PROVENANCE.md, Sect. 3).",
- "calibrated_at_airs_window": {
-  "top_difference_over_net_full": 0.049225747748299686,
+ "units": "mW m^-2 per Tg, silica",
+ "bands": {
   "global": {
-   "all_sky": {
+   "ours_all_sky": {
+    "top": 98.13860390099882,
+    "particle_heating": 69.47641911386013,
+    "below": 37.1593867466891,
+    "heating": 60.9792171543097
+   },
+   "disort_all_sky_bracket": {
+    "top": [
+     89.41,
+     91.91
+    ],
+    "below": [
+     36.22,
+     36.5
+    ],
+    "heating": [
+     53.19,
+     55.42
+    ],
+    "window": [
+     80.93,
+     82.33
+    ],
+    "olr": [
+     232.51,
+     235.3
+    ]
+   },
+   "disort_clear": {
+    "top": 117.54,
+    "below": 38.19,
+    "heating": 79.36,
+    "window": 97.77
+   },
+   "ours_over_disort": {
+    "top": [
+     1.0976244704283504,
+     1.0677685115982898
+    ],
+    "below": [
+     1.0259355810792132,
+     1.0180653903202495
+    ],
+    "heating": [
+     1.1464413828597424,
+     1.1003106668045777
+    ]
+   }
+  },
+  "0-20": {
+   "ours_all_sky": {
+    "top": 120.53708749680408,
+    "particle_heating": 100.30829976324233,
+    "below": 31.30713314006935,
+    "heating": 89.22995435673472
+   },
+   "disort_all_sky_bracket": {
+    "top": [
+     103.05,
+     111.12
+    ],
+    "below": [
+     29.51,
+     30.36
+    ],
+    "heating": [
+     73.54,
+     80.76
+    ],
+    "window": [
+     87.97,
+     92.67
+    ],
+    "olr": [
+     240.59,
+     248.83
+    ]
+   },
+   "disort_clear": {
+    "top": 141.06,
+    "below": 32.87,
+    "heating": 108.19,
+    "window": 111.03
+   },
+   "ours_over_disort": {
+    "top": [
+     1.169695172215469,
+     1.0847470077106198
+    ],
+    "below": [
+     1.0608991236892358,
+     1.0311967437440497
+    ],
+    "heating": [
+     1.2133526564690607,
+     1.1048780876267301
+    ]
+   }
+  },
+  "20-40": {
+   "ours_all_sky": {
+    "top": 113.92516388403621,
+    "particle_heating": 87.65546771560483,
+    "below": 36.18761893958728,
+    "heating": 77.73754494444893
+   },
+   "disort_all_sky_bracket": {
+    "top": [
+     105.34,
+     106.8
+    ],
+    "below": [
+     36.06,
+     36.19
+    ],
+    "heating": [
+     69.28,
+     70.61
+    ],
+    "window": [
+     90.46,
+     91.26
+    ],
+    "olr": [
+     249.18,
+     250.92
+    ]
+   },
+   "disort_clear": {
+    "top": 130.68,
+    "below": 37.45,
+    "heating": 93.22,
+    "window": 106.02
+   },
+   "ours_over_disort": {
+    "top": [
+     1.0814995622179249,
+     1.0667150176407885
+    ],
+    "below": [
+     1.0035390720906068,
+     0.9999342066755259
+    ],
+    "heating": [
+     1.122077727258212,
+     1.1009424294639418
+    ]
+   }
+  },
+  "40-60": {
+   "ours_all_sky": {
+    "top": 72.46769076467831,
+    "particle_heating": 34.10741815547053,
+    "below": 44.1196392635914,
+    "heating": 28.348051501086914
+   },
+   "disort_all_sky_bracket": {
+    "top": [
+     60.13,
+     57.73
+    ],
+    "below": [
+     43.56,
+     43.46
+    ],
+    "heating": [
+     16.57,
+     14.28
+    ],
+    "window": [
+     65.68,
+     64.16
+    ],
+    "olr": [
+     209.41,
+     207.68
+    ]
+   },
+   "disort_clear": {
+    "top": 87.8,
+    "below": 45.11,
+    "heating": 42.69,
+    "window": 82.2
+   },
+   "ours_over_disort": {
+    "top": [
+     1.2051836149123283,
+     1.255286519395086
+    ],
+    "below": [
+     1.012847549669224,
+     1.0151780778553015
+    ],
+    "heating": [
+     1.710805763493477,
+     1.9851576681433414
+    ]
+   }
+  },
+  "60-90": {
+   "ours_all_sky": {
+    "top": 48.29260036021426,
+    "particle_heating": 8.889613082051396,
+    "below": 42.68336936141515,
+    "heating": 5.609230998799098
+   },
+   "disort_all_sky_bracket": {
+    "top": [
+     41.75,
+     42.65
+    ],
+    "below": [
+     41.38,
+     41.47
+    ],
+    "heating": [
+     0.38,
+     1.18
+    ],
+    "window": [
+     51.95,
+     52.27
+    ],
+    "olr": [
+     185.92,
+     186.92
+    ]
+   },
+   "disort_clear": {
+    "top": 60.19,
+    "below": 43.05,
+    "heating": 17.14,
+    "window": 60.98
+   },
+   "ours_over_disort": {
+    "top": [
+     1.1567089906638146,
+     1.1323001256791152
+    ],
+    "below": [
+     1.0314975679414005,
+     1.029258966998195
+    ],
+    "heating": [
+     14.761134207366046,
+     4.753585592202626
+    ]
+   }
+  }
+ },
+ "clear_global": {
+  "ours": {
+   "top": 124.57451813648606,
+   "particle_heating": 98.32967269934294,
+   "below": 37.1593867466891,
+   "heating": 87.41513138979694
+  },
+  "disort": {
+   "top": 117.54,
+   "below": 38.19,
+   "heating": 79.36,
+   "window": 97.77
+  }
+ },
+ "calibrated_at_airs_window": {
+  "airs_window_all_sky": {
+   "0-20": 93.39713364891796,
+   "20-40": 91.99022860058221,
+   "40-60": 69.62547982524059,
+   "60-90": 52.81435241549308
+  },
+  "airs_window_clear": {
+   "0-20": 114.74012173997157,
+   "20-40": 108.70783142863289,
+   "40-60": 87.81580309399405,
+   "60-90": 60.907354528148375
+  },
+  "bands": {
+   "0-20": {
+    "n_cloud_cases": 7,
+    "disort_window_range": [
+     80.97,
+     95.72
+    ],
+    "ours_all_sky": {
+     "top": 120.53708749680408,
+     "below": 31.30713314006935,
+     "heating": 89.22995435673472
+    },
     "top": {
-     "ours_over_disort": 1.072158035246273
+     "slope": 1.6668306065346379,
+     "fit_rms": 0.775867059655838,
+     "all_sky": 112.33156960609188,
+     "clear": 147.24414447015417
+    },
+    "below": {
+     "slope": 0.09406020089418589,
+     "fit_rms": 0.4711122785576852,
+     "all_sky": 29.61007999475137,
+     "clear": 33.21897479620361
     },
     "heating": {
-     "ours_over_disort": 1.1052820670853265
+     "slope": 1.572836176070092,
+     "fit_rms": 1.0475898375761605,
+     "all_sky": 82.71888624777836,
+     "clear": 114.0254136902514
+    }
+   },
+   "20-40": {
+    "n_cloud_cases": 7,
+    "disort_window_range": [
+     88.79,
+     102.39
+    ],
+    "ours_all_sky": {
+     "top": 113.92516388403621,
+     "below": 36.18761893958728,
+     "heating": 77.73754494444893
+    },
+    "top": {
+     "slope": 1.6758124443075104,
+     "fit_rms": 0.42823494959703434,
+     "all_sky": 107.44093037331143,
+     "clear": 135.18430135630385
+    },
+    "below": {
+     "slope": 0.077703488047086,
+     "fit_rms": 0.10560904032147561,
+     "all_sky": 36.10071078712815,
+     "clear": 37.65885387728736
+    },
+    "heating": {
+     "slope": 1.597639386050747,
+     "fit_rms": 0.3761971984753671,
+     "all_sky": 71.34138937947593,
+     "clear": 97.51418535344895
+    }
+   },
+   "40-60": {
+    "n_cloud_cases": 7,
+    "disort_window_range": [
+     60.96,
+     73.28
+    ],
+    "ours_all_sky": {
+     "top": 72.46769076467831,
+     "below": 44.1196392635914,
+     "heating": 28.348051501086914
+    },
+    "top": {
+     "slope": 1.7251367103746273,
+     "fit_rms": 0.3202352874909853,
+     "all_sky": 66.89388149503762,
+     "clear": 97.48802807568454
+    },
+    "below": {
+     "slope": 0.08911185398002115,
+     "fit_rms": 0.07341463559149833,
+     "all_sky": 43.92151438219741,
+     "clear": 45.61043462529255
+    },
+    "heating": {
+     "slope": 1.6361197523022735,
+     "fit_rms": 0.2581435841323681,
+     "all_sky": 22.9754723184638,
+     "clear": 51.878126367123876
+    }
+   },
+   "60-90": {
+    "n_cloud_cases": 7,
+    "disort_window_range": [
+     49.58,
+     57.62
+    ],
+    "ours_all_sky": {
+     "top": 48.29260036021426,
+     "below": 42.68336936141515,
+     "heating": 5.609230998799098
+    },
+    "top": {
+     "slope": 2.050518882295386,
+     "fit_rms": 0.37444279923398965,
+     "all_sky": 43.784962369767484,
+     "clear": 60.04103908825499
+    },
+    "below": {
+     "slope": 0.17361573456964827,
+     "fit_rms": 0.11177649061124646,
+     "all_sky": 41.60100081695654,
+     "clear": 43.03738760304132
+    },
+    "heating": {
+     "slope": 1.8761386927142767,
+     "fit_rms": 0.26350404870912214,
+     "all_sky": 2.1872860543135744,
+     "clear": 17.003707019408687
     }
    }
+  },
+  "global": {
+   "tau448_per_tg_ours_over_disort": 1.0182373554799078,
+   "all_sky": {
+    "top": {
+     "disort": 91.53371114591008,
+     "disort_scaled_to_our_tau": 93.20304397447323,
+     "ours": 98.13860390099882,
+     "ours_over_disort": 1.072158035246273,
+     "ours_over_disort_scaled": 1.0529549220289132
+    },
+    "below": {
+     "disort": 36.36358239169637,
+     "disort_scaled_to_our_tau": 37.02675797029665,
+     "ours": 37.1593867466891,
+     "ours_over_disort": 1.0218846522441214,
+     "ours_over_disort_scaled": 1.0035819710842317
+    },
+    "heating": {
+     "disort": 55.170728785199934,
+     "disort_scaled_to_our_tau": 56.17689697814121,
+     "ours": 60.9792171543097,
+     "ours_over_disort": 1.1052820670853265,
+     "ours_over_disort_scaled": 1.0854856788910414
+    }
+   },
+   "clear": {
+    "top": {
+     "disort": 120.82648951302909,
+     "disort_scaled_to_our_tau": 123.03004515366754,
+     "ours": 124.57451813648606,
+     "ours_over_disort": 1.0310199248406766,
+     "ours_over_disort_scaled": 1.0125536244491289
+    },
+    "below": {
+     "disort": 38.63600602754213,
+     "disort_scaled_to_our_tau": 39.340624603790275,
+     "ours": 37.1593867466891,
+     "ours_over_disort": 0.9617812648698625,
+     "ours_over_disort_scaled": 0.9445550781394807
+    },
+    "heating": {
+     "disort": 82.18730607033139,
+     "disort_scaled_to_our_tau": 83.686185187072,
+     "ours": 87.41513138979694,
+     "ours_over_disort": 1.0636086710883534,
+     "ours_over_disort_scaled": 1.0445586830656608
+    }
+   }
+  },
+  "top_difference_mW_m2_per_tg": 6.604892755088741,
+  "top_difference_over_net_full": 0.049225747748299686,
+  "top_difference_scaled_over_net_full": 0.03678434108601975,
+  "values_stated_with_the_runs": {
+   "source": "stated with the runs (DISORT at the AIRS window)",
+   "top_clear": 121,
+   "heating_clear": 82,
+   "top_all_sky": 91.5,
+   "heating_all_sky": 55
   }
  }
 }
