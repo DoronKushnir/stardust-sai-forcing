@@ -186,6 +186,11 @@ code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
 
+Round 72 of the paper (2 January 2027). `scripts/paper2_offfamily_states.py` estimates the error of the conversion when the
+particles leave the coagulation family by a sulfuric-acid shell or by the loss of the largest particles below the
+tropopause (`offfamily_states.json`). It needs the AIRS spectrum and is not a step of the driver; its record is a seeded
+copy of the working repository.
+
 Round 71 of the paper (2 January 2027). The monitoring-target study adopts one assumption on the particle states: every
 material lies on its coagulation family (36 states; reference family limited to the radii of the sequence and widths
 1.31 to 1.60). `scripts/paper2_monitoring_target.py --prior coagulation` writes `monitoring_target_coag.json`, which is now
