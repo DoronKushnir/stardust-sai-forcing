@@ -11810,7 +11810,525 @@
      "+20..+30 April",
      "+20..+30 July",
      "+20..+30 October"
-    ]
+    ],
+    "state_resolved": {
+     "irf_0p03": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 46,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 11.655406345471391,
+       "p90": 14.61603382008253,
+       "max": 18.217712271271992,
+       "min": 6.602716438165283,
+       "n_within_10pct": 15,
+       "fraction_within_10pct": 0.32608695652173914
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 16.881983856462405,
+       "p90": 22.816650111300973,
+       "max": 29.307397209399603,
+       "min": 10.154044722024356,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 7.288577719517164,
+       "p90": 80.32802411865029,
+       "max": 525.3929111552757,
+       "min": 2.678145800831213,
+       "n_within_10pct": 26,
+       "fraction_within_10pct": 0.5652173913043478
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 7.280522139818792,
+       "p90": 12.447491446243127,
+       "max": 15.514474513793889,
+       "min": 2.678145800831213,
+       "n_within_10pct": 31,
+       "fraction_within_10pct": 0.6739130434782609,
+       "n_state_cell_pairs_excluded": 21,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 0.9508309944968506,
+       "p90": 1.2075042859982406,
+       "max": 3.8195963504272346,
+       "min": 0.6714392071404074,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 5.288800511715143,
+       "p90": 7.201897714255972,
+       "max": 9.757460048345115,
+       "min": 2.3357113967115244,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "worst_state_cell": {
+       "cell": "+20..+30 April",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 29.307397209399603,
+       "rms_mW_m2": 8.08224471530037,
+       "forcing_of_state_mW_m2": 1.3568927830454947,
+       "forcing_nominal_mW_m2": -27.5774906162878
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.018983748883623197,
+        0.05490725121511372
+       ],
+       "fixed_mass": [
+        0.003810661892300688,
+        0.030934229020095808
+       ],
+       "nominal": 0.030934229020095808
+      }
+     },
+     "irf_0p1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 10.291748661239016,
+       "p90": 12.755280299480663,
+       "max": 16.61012898304815,
+       "min": 6.718986801197172,
+       "n_within_10pct": 19,
+       "fraction_within_10pct": 0.41304347826086957
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 14.651975620602261,
+       "p90": 20.674454779458735,
+       "max": 26.466951959697848,
+       "min": 9.431398284185518,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 6.4750463925787285,
+       "p90": 73.77648556281719,
+       "max": 473.9107072905264,
+       "min": 2.5983553135045456,
+       "n_within_10pct": 26,
+       "fraction_within_10pct": 0.5652173913043478
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 6.431505176333668,
+       "p90": 11.027019856696285,
+       "max": 13.871043635239719,
+       "min": 2.5983553135045456,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 21,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 2.9494428146589646,
+       "p90": 3.6328828084481692,
+       "max": 6.929086920747148,
+       "min": 2.2274461868826325,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 15.357681772366565,
+       "p90": 21.782851468904166,
+       "max": 29.8067326810146,
+       "min": 7.362718741426142,
+       "n_within_10pct": 2,
+       "fraction_within_10pct": 0.043478260869565216
+      },
+      "worst_state_cell": {
+       "cell": "+20..+30 April",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 26.466951959697848,
+       "rms_mW_m2": 24.32973731034359,
+       "forcing_of_state_mW_m2": 4.522975943484983,
+       "forcing_nominal_mW_m2": -91.92496872095936
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.06327916294541068,
+        0.18302417071704577
+       ],
+       "fixed_mass": [
+        0.012702206307668962,
+        0.10311409673365272
+       ],
+       "nominal": 0.10311409673365272
+      }
+     },
+     "irf_0p3": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 42,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 10.132330008213327,
+       "p90": 12.695453452952538,
+       "max": 16.39358571736303,
+       "min": 6.798439834028834,
+       "n_within_10pct": 21,
+       "fraction_within_10pct": 0.45652173913043476
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 14.48483457228034,
+       "p90": 20.539801176592995,
+       "max": 26.122702825304195,
+       "min": 9.466718241784323,
+       "n_within_10pct": 4,
+       "fraction_within_10pct": 0.08695652173913043
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 6.394674227722054,
+       "p90": 73.17229088246735,
+       "max": 470.08840773964033,
+       "min": 2.5931052238199337,
+       "n_within_10pct": 26,
+       "fraction_within_10pct": 0.5652173913043478
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 6.333334887452889,
+       "p90": 10.859034033356552,
+       "max": 13.714466910549469,
+       "min": 2.5931052238199337,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 21,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 8.719839108959052,
+       "p90": 10.877810092920209,
+       "max": 18.7980343219586,
+       "min": 6.642333776952576,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 45.21234105883356,
+       "p90": 64.6586591757105,
+       "max": 89.2565637901874,
+       "min": 22.035747869038765,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+20..+30 April",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 26.122702825304195,
+       "rms_mW_m2": 72.03985920369013,
+       "forcing_of_state_mW_m2": 13.56892783045495,
+       "forcing_nominal_mW_m2": -275.77490616287804
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.18983748883623197,
+        0.5490725121511373
+       ],
+       "fixed_mass": [
+        0.03810661892300688,
+        0.3093422902009581
+       ],
+       "nominal": 0.3093422902009581
+      }
+     },
+     "irf_1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 42,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 10.127378363036328,
+       "p90": 12.696682712288254,
+       "max": 16.36094038804712,
+       "min": 6.797340871196258,
+       "n_within_10pct": 21,
+       "fraction_within_10pct": 0.45652173913043476
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 14.472698513255807,
+       "p90": 20.52142204654548,
+       "max": 26.053488989259677,
+       "min": 9.46195213973645,
+       "n_within_10pct": 4,
+       "fraction_within_10pct": 0.08695652173913043
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 6.386975113940901,
+       "p90": 73.1219728844495,
+       "max": 469.7298767938795,
+       "min": 2.592756363921252,
+       "n_within_10pct": 26,
+       "fraction_within_10pct": 0.5652173913043478
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 6.321884520405561,
+       "p90": 10.834666725852186,
+       "max": 13.699643963198465,
+       "min": 2.592756363921252,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 21,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 29.12495270521637,
+       "p90": 36.250296257581944,
+       "max": 62.38859924938917,
+       "min": 22.106992754763414,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 150.78074741679143,
+       "p90": 215.28106603236512,
+       "max": 298.205943618437,
+       "min": 73.43579039906233,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+20..+30 April",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 26.053488989259677,
+       "rms_mW_m2": 239.4966160409555,
+       "forcing_of_state_mW_m2": 45.22975943484983,
+       "forcing_nominal_mW_m2": -919.2496872095935
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.6327916294541066,
+        1.8302417071704575
+       ],
+       "fixed_mass": [
+        0.12702206307668962,
+        1.031140967336527
+       ],
+       "nominal": 1.031140967336527
+      }
+     },
+     "irf_3p7": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 42,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 10.12907588579929,
+       "p90": 12.688239443497459,
+       "max": 16.355928873106684,
+       "min": 6.797707184399476,
+       "n_within_10pct": 21,
+       "fraction_within_10pct": 0.45652173913043476
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 14.474688879517885,
+       "p90": 20.516334544529546,
+       "max": 26.03730540158744,
+       "min": 9.460013864053197,
+       "n_within_10pct": 4,
+       "fraction_within_10pct": 0.08695652173913043
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 6.386819091523401,
+       "p90": 73.12157745537655,
+       "max": 469.71228424111536,
+       "min": 2.592343345914675,
+       "n_within_10pct": 26,
+       "fraction_within_10pct": 0.5652173913043478
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 6.32070309162761,
+       "p90": 10.830934124696793,
+       "max": 13.699310135644504,
+       "min": 2.592343345914675,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 21,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 107.92594987468408,
+       "p90": 134.0614104048101,
+       "max": 230.93530983650007,
+       "min": 81.79219863536208,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 558.1487833922954,
+       "p90": 796.4764397116054,
+       "max": 1104.501769945317,
+       "min": 271.7058311369524,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+20..+30 April",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 26.03730540158744,
+       "rms_mW_m2": 885.5870393090271,
+       "forcing_of_state_mW_m2": 167.35010990894438,
+       "forcing_nominal_mW_m2": -3401.2238426754966
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        2.3413290289801947,
+        6.771894316530694
+       ],
+       "fixed_mass": [
+        0.46998163338375165,
+        3.8152215791451507
+       ],
+       "nominal": 3.8152215791451507
+      }
+     },
+     "at_1tg": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 10.295689697456595,
+       "p90": 12.756922661680044,
+       "max": 16.614542183500774,
+       "min": 6.717246617308922,
+       "n_within_10pct": 19,
+       "fraction_within_10pct": 0.41304347826086957
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 14.655431375006312,
+       "p90": 20.67806734612254,
+       "max": 26.473726158419463,
+       "min": 9.430588313682462,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 6.476805503326812,
+       "p90": 73.79089586430621,
+       "max": 474.0027380870526,
+       "min": 2.598550765990519,
+       "n_within_10pct": 26,
+       "fraction_within_10pct": 0.5652173913043478
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 6.433689311301106,
+       "p90": 11.030570423316124,
+       "max": 13.874623476458195,
+       "min": 2.598550765990519,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 21,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 2.920655330464735,
+       "p90": 3.597014911976735,
+       "max": 6.875838103716385,
+       "min": 2.2057218944502486,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 15.213830449826055,
+       "p90": 21.57357807829932,
+       "max": 29.516904438293135,
+       "min": 7.290729524343186,
+       "n_within_10pct": 2,
+       "fraction_within_10pct": 0.043478260869565216
+      },
+      "worst_state_cell": {
+       "cell": "+20..+30 April",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 26.473726158419463,
+       "rms_mW_m2": 24.096456472207436,
+       "forcing_of_state_mW_m2": 4.478462030548352,
+       "forcing_nominal_mW_m2": -91.02026789887307
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.06265638644046101,
+        0.18122289604691777
+       ],
+       "fixed_mass": [
+        0.012577194609011319,
+        0.10209927552259745
+       ],
+       "nominal": 0.10209927552259745
+      }
+     }
+    }
    },
    "boxes_1000km": {
     "irf_0p03": {
@@ -33035,7 +33553,525 @@
       "fraction_within_10pct": 1.0
      }
     },
-    "cells_with_a_state_of_net_warming": []
+    "cells_with_a_state_of_net_warming": [],
+    "state_resolved": {
+     "irf_0p03": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 45,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 11.9641524750469,
+       "p90": 23.317354357840173,
+       "max": 74.9024183145371,
+       "min": 6.618330168858782,
+       "n_within_10pct": 9,
+       "fraction_within_10pct": 0.1956521739130435
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 14.59201400105346,
+       "p90": 25.934384723771416,
+       "max": 81.31590766532415,
+       "min": 9.681787643908594,
+       "n_within_10pct": 1,
+       "fraction_within_10pct": 0.021739130434782608
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 5.927812879065209,
+       "p90": 11.977831807454425,
+       "max": 36.959080900491685,
+       "min": 3.1315871917551132,
+       "n_within_10pct": 40,
+       "fraction_within_10pct": 0.8695652173913043
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 5.927812879065209,
+       "p90": 11.977831807454425,
+       "max": 36.959080900491685,
+       "min": 3.1315871917551132,
+       "n_within_10pct": 40,
+       "fraction_within_10pct": 0.8695652173913043,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 2.7139085552772158,
+       "p90": 5.990979324948091,
+       "max": 21.242612558341623,
+       "min": 0.6639784068861097,
+       "n_within_10pct": 44,
+       "fraction_within_10pct": 0.9565217391304348
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 4.90159924001046,
+       "p90": 8.434568294231239,
+       "max": 28.568417426412324,
+       "min": 1.6691269187880047,
+       "n_within_10pct": 43,
+       "fraction_within_10pct": 0.9347826086956522
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.31,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 81.31590766532415,
+       "rms_mW_m2": 28.568417426412324,
+       "forcing_of_state_mW_m2": -67.77620297153773,
+       "forcing_nominal_mW_m2": -35.13263055980726
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.031676219121901446,
+        0.0585461247813947
+       ],
+       "fixed_mass": [
+        0.010682233994256135,
+        0.031676219121901446
+       ],
+       "nominal": 0.031676219121901446
+      }
+     },
+     "irf_0p1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 15,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 4.4806208615416425,
+       "p90": 7.280987776914252,
+       "max": 23.55712792104609,
+       "min": 4.042546319310274,
+       "n_within_10pct": 43,
+       "fraction_within_10pct": 0.9347826086956522
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 9.47678737171723,
+       "p90": 10.647708041134917,
+       "max": 25.953299042718193,
+       "min": 7.896930572639525,
+       "n_within_10pct": 31,
+       "fraction_within_10pct": 0.6739130434782609
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.615181432751026,
+       "p90": 3.726820356871376,
+       "max": 10.55477278476852,
+       "min": 2.2338602150724323,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.615181432751026,
+       "p90": 3.726820356871376,
+       "max": 10.55477278476852,
+       "min": 2.2338602150724323,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 3.4620625542846177,
+       "p90": 5.3623828922876875,
+       "max": 19.411669126794347,
+       "min": 1.5090508227957755,
+       "n_within_10pct": 44,
+       "fraction_within_10pct": 0.9565217391304348
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 10.640301599190217,
+       "p90": 12.321478201732749,
+       "max": 30.393588902533917,
+       "min": 4.605546345189105,
+       "n_within_10pct": 19,
+       "fraction_within_10pct": 0.41304347826086957
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.31,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 25.953299042718193,
+       "rms_mW_m2": 30.393588902533917,
+       "forcing_of_state_mW_m2": -225.92067657179248,
+       "forcing_nominal_mW_m2": -117.10876853269086
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.10558739707300482,
+        0.19515374927131568
+       ],
+       "fixed_mass": [
+        0.035607446647520455,
+        0.10558739707300482
+       ],
+       "nominal": 0.10558739707300482
+      }
+     },
+     "irf_0p3": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 2,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 4.517289399053149,
+       "p90": 5.028041488723415,
+       "max": 10.13763084599823,
+       "min": 4.265502028449892,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 8.638824545389937,
+       "p90": 9.49903293805861,
+       "max": 13.094329000780162,
+       "min": 7.444413245048125,
+       "n_within_10pct": 44,
+       "fraction_within_10pct": 0.9565217391304348
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.231052895619742,
+       "p90": 2.5203403459496254,
+       "max": 4.631003321569143,
+       "min": 2.088837953286011,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.231052895619742,
+       "p90": 2.5203403459496254,
+       "max": 4.631003321569143,
+       "min": 2.088837953286011,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 7.36734333106175,
+       "p90": 9.243434437824886,
+       "max": 23.896767106911938,
+       "min": 4.541380411327338,
+       "n_within_10pct": 42,
+       "fraction_within_10pct": 0.9130434782608695
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 28.79095213602325,
+       "p90": 32.37969383441245,
+       "max": 46.00382232129795,
+       "min": 13.64214669629221,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.31,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 13.094329000780162,
+       "rms_mW_m2": 46.00382232129795,
+       "forcing_of_state_mW_m2": -677.7620297153774,
+       "forcing_nominal_mW_m2": -351.32630559807257
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.31676219121901444,
+        0.5854612478139469
+       ],
+       "fixed_mass": [
+        0.10682233994256135,
+        0.31676219121901444
+       ],
+       "nominal": 0.31676219121901444
+      }
+     },
+     "irf_1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 1,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 4.6208119407123,
+       "p90": 4.952530997942974,
+       "max": 8.118156619391641,
+       "min": 4.3096204308177,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 8.49570153758431,
+       "p90": 9.2937547904368,
+       "max": 10.500803033802013,
+       "min": 7.460495226814041,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.181307845838191,
+       "p90": 2.396277089148127,
+       "max": 3.53457394258455,
+       "min": 2.0706230581352587,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.181307845838191,
+       "p90": 2.396277089148127,
+       "max": 3.53457394258455,
+       "min": 2.0706230581352587,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 23.71051211076915,
+       "p90": 28.745619421815128,
+       "max": 58.88681659647504,
+       "min": 14.934950344974688,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 94.3361128583351,
+       "p90": 105.23098686331929,
+       "max": 122.9736111892898,
+       "min": 45.52821409042448,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.31,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 10.500803033802013,
+       "rms_mW_m2": 122.9736111892898,
+       "forcing_of_state_mW_m2": -2259.206765717925,
+       "forcing_nominal_mW_m2": -1171.0876853269087
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        1.0558739707300484,
+        1.9515374927131572
+       ],
+       "fixed_mass": [
+        0.3560744664752046,
+        1.0558739707300484
+       ],
+       "nominal": 1.0558739707300484
+      }
+     },
+     "irf_3p7": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 1,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 4.6272796613121185,
+       "p90": 4.97466466413602,
+       "max": 8.016644417801874,
+       "min": 4.3115201999291575,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 8.4779253490231,
+       "p90": 9.26275974519374,
+       "max": 10.123897583814388,
+       "min": 7.4701610821756494,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.1803737132564365,
+       "p90": 2.3744779758358714,
+       "max": 3.419575157244105,
+       "min": 2.072935605822583,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.1803737132564365,
+       "p90": 2.3744779758358714,
+       "max": 3.419575157244105,
+       "min": 2.072935605822583,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 88.27575835048293,
+       "p90": 104.82540803868673,
+       "max": 207.05109428442046,
+       "min": 55.310364324222334,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 348.97849966697737,
+       "p90": 389.01325040730933,
+       "max": 438.67095615288736,
+       "min": 168.55689776170004,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.31,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 10.123897583814388,
+       "rms_mW_m2": 438.67095615288736,
+       "forcing_of_state_mW_m2": -8359.065033156321,
+       "forcing_nominal_mW_m2": -4333.024435709563
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        3.906733691701179,
+        7.220688723038681
+       ],
+       "fixed_mass": [
+        1.3174755259582567,
+        3.906733691701179
+       ],
+       "nominal": 3.906733691701179
+      }
+     },
+     "at_1tg": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 3,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 4.4346700003793185,
+       "p90": 5.169208315913858,
+       "max": 12.156432349392485,
+       "min": 4.137434468191246,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 8.766761906847112,
+       "p90": 9.638504671989423,
+       "max": 15.057585533736873,
+       "min": 7.485640769871596,
+       "n_within_10pct": 43,
+       "fraction_within_10pct": 0.9347826086956522
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.281767341132115,
+       "p90": 2.6537797227737263,
+       "max": 5.5159461191573005,
+       "min": 2.1048815000980396,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.281767341132115,
+       "p90": 2.6537797227737263,
+       "max": 5.5159461191573005,
+       "min": 2.1048815000980396,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 5.742308842369139,
+       "p90": 7.530329623536579,
+       "max": 21.808253677384116,
+       "min": 3.3000381099625216,
+       "n_within_10pct": 44,
+       "fraction_within_10pct": 0.9565217391304348
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 21.371364317898372,
+       "p90": 24.130100921976638,
+       "max": 38.60632203483915,
+       "min": 9.954099180788921,
+       "n_within_10pct": 1,
+       "fraction_within_10pct": 0.021739130434782608
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.31,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 15.057585533736873,
+       "rms_mW_m2": 38.60632203483915,
+       "forcing_of_state_mW_m2": -494.6177027286208,
+       "forcing_nominal_mW_m2": -256.39118534867885
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.2311669589956646,
+        0.4272583661140971
+       ],
+       "fixed_mass": [
+        0.0779568905692073,
+        0.2311669589956646
+       ],
+       "nominal": 0.2311669589956646
+      }
+     }
+    }
    },
    "boxes_1000km": {
     "irf_0p03": {
@@ -55255,7 +56291,525 @@
       "fraction_within_10pct": 1.0
      }
     },
-    "cells_with_a_state_of_net_warming": []
+    "cells_with_a_state_of_net_warming": [],
+    "state_resolved": {
+     "irf_0p03": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 46,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 22.016943426865563,
+       "p90": 44.04148880424652,
+       "max": 115.2832938224134,
+       "min": 13.043200704454176,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 28.960977362545485,
+       "p90": 48.41338693738564,
+       "max": 116.08872559395103,
+       "min": 16.966947485571087,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 13.471470423842838,
+       "p90": 28.13595617214574,
+       "max": 71.11906836056228,
+       "min": 5.980705940964558,
+       "n_within_10pct": 10,
+       "fraction_within_10pct": 0.21739130434782608
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 13.471470423842838,
+       "p90": 28.13595617214574,
+       "max": 71.11906836056228,
+       "min": 5.980705940964558,
+       "n_within_10pct": 10,
+       "fraction_within_10pct": 0.21739130434782608,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 5.881848471527089,
+       "p90": 12.977769851804782,
+       "max": 37.5928758468129,
+       "min": 1.184285682524378,
+       "n_within_10pct": 39,
+       "fraction_within_10pct": 0.8478260869565217
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 9.344040925829,
+       "p90": 16.390294515524946,
+       "max": 41.040291120538235,
+       "min": 2.4078749465606553,
+       "n_within_10pct": 28,
+       "fraction_within_10pct": 0.6086956521739131
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 4.8612919294122205,
+        "sigma": 1.6,
+        "rmed_nm": 453.9960016534989,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 116.08872559395103,
+       "rms_mW_m2": 41.040291120538235,
+       "forcing_of_state_mW_m2": -53.323785975999755,
+       "forcing_nominal_mW_m2": -35.352521022658806
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.031714561698997265,
+        0.0512868917217651
+       ],
+       "fixed_mass": [
+        0.008841329313158437,
+        0.031714561698997265
+       ],
+       "nominal": 0.031714561698997265
+      }
+     },
+     "irf_0p1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 46,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 9.635021414518748,
+       "p90": 13.64955077013604,
+       "max": 41.49749605567543,
+       "min": 7.38876705582846,
+       "n_within_10pct": 29,
+       "fraction_within_10pct": 0.6304347826086957
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 15.13407598686776,
+       "p90": 17.757148125510987,
+       "max": 44.60160911423707,
+       "min": 10.26335387334586,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 4.9217216386449145,
+       "p90": 7.832634312836609,
+       "max": 23.70244642967278,
+       "min": 3.327076497456626,
+       "n_within_10pct": 43,
+       "fraction_within_10pct": 0.9347826086956522
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 4.9217216386449145,
+       "p90": 7.832634312836609,
+       "max": 23.70244642967278,
+       "min": 3.327076497456626,
+       "n_within_10pct": 43,
+       "fraction_within_10pct": 0.9347826086956522,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 6.049937211098754,
+       "p90": 11.34664167063289,
+       "max": 41.4485404090169,
+       "min": 1.891926242770833,
+       "n_within_10pct": 40,
+       "fraction_within_10pct": 0.8695652173913043
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 16.897056250881207,
+       "p90": 20.500849350666794,
+       "max": 52.55931079518256,
+       "min": 6.124257214863315,
+       "n_within_10pct": 4,
+       "fraction_within_10pct": 0.08695652173913043
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.45,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 44.60160911423707,
+       "rms_mW_m2": 52.55931079518256,
+       "forcing_of_state_mW_m2": -185.8951375752885,
+       "forcing_nominal_mW_m2": -117.84173674219602
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.10571520566332424,
+        0.17095630573921702
+       ],
+       "fixed_mass": [
+        0.029471097710528128,
+        0.10571520566332424
+       ],
+       "nominal": 0.10571520566332424
+      }
+     },
+     "irf_0p3": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 39,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 6.874381528519187,
+       "p90": 8.222914569098386,
+       "max": 15.523829624111976,
+       "min": 5.225184417492577,
+       "n_within_10pct": 44,
+       "fraction_within_10pct": 0.9565217391304348
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 12.494498361973912,
+       "p90": 13.911779104662898,
+       "max": 17.02205645658624,
+       "min": 8.252411014570976,
+       "n_within_10pct": 7,
+       "fraction_within_10pct": 0.15217391304347827
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 3.3711189787497657,
+       "p90": 4.235252168501198,
+       "max": 8.168206360838644,
+       "min": 2.622218723869695,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 3.3711189787497657,
+       "p90": 4.235252168501198,
+       "max": 8.168206360838644,
+       "min": 2.622218723869695,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 10.577610569211615,
+       "p90": 15.500299426603782,
+       "max": 39.53686463887672,
+       "min": 3.9842357918064204,
+       "n_within_10pct": 18,
+       "fraction_within_10pct": 0.391304347826087
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 41.295892222748364,
+       "p90": 47.266747817543646,
+       "max": 60.17726087303501,
+       "min": 14.450417516340915,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 17.02205645658624,
+       "rms_mW_m2": 60.17726087303501,
+       "forcing_of_state_mW_m2": -510.049926089741,
+       "forcing_nominal_mW_m2": -353.52521022658806
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.3171456169899727,
+        0.512868917217651
+       ],
+       "fixed_mass": [
+        0.08841329313158437,
+        0.3171456169899727
+       ],
+       "nominal": 0.3171456169899727
+      }
+     },
+     "irf_1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 30,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 5.5682110698973615,
+       "p90": 7.253175432861351,
+       "max": 9.424172558110527,
+       "min": 4.45112620546493,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 10.511250622265756,
+       "p90": 12.326856620448876,
+       "max": 13.61350523134951,
+       "min": 7.809479027838803,
+       "n_within_10pct": 16,
+       "fraction_within_10pct": 0.34782608695652173
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.876328004163721,
+       "p90": 3.6326523774090616,
+       "max": 4.656346169297559,
+       "min": 2.376479034015305,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.876328004163721,
+       "p90": 3.6326523774090616,
+       "max": 4.656346169297559,
+       "min": 2.376479034015305,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 28.706078558833283,
+       "p90": 36.67891829850279,
+       "max": 72.26857002936947,
+       "min": 12.19048594119143,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 117.12410394422673,
+       "p90": 138.6306081461973,
+       "max": 163.03536922109325,
+       "min": 45.73694369872458,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+10..+20 April",
+       "state": {
+        "N": 9.573568742100067,
+        "sigma": 1.31,
+        "rmed_nm": 569.061774830576,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 13.61350523134951,
+       "rms_mW_m2": 163.03536922109325,
+       "forcing_of_state_mW_m2": -1803.2052559784283,
+       "forcing_nominal_mW_m2": -1197.6002245597365
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        1.0571520566332422,
+        1.7095630573921698
+       ],
+       "fixed_mass": [
+        0.2947109771052812,
+        1.0571520566332422
+       ],
+       "nominal": 1.0571520566332422
+      }
+     },
+     "irf_3p7": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 26,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 5.388001533669817,
+       "p90": 7.102427079101977,
+       "max": 8.950909949298193,
+       "min": 4.334528876412779,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 10.25900215188581,
+       "p90": 12.184527436348219,
+       "max": 13.535721913694287,
+       "min": 7.7837257050890996,
+       "n_within_10pct": 20,
+       "fraction_within_10pct": 0.43478260869565216
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 2.79344514272976,
+       "p90": 3.542189054418513,
+       "max": 4.237202256586509,
+       "min": 2.326130630446762,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 2.79344514272976,
+       "p90": 3.542189054418513,
+       "max": 4.237202256586509,
+       "min": 2.326130630446762,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 103.74833621921317,
+       "p90": 130.99278428743165,
+       "max": 229.2968689372975,
+       "min": 44.981214765043084,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 419.8417298237758,
+       "p90": 500.47288372748676,
+       "max": 599.784193326482,
+       "min": 169.2929795416314,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+10..+20 April",
+       "state": {
+        "N": 9.573568742100067,
+        "sigma": 1.31,
+        "rmed_nm": 569.061774830576,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 13.535721913694287,
+       "rms_mW_m2": 599.784193326482,
+       "forcing_of_state_mW_m2": -6671.859447120187,
+       "forcing_nominal_mW_m2": -4431.1208308710275
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        3.9114626095429967,
+        6.32538331235103
+       ],
+       "fixed_mass": [
+        1.0904306152895409,
+        3.9114626095429967
+       ],
+       "nominal": 3.9114626095429967
+      }
+     },
+     "at_1tg": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 42,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 7.455859409025383,
+       "p90": 8.886097330596641,
+       "max": 19.487307410962316,
+       "min": 5.795163278582455,
+       "n_within_10pct": 43,
+       "fraction_within_10pct": 0.9347826086956522
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 13.151965950794224,
+       "p90": 14.561076492533795,
+       "max": 20.641215253961377,
+       "min": 8.731854387206257,
+       "n_within_10pct": 4,
+       "fraction_within_10pct": 0.08695652173913043
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 3.6294660130503686,
+       "p90": 4.6522250840292045,
+       "max": 10.463204615465013,
+       "min": 2.7404749526566476,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 3.6294660130503686,
+       "p90": 4.6522250840292045,
+       "max": 10.463204615465013,
+       "min": 2.7404749526566476,
+       "n_within_10pct": 45,
+       "fraction_within_10pct": 0.9782608695652174,
+       "n_state_cell_pairs_excluded": 0,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 9.162752945522165,
+       "p90": 13.419963428664534,
+       "max": 39.54395351778433,
+       "min": 3.277058422496985,
+       "n_within_10pct": 30,
+       "fraction_within_10pct": 0.6521739130434783
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 32.833459270604465,
+       "p90": 37.51068051287251,
+       "max": 54.48171093638084,
+       "min": 11.682305466265639,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "+50..+60 July",
+       "state": {
+        "N": 12.0,
+        "sigma": 1.6,
+        "rmed_nm": 613.5668340085858,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 20.641215253961377,
+       "rms_mW_m2": 54.48171093638084,
+       "forcing_of_state_mW_m2": -380.80950038430353,
+       "forcing_nominal_mW_m2": -263.94623701201374
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.23678478865963776,
+        0.38291419356843376
+       ],
+       "fixed_mass": [
+        0.06601044380672214,
+        0.23678478865963776
+       ],
+       "nominal": 0.23678478865963776
+      }
+     }
+    }
    },
    "boxes_1000km": {
     "irf_0p03": {
@@ -77457,7 +79011,525 @@
       "fraction_within_10pct": 1.0
      }
     },
-    "cells_with_a_state_of_net_warming": []
+    "cells_with_a_state_of_net_warming": [],
+    "state_resolved": {
+     "irf_0p03": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 44,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 10.460720853671148,
+       "p90": 12.929268372994988,
+       "max": 14.507249431946184,
+       "min": 6.22060138690523,
+       "n_within_10pct": 20,
+       "fraction_within_10pct": 0.43478260869565216
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 18.044984158799704,
+       "p90": 22.32097433047943,
+       "max": 25.029755233982097,
+       "min": 9.164988596639766,
+       "n_within_10pct": 2,
+       "fraction_within_10pct": 0.043478260869565216
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 10.62182760407613,
+       "p90": 17.03358180861821,
+       "max": 34.83010926267956,
+       "min": 3.576110444859801,
+       "n_within_10pct": 21,
+       "fraction_within_10pct": 0.45652173913043476
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 10.62182760407613,
+       "p90": 15.412402387961148,
+       "max": 19.334477096831368,
+       "min": 3.576110444859801,
+       "n_within_10pct": 21,
+       "fraction_within_10pct": 0.45652173913043476,
+       "n_state_cell_pairs_excluded": 8,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 1.6641537559255917,
+       "p90": 2.0105387763679645,
+       "max": 4.945075126829508,
+       "min": 0.5706922056735998,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 5.95945304413811,
+       "p90": 7.453374580578446,
+       "max": 8.237639392051511,
+       "min": 1.9592685707552662,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "worst_state_cell": {
+       "cell": "-20..-10 July",
+       "state": {
+        "N": 6.093391578880556,
+        "sigma": 1.31,
+        "rmed_nm": 489.50202193782474,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 25.029755233982097,
+       "rms_mW_m2": 7.5900234049135555,
+       "forcing_of_state_mW_m2": -20.172980791226582,
+       "forcing_nominal_mW_m2": -30.32400170900922
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.013884637551144156,
+        0.035671651256536326
+       ],
+       "fixed_mass": [
+        0.0034300461948309196,
+        0.031416569430537174
+       ],
+       "nominal": 0.031416569430537174
+      }
+     },
+     "irf_0p1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 7.71379648778697,
+       "p90": 10.064817075276862,
+       "max": 11.123746205724627,
+       "min": 5.877196419173371,
+       "n_within_10pct": 41,
+       "fraction_within_10pct": 0.8913043478260869
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 16.278891689337044,
+       "p90": 19.016701405725325,
+       "max": 20.912172162102443,
+       "min": 9.151042617685027,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 7.6977606685415125,
+       "p90": 12.431583860062245,
+       "max": 24.291193959815388,
+       "min": 3.230864817462325,
+       "n_within_10pct": 35,
+       "fraction_within_10pct": 0.7608695652173914
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 7.6977606685415125,
+       "p90": 11.260394336053736,
+       "max": 14.53808172028582,
+       "min": 3.230864817462325,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 8,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 4.729261019287441,
+       "p90": 5.230963289373456,
+       "max": 7.07902556841852,
+       "min": 1.4541292802744774,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 17.411082552520877,
+       "p90": 20.293678860500965,
+       "max": 23.33385632074157,
+       "min": 5.885594156537147,
+       "n_within_10pct": 6,
+       "fraction_within_10pct": 0.13043478260869565
+      },
+      "worst_state_cell": {
+       "cell": "-20..-10 July",
+       "state": {
+        "N": 6.093391578880556,
+        "sigma": 1.31,
+        "rmed_nm": 489.50202193782474,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 20.912172162102443,
+       "rms_mW_m2": 21.13802481275632,
+       "forcing_of_state_mW_m2": -67.24326930408861,
+       "forcing_nominal_mW_m2": -101.08000569669741
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.04628212517048053,
+        0.11890550418845443
+       ],
+       "fixed_mass": [
+        0.011433487316103066,
+        0.10472189810179058
+       ],
+       "nominal": 0.10472189810179058
+      }
+     },
+     "irf_0p3": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 7.6221797777554805,
+       "p90": 9.784079138427712,
+       "max": 10.651835215443715,
+       "min": 5.815688754076293,
+       "n_within_10pct": 42,
+       "fraction_within_10pct": 0.9130434782608695
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 15.766490005703247,
+       "p90": 18.65467950984077,
+       "max": 20.806446534772164,
+       "min": 8.81420894383277,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 7.367536514602074,
+       "p90": 11.766451073965172,
+       "max": 22.725164854919417,
+       "min": 3.1975888339503746,
+       "n_within_10pct": 35,
+       "fraction_within_10pct": 0.7608695652173914
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 7.367536514602074,
+       "p90": 10.579338676886092,
+       "max": 13.641975953826874,
+       "min": 3.1975888339503746,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 8,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 12.919729980030164,
+       "p90": 15.563682085726695,
+       "max": 17.67355871412061,
+       "min": 4.273657188294672,
+       "n_within_10pct": 11,
+       "fraction_within_10pct": 0.2391304347826087
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 51.32564048238325,
+       "p90": 59.23952433568758,
+       "max": 69.44344362200343,
+       "min": 17.78352249809624,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "-60..-50 July",
+       "state": {
+        "N": 7.637768204976285,
+        "sigma": 1.31,
+        "rmed_nm": 527.7848893129607,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 20.806446534772164,
+       "rms_mW_m2": 21.795967090752207,
+       "forcing_of_state_mW_m2": -113.50317687673834,
+       "forcing_nominal_mW_m2": -104.75583639102591
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.13884637551144158,
+        0.35671651256536324
+       ],
+       "fixed_mass": [
+        0.03430046194830919,
+        0.3141656943053717
+       ],
+       "nominal": 0.3141656943053717
+      }
+     },
+     "irf_1": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 7.621626887054506,
+       "p90": 9.753650032230407,
+       "max": 10.609331744619777,
+       "min": 5.812088445830283,
+       "n_within_10pct": 42,
+       "fraction_within_10pct": 0.9130434782608695
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 15.735886286827803,
+       "p90": 18.594793315515968,
+       "max": 20.82158638550245,
+       "min": 8.83744823473144,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 7.327486225451459,
+       "p90": 11.689844985120025,
+       "max": 22.556992850150102,
+       "min": 3.1960798139284563,
+       "n_within_10pct": 36,
+       "fraction_within_10pct": 0.782608695652174
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 7.327486225451459,
+       "p90": 10.481045058483346,
+       "max": 13.54982937543313,
+       "min": 3.1960798139284563,
+       "n_within_10pct": 39,
+       "fraction_within_10pct": 0.8478260869565217,
+       "n_state_cell_pairs_excluded": 8,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 42.688052091417354,
+       "p90": 50.93607795832263,
+       "max": 57.94783102577941,
+       "min": 14.160826635270098,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 170.77230976200886,
+       "p90": 197.18543879521354,
+       "max": 231.65504692239895,
+       "min": 59.37202286392959,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "-60..-50 July",
+       "state": {
+        "N": 7.637768204976285,
+        "sigma": 1.31,
+        "rmed_nm": 527.7848893129607,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 20.82158638550245,
+       "rms_mW_m2": 72.70608989337691,
+       "forcing_of_state_mW_m2": -378.34392292246116,
+       "forcing_nominal_mW_m2": -349.1861213034197
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.4628212517048053,
+        1.1890550418845443
+       ],
+       "fixed_mass": [
+        0.11433487316103068,
+        1.0472189810179058
+       ],
+       "nominal": 1.0472189810179058
+      }
+     },
+     "irf_3p7": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 7.6241709523127135,
+       "p90": 9.751141808108812,
+       "max": 10.603084436043474,
+       "min": 5.810950615936021,
+       "n_within_10pct": 42,
+       "fraction_within_10pct": 0.9130434782608695
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 15.715371567036978,
+       "p90": 18.594255925934558,
+       "max": 20.819381748543613,
+       "min": 8.844045427697326,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 7.323152259844392,
+       "p90": 11.684156732165253,
+       "max": 22.546268999275707,
+       "min": 3.1963879357020075,
+       "n_within_10pct": 36,
+       "fraction_within_10pct": 0.782608695652174
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 7.323152259844392,
+       "p90": 10.467546665673176,
+       "max": 13.547796424089482,
+       "min": 3.1963879357020075,
+       "n_within_10pct": 39,
+       "fraction_within_10pct": 0.8478260869565217,
+       "n_state_cell_pairs_excluded": 8,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 158.37407809172072,
+       "p90": 188.1099758452989,
+       "max": 214.1517633643415,
+       "min": 52.34304747165217,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 631.8902329786958,
+       "p90": 728.9413315130391,
+       "max": 857.485256079435,
+       "min": 219.75441131070284,
+       "n_within_10pct": 0,
+       "fraction_within_10pct": 0.0
+      },
+      "worst_state_cell": {
+       "cell": "-60..-50 July",
+       "state": {
+        "N": 7.637768204976285,
+        "sigma": 1.31,
+        "rmed_nm": 527.7848893129607,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 20.819381748543613,
+       "rms_mW_m2": 268.98404894623866,
+       "forcing_of_state_mW_m2": -1399.8725148131061,
+       "forcing_nominal_mW_m2": -1291.9886488226532
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        1.7124386313077797,
+        4.399503654972814
+       ],
+       "fixed_mass": [
+        0.42303903069581344,
+        3.8747102297662512
+       ],
+       "nominal": 3.8747102297662512
+      }
+     },
+     "at_1tg": {
+      "rule": "per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+      "n_cells_with_a_state_above_10pct_nominal": 43,
+      "n_cells": 46,
+      "state_p90_pct_of_nominal": {
+       "n": 46,
+       "median": 7.678397017467494,
+       "p90": 9.933467214055659,
+       "max": 10.907964865747434,
+       "min": 5.83372785000498,
+       "n_within_10pct": 41,
+       "fraction_within_10pct": 0.8913043478260869
+      },
+      "state_max_pct_of_nominal": {
+       "n": 46,
+       "median": 16.05540263087571,
+       "p90": 18.820527590165018,
+       "max": 20.69344511065562,
+       "min": 9.015892920073194,
+       "n_within_10pct": 3,
+       "fraction_within_10pct": 0.06521739130434782
+      },
+      "pooled_state_relative": {
+       "n": 46,
+       "median": 7.551734448381958,
+       "p90": 12.140802601837272,
+       "max": 23.595021527635296,
+       "min": 3.2150971187476967,
+       "n_within_10pct": 35,
+       "fraction_within_10pct": 0.7608695652173914
+      },
+      "pooled_state_relative_excluding_states_below_quarter_of_nominal": {
+       "n": 46,
+       "median": 7.551734448381958,
+       "p90": 10.973734958187979,
+       "max": 14.149784934220394,
+       "min": 3.2150971187476967,
+       "n_within_10pct": 37,
+       "fraction_within_10pct": 0.8043478260869565,
+       "n_state_cell_pairs_excluded": 8,
+       "n_state_cell_pairs": 1656
+      },
+      "abs_rms_mW_m2_state_median": {
+       "n": 46,
+       "median": 5.8826564560893395,
+       "p90": 6.719390248782261,
+       "max": 8.46241644818667,
+       "min": 1.8640827782358125,
+       "n_within_10pct": 46,
+       "fraction_within_10pct": 1.0
+      },
+      "abs_rms_mW_m2_state_max": {
+       "n": 46,
+       "median": 22.296045175320394,
+       "p90": 25.818538426835687,
+       "max": 29.902650278609084,
+       "min": 7.615351679021676,
+       "n_within_10pct": 2,
+       "fraction_within_10pct": 0.043478260869565216
+      },
+      "worst_state_cell": {
+       "cell": "-60..-50 July",
+       "state": {
+        "N": 7.637768204976285,
+        "sigma": 1.31,
+        "rmed_nm": 527.7848893129607,
+        "family": "coag"
+       },
+       "rms_pct_of_nominal": 20.69344511065562,
+       "rms_mW_m2": 9.324703979521022,
+       "forcing_of_state_mW_m2": -48.823852268181845,
+       "forcing_nominal_mW_m2": -45.06114825085107
+      },
+      "global_forcing_of_states_W_m2": {
+       "rule": "mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+       "fixed_optical_depth": [
+        0.059725332034582336,
+        0.15344305587169577
+       ],
+       "fixed_mass": [
+        0.014754482940273145,
+        0.13513964867392025
+       ],
+       "nominal": 0.13513964867392025
+      }
+     }
+    }
    },
    "boxes_1000km": {
     "irf_0p03": {
@@ -88641,7 +90713,22 @@
    "fraction_of_band_months_below_one": 0.3125,
    "expected_fraction_of_box_months_without_sounding": 0.3015474890984179
   },
-  "expected_fraction_of_box_months_without_sounding_four_months": 0.30153069791094017
+  "expected_fraction_of_box_months_without_sounding_four_months": 0.30153069791094017,
+  "least_fraction_of_box_months_without_sounding": {
+   "rule": "one sounding per box at most until every box of the band-month has one (ideal allocation): sum of max(n_box - N, 0) over the band-months, over the box-months",
+   "four_months": 0.146356783919598,
+   "twelve_months": 0.14761306532663315
+  }
+ },
+ "part1_thresholds": {
+  "name": "adopted",
+  "v1_three_sigma_tg": {
+   "silica": 0.116,
+   "calcite": 0.4,
+   "dolomite": 0.77,
+   "alumina": 0.18
+  },
+  "rule": "adopted: the bundled Part-1 record; v1: only the single-sounding three-sigma mass thresholds replaced by those of arXiv 2612.08761v1, Table L1"
  },
  "prior": {
   "name": "coagulation",

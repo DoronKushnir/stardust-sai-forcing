@@ -186,6 +186,35 @@ code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
 
+Round 73 of the paper (2 to 3 January 2027, the revision after the seventh internal referee report).
+
+**Monitoring-target study, state-resolved.** `monitoring_target_coag.json` now holds, per burden row, the statistics of the
+single particle states (`zonal_band.<row>.state_resolved`): the number of band-months with a state above 10 % of the
+nominal forcing, the pooled error with each state divided by its own forcing, the absolute errors, and the range of the
+forcing of the states at the optical depth and at the mass of the row. `monitoring_target_coag_p1v1.json` is the same run
+with only the four single-sounding thresholds of the first preprint of Part 1 (`--part1 v1`).
+
+**Per-box records.** `records/reference/outputs/paper2/monitoring_target_scene.npz` holds the scene of the 1000-km boxes and
+`monitoring_target_coag_boxes.npz` the errors per box. Arrays are indexed (month, band, box) with the months January, April,
+July, October, the twelve 10-degree bands from 60S to 60N, and up to 40 boxes per band (`n_box` gives the number per band;
+entries beyond it are NaN). In the scene file: `R_box` the box-to-band ratio of the shortwave conversion, `A_box` and
+`sigA_box` the albedo and its interannual spread, `sol_box` the insolation, `olr_box` the outgoing longwave, `KUP_box` the
+longwave kernel, `sigI_box` the interannual spread of the longwave term. In the error file the keys are
+`<material>|<row>|<case>|rms_total` and `std_total` in per cent of the nominal instantaneous forcing of the box,
+`<material>|<row>|bias` and `std`, and `<material>|den_per_tau` the denominator. A box-month is rated when its band-month
+has a sounding (`soundings.per_band_month_four_months` in the JSON record). Regeneration, with the AIRS and CERES data in place:
+`python scripts/paper2_monitoring_target_scene.py`, then `python scripts/paper2_monitoring_target.py --material <m> --prior
+coagulation` for the four materials, then `python scripts/paper2_monitoring_target.py --merge --prior coagulation`.
+The box records are seeded copies and are not steps of the driver.
+
+**A model input of the shortwave scene is not shipped.** The seasonal zonal-mean water-vapor columns of the shortwave scene
+(`gas_absorption.H2OClimatology`) are read from four files of the reference states of the two-dimensional model, which
+belong to the model group. A run of `analyze_srf_lw.py` or of any step that builds the annual shortwave scene stops without
+them. The records computed with them are shipped. Their release, or a substitute from a public reanalysis with a stated
+difference, is open.
+
+**Fig. 4.** `records/reference/figures/srf_lw.png` is the figure of the manuscript.
+
 Round 72 of the paper (2 January 2027). `scripts/paper2_offfamily_states.py` estimates the error of the conversion when the
 particles leave the coagulation family by a sulfuric-acid shell or by the loss of the largest particles below the
 tropopause (`offfamily_states.json`). It needs the AIRS spectrum and is not a step of the driver; its record is a seeded

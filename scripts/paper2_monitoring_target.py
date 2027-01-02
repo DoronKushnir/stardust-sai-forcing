@@ -88,7 +88,12 @@ SUBSETS = ["all", "coagulation", "envelope", "coagulation_N_le_2", "coagulation_
 # composition is known from Part 1, so the two colours only place the layer along the sequence.  Written to its own record
 # (monitoring_target_coag.json); the default (--prior wide) is the record of round 70 and is unchanged.
 PRIOR = "wide"
-SFX = lambda: "_coag" if PRIOR == "coagulation" else ""
+# --part1 v1 (round 73, referee report 7, comment 3): a sensitivity in which ONLY the four single-sounding three-sigma mass
+# thresholds are replaced by those of the first preprint of Part 1 (arXiv 2612.08761v1, Table L1: the two-component
+# background); spectra, orbit and noise model are unchanged.  Written to its own record (suffix _p1v1).
+PART1 = "adopted"
+PART1_V1_THRESHOLDS_TG = {"silica": 0.116, "calcite": 0.40, "dolomite": 0.77, "alumina": 0.18}
+SFX = lambda: ("_coag" if PRIOR == "coagulation" else "") + ("_p1v1" if PART1 == "v1" else "")
 
 
 def orbit_counts() -> np.ndarray:
@@ -162,6 +167,8 @@ def run_material(m: str) -> None:
     T = np.load(OUT / "ref6_lw_monthly_terms.npz"); SC = np.load(OUT / "monitoring_target_scene.npz"); rc = C.r_cache()
     nbx = SC["n_box"]; km = list(SC["materials"]).index(m)
     BUR = burdens()[m]; tau_tg = BUR["tau448_per_tg"]; dtau_b = A4["dtau449_per_sounding"][m]; env_ratio = BUR["part1_envelope_over_base"]
+    if PART1 == "v1":
+        dtau_b = dtau_b * PART1_V1_THRESHOLDS_TG[m] / BUR["threshold_3sigma_tg"]
 
     tab = ea.build_tables(m)
     pts = [p for p in M["points"] if p["material"] == m]
@@ -186,6 +193,9 @@ def run_material(m: str) -> None:
            "injected_state": np.arange(len(pts)) == i_nom}
     narrow = (fam["rmed"] >= rmed_st[is_coag].min() - 1e-6) & (fam["rmed"] <= rmed_st[is_coag].max() + 1e-6) & (fam["sigma"] >= ea.NOMINAL_SIGMA - 0.03)
     sig1 = np.array([ERRS[c] for c in CH])
+    # 448-nm extinction per unit mass of every state over that of the injected size distribution (for the forcing of a state at a fixed mass)
+    _sp = [ea.psd_spectra(tab, p["rmed_nm"], p["sigma"]) for p in pts]
+    kmass = np.array([ea.k_ext_at(sp_, ea.ANCHOR_NM) / sp_["v_per_n"] for sp_ in _sp]); kmass = kmass / kmass[i_nom]
     COAG = PRIOR == "coagulation"
     PM = narrow if COAG else None; PS = is_coag if COAG else None
     subsets = [sn for sn in SUBSETS if not (COAG and sn == "envelope")]
@@ -261,7 +271,9 @@ def run_material(m: str) -> None:
                 radiometry_published=np.hypot(alb_glob, unmix) / 100 * swb,
                 radiometry_assumed_accuracy=np.sqrt((np.hypot(alb_glob, unmix) / 100 * swb) ** 2 + (S_alb * SIGMA_F_SW_W_M2 / sol_b * swb) ** 2
                                                     + (SIGMA_F_LW_W_M2 / olr_b * SC["Iup_box"][im, km, ib, :nb]) ** 2))
+            _ps = PS if PS is not None else np.ones(len(pts), bool)
             c = dict(n_soundings=N, n_boxes=nb, soundings_expected_per_box=N / nb, probability_box_without_sounding=float(np.exp(-N / nb)),
+                     K_irf_states=(t_sw + t_I)[_ps].tolist(),
                      K_sw_nominal=float(t_sw[i_nom]), K_I_nominal=float(t_I[i_nom]), K_irf_nominal=float(t_sw[i_nom] + t_I[i_nom]),
                      sw_over_irf_nominal=float(sw_nom / den_band), n_states_net_warming=int(np.sum((t_sw + t_I >= 0) if PS is None else (t_sw + t_I >= 0)[PS])),
                      scene_terms_pct_of_irf={k: float(v / den_band * 100) for k, v in sc_band.items()},
@@ -311,6 +323,10 @@ def run_material(m: str) -> None:
                 q = dict(partition_amplitude_sigma_pct=float(sb * 100))
                 w, amp = retrieve(ze, zb, N, sb); E = errors(w, amp)
                 q["full"], e = band_record(E)
+                # per state (referee report 7, comment 1): the root-mean-square error of each state over the noise, absolute per unit
+                # 448-nm optical depth; the scene term of the cell with radiometry (absolute, the nominal state's)
+                q["per_state"] = dict(rms_abs=np.sqrt((e ** 2).mean(axis=1))[_ps].tolist(), bias_abs=e.mean(axis=1)[_ps].tolist(),
+                                      scene_radiometry_abs=float(sc_band["radiometry_published"]), den_band=float(den_band))
                 # subsets of the assumed particle states (the estimator is unchanged)
                 mu, ms = e.mean(axis=1), (e ** 2).mean(axis=1)
                 q["full"]["by_state_subset"] = {}
@@ -348,7 +364,9 @@ def run_material(m: str) -> None:
             cells[f"{bn} {mn}"] = c
         print(f"{m} band {bn} done", flush=True)
 
-    rec = dict(burden=BUR, n_family_members_narrow_prior=int(narrow.sum()), n_states_by_subset={k: int((v & is_coag).sum() if COAG else v.sum()) for k, v in sub.items() if k in subsets},
+    _ps = PS if PS is not None else np.ones(len(pts), bool)
+    rec = dict(burden=BUR, mass_extinction_448_over_injected=kmass[_ps].tolist(), states=[dict(N=p["N"], sigma=p["sigma"], rmed_nm=p["rmed_nm"], family=p["family"]) for p, k in zip(pts, _ps) if k],
+               part1=PART1, n_family_members_narrow_prior=int(narrow.sum()), n_states_by_subset={k: int((v & is_coag).sum() if COAG else v.sum()) for k, v in sub.items() if k in subsets},
                prior=PRIOR, cells=cells)
     json.dump(rec, open(OUT / f"monitoring_target{SFX()}_part_{m}.json", "w"), default=float)
     np.savez_compressed(OUT / f"monitoring_target{SFX()}_part_{m}.npz", **box_arrays)
@@ -386,6 +404,10 @@ def merge() -> None:
     REF = C.J("ref6_lw_monthly_seed51.json") if (OUT / "ref6_lw_monthly_seed51.json").exists() and PRIOR == "wide" else None
     subsets = [sn for sn in SUBSETS if not (PRIOR == "coagulation" and sn == "envelope")]
     R["state_subsets"] = subsets
+    R["part1_thresholds"] = dict(name=PART1, v1_three_sigma_tg=PART1_V1_THRESHOLDS_TG, rule="adopted: the bundled Part-1 record; v1: only the single-sounding three-sigma mass thresholds replaced by those of arXiv 2612.08761v1, Table L1")
+    ideal = lambda cnt: float(np.sum(np.clip(nbx[:, None] - cnt, 0, None)) / (nbx.sum() * cnt.shape[1]))
+    R["soundings"]["least_fraction_of_box_months_without_sounding"] = dict(rule="one sounding per box at most until every box of the band-month has one (ideal allocation): sum of max(n_box - N, 0) over the band-months, over the box-months",
+                                                                            four_months=ideal(counts[:, MONTHS]), twelve_months=ideal(counts))
     R["prior"] = dict(name=PRIOR, rule="wide: the 63 states (36 coagulation, 27 envelope) and the full reference family; coagulation: the 36 coagulation "
                                        "states and, in every variant, the reference family restricted to the median radii of the sequence and the widths 1.31-1.60")
     table = []
@@ -458,6 +480,38 @@ def merge() -> None:
         zon["scene_term_components_pct_of_irf"] = {k: pct([c["scene_term_components_pct_of_irf"][k] for c in live.values()])
                                                    for k in next(iter(live.values()))["scene_term_components_pct_of_irf"]}
         zon["cells_with_a_state_of_net_warming"] = [k for k, c in live.items() if c["n_states_net_warming"] > 0]
+        # ---- state-resolved statistics (referee report 7, comments 1 and 2)
+        km = np.array(part["mass_extinction_448_over_injected"]); tau_tg = part["burden"]["tau448_per_tg"]
+        wc = {k: np.cos(np.deg2rad(BANDS[BAND_NAMES.index(k.split()[0])][0] + 5.0)) for k in cells}
+        Kg = sum(wc[k] * np.array(c["K_irf_states"]) for k, c in cells.items()) / sum(wc.values())        # (state,) mean over the 48 cells, W m-2 per unit optical depth
+        sr = {}
+        for rn, _ in RUNGS:
+            bur = part["burden"]["rungs"][rn]["burden_tg"]; o = {}
+            any10 = []; rel = []; rel25 = []; p90 = []; mx = []; abs_med = []; abs_max = []; n_excl = 0; worst = None
+            for k, c in live.items():
+                ps = c["rungs"][rn]["per_state"]; r = np.hypot(np.array(ps["rms_abs"]), ps["scene_radiometry_abs"]); den = ps["den_band"]
+                mag = np.abs(np.array(c["K_irf_states"])); nom_pct = r / den * 100
+                any10.append(bool(np.any(nom_pct > TARGET_PCT))); p90.append(np.percentile(nom_pct, 90)); mx.append(nom_pct.max())
+                rel.append(np.sqrt(np.mean((r / mag) ** 2)) * 100)
+                keep = mag >= 0.25 * den; n_excl += int(np.sum(~keep)); rel25.append(np.sqrt(np.mean((r[keep] / mag[keep]) ** 2)) * 100)
+                a = r * bur * tau_tg * 1e3; abs_med.append(np.median(a)); abs_max.append(a.max())         # mW m-2 at the burden of the row, fixed optical depth
+                j = int(np.argmax(nom_pct))
+                if worst is None or nom_pct[j] > worst["rms_pct_of_nominal"]:
+                    worst = dict(cell=k, state=part["states"][j], rms_pct_of_nominal=float(nom_pct[j]), rms_mW_m2=float(a[j]),
+                                 forcing_of_state_mW_m2=float(c["K_irf_states"][j] * bur * tau_tg * 1e3), forcing_nominal_mW_m2=float(-den * bur * tau_tg * 1e3))
+            o = dict(rule="per state: hypot(rms over the noise, scene term with radiometry); nominal = over |nominal IRF of the cell| (the denominator of the table); "
+                          "state-relative = each state over its own |IRF| before pooling; absolute = mW m-2 at the burden of the row and the optical depth of the injected size distribution",
+                     n_cells_with_a_state_above_10pct_nominal=int(np.sum(any10)), n_cells=len(any10),
+                     state_p90_pct_of_nominal=pct(p90), state_max_pct_of_nominal=pct(mx),
+                     pooled_state_relative=pct(rel), pooled_state_relative_excluding_states_below_quarter_of_nominal=pct(rel25) | dict(n_state_cell_pairs_excluded=n_excl, n_state_cell_pairs=int(len(any10) * len(km))),
+                     abs_rms_mW_m2_state_median=pct(abs_med), abs_rms_mW_m2_state_max=pct(abs_max), worst_state_cell=worst,
+                     global_forcing_of_states_W_m2=dict(
+                         rule="mean over the 48 cells (cosine of latitude) of SW + I of each state times the optical depth: at the optical depth of the row (fixed 448-nm optical depth, as the experiment) and at the mass of the row (optical depth scaled by the mass extinction of the state)",
+                         fixed_optical_depth=[float(np.min(-Kg) * bur * tau_tg), float(np.max(-Kg) * bur * tau_tg)],
+                         fixed_mass=[float(np.min(-Kg * km) * bur * tau_tg), float(np.max(-Kg * km) * bur * tau_tg)],
+                         nominal=float(-Kg[[i for i, s_ in enumerate(part["states"]) if s_["family"] == "coag" and s_["N"] == 1.0 and abs(s_["sigma"] - 1.31) < 1e-9][0]] * bur * tau_tg)))
+            sr[rn] = o
+        zon["state_resolved"] = sr
         Rm["zonal_band"] = zon
         # ---- boxes
         box = {}; box_recs = ("climatology_box", "radiometry_published", "radiometry_assumed_accuracy")
@@ -607,7 +661,8 @@ def outside(R) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--material", choices=MATS); ap.add_argument("--merge", action="store_true")
     ap.add_argument("--prior", choices=("wide", "coagulation"), default="wide", help="assumed particle states and reference family (see PRIOR)")
-    a = ap.parse_args(); PRIOR = a.prior
+    ap.add_argument("--part1", choices=("adopted", "v1"), default="adopted", help="single-sounding mass thresholds of Part 1 (see PART1)")
+    a = ap.parse_args(); PRIOR = a.prior; PART1 = a.part1
     if a.material:
         run_material(a.material)
     if a.merge:

@@ -34,7 +34,7 @@ cap = (r"\caption{Uncertainty of the delivered product, the forcing of the injec
        r"are the absolute error in percent of the net forcing of the injected size distribution in the cell, and in "
        r"$\mathrm{mW\,m^{-2}}$ per teragram at the optical depth per teragram of the injected size distribution. The spread is an ensemble error distribution over the pooled particle states and the "
        r"measurement noise. It is not wholly random measurement noise. The estimator row is the part that remains without noise, and it "
-       r"does not average down. The lower part is the same experiment on the global annual scene with $1\,\%$ per channel, a benchmark "
+       r"does not average down. The lower part is the global annual scene with $1\,\%$ per channel, in percent of the net forcing of each particle state and not of the nominal one. It is a benchmark "
        r"and not a local result.}")
 lines = [r"\begin{table*}[t]", r"\centering", cap, r"\label{tab:product_uncertainty}", r"\begin{tabular}{lcccc}", r"\toprule",
          r" & silica & calcite & dolomite & alumina \\", r"\midrule",
@@ -48,7 +48,7 @@ lines = [r"\begin{table*}[t]", r"\centering", cap, r"\label{tab:product_uncertai
          row(r"total, concurrent radiometry, mW\,m$^{-2}$\,Tg$^{-1}$", lambda c: tot("with_concurrent_radiometry", "abs_per_tg")(c) * 1e3),
          r"cells within $10\,\%$ of net, climatology alone, \% of cells & " + frac("climatology_only", 10.0) + r" \\",
          r"cells within $5\,\%$ of net, concurrent radiometry, \% of cells & " + frac("with_concurrent_radiometry", 5.0) + r" \\",
-         r"\midrule", r"\multicolumn{5}{l}{Global-scene benchmark, \% of net} \\",
+         r"\midrule", r"\multicolumn{5}{l}{Global-scene benchmark, \% of the net of each state} \\",
          "total, albedo climatology alone & " + g("climatology_only") + r" \\",
          "total, concurrent radiometry & " + g("with_concurrent_radiometry") + r" \\",
          "estimator alone & " + gnf + r" \\",
