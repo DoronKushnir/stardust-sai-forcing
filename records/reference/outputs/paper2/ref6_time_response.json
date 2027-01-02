@@ -1,0 +1,2898 @@
+{
+ "note": "paper2_ref6_time_response.py -- referee report 6, comment 4: equilibrium against monthly response.\n\nPart A.  The time response of paper2_adjustment_time.py (the same equations, copied here so that it runs on all\nsix clear line-by-line columns and the four materials): the stratospheric layers S obey\n    C_i d(dT_i)/dt = dH_i + sum_k J_ik dT_k ,   C_i = c_p dp_i / g ,\nwith dH the instantaneous longwave heating perturbation of the shell at 20 km and J the longwave temperature Jacobian\nat fixed gas optical depths.  Reported: the fraction of the final change of the longwave flux at the top\n(instantaneous -> adjusted) reached 10, 30, 90 and 180 days after the layer appears.\n\nPart B.  The same linear response driven by a seasonally varying heating.  With the vertical shape of the heating\nperturbation fixed, the adjustment at the top is the convolution of its equilibrium value with the impulse response,\n    A(t) = int_0^inf r(s) A_eq(t - s) ds ,   r(s) = dR/ds ,   R(s) = 1 - sum_j c_j exp(w_j s)  (the step response of Part A),\nso a periodic A_eq with Fourier coefficients a_k gives A_k = a_k sum_j c_j (-w_j) / (i omega_k - w_j).\nA_eq of a month is e H of that month on the observed AIRS scene (monthly climatology; forms and deployed e of\npaper2_lw_full_column.py), averaged over a latitude band; the layer temperature is the annual one (as in the monthly\nproduct) or the monthly reanalysis climatology (variant).  Reported per month: the instantaneous value I, the\nequilibrium adjusted value L_eq = I - A_eq, the time-dependent value L_t = I - A, the departure of L_t from L_eq, and\nwhether L_t lies outside the interval between I and L_eq of that month (it does whenever A is not between 0 and A_eq).\n\nNot a climate calculation: longwave only, fixed gas optical depths, no dynamics, a single column's response kernel\nfor a latitude band, a steady layer (burden constant through the year), and the monthly means taken as mid-month\nsamples of a 12-point periodic series.",
+ "days": [
+  10.0,
+  30.0,
+  90.0,
+  180.0
+ ],
+ "columns": {
+  "tropical": {
+   "z_trop_km": 17.0,
+   "slowest_time_days": 33.02309606616827,
+   "max_imag_over_real_of_eigenvalues": 0.0,
+   "materials": {
+    "silica": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.22227535774491997,
+       "layer_temperature": 0.2801207332595879
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5520845904519626,
+       "layer_temperature": 0.6189411798794228
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9244666138907639,
+       "layer_temperature": 0.9394406913437688
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9950300185199888,
+       "layer_temperature": 0.9960413508581862
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8603741601458904,
+       "lag_days": 32.87635998355371
+      },
+      "harmonic_2": {
+       "amplitude": 0.6366299131690398,
+       "lag_days": 27.188927683355647
+      }
+     },
+     "sum_cj": 1.0,
+     "irf_toa": 19.26611362025028,
+     "adjustment_toa": 6.475667103586763,
+     "sarf_toa": 12.790446516663517
+    },
+    "calcite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.3700605802361519,
+       "layer_temperature": 0.5011435978226323
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.7769173868768998,
+       "layer_temperature": 0.8493119332336824
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9960810828308189,
+       "layer_temperature": 0.9913075204270542
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 1.0003311085525783,
+       "layer_temperature": 0.9996599677710766
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.9564362708772852,
+       "lag_days": 19.29923322820697
+      },
+      "harmonic_2": {
+       "amplitude": 0.8425945126988674,
+       "lag_days": 18.156140566344487
+      }
+     },
+     "sum_cj": 1.0000000000000002,
+     "irf_toa": 2.3587253102107297,
+     "adjustment_toa": -0.05470227931964108,
+     "sarf_toa": 2.4134275895303707
+    },
+    "dolomite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.18877975726323346,
+       "layer_temperature": 0.3178560039894932
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.4993266515765926,
+       "layer_temperature": 0.6580566136815208
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9071468574088205,
+       "layer_temperature": 0.9482047869993618
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9937406593542767,
+       "layer_temperature": 0.9966525312792818
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8448211706240855,
+       "lag_days": 36.465679841083066
+      },
+      "harmonic_2": {
+       "amplitude": 0.5993636611690385,
+       "lag_days": 30.092141477798982
+      }
+     },
+     "sum_cj": 1.0,
+     "irf_toa": 4.7004982278622265,
+     "adjustment_toa": 0.3078948744132194,
+     "sarf_toa": 4.392603353449007
+    },
+    "alumina": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.22398142788470246,
+       "layer_temperature": 0.2825316302196863
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5533866179306803,
+       "layer_temperature": 0.6211890109139451
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.924492623333554,
+       "layer_temperature": 0.939906502060534
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9950262312338359,
+       "layer_temperature": 0.9960738277418104
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8602461437768495,
+       "lag_days": 32.79983252886771
+      },
+      "harmonic_2": {
+       "amplitude": 0.6365578560236673,
+       "lag_days": 27.097621344568303
+      }
+     },
+     "sum_cj": 0.9999999999999998,
+     "irf_toa": 39.26650853640581,
+     "adjustment_toa": 11.399294538129507,
+     "sarf_toa": 27.867213998276302
+    }
+   }
+  },
+  "midlatitude summer": {
+   "z_trop_km": 13.0,
+   "slowest_time_days": 39.17270116597156,
+   "max_imag_over_real_of_eigenvalues": 0.0,
+   "materials": {
+    "silica": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20896007442009143,
+       "layer_temperature": 0.3084199336187067
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5201455393198534,
+       "layer_temperature": 0.6385458269358671
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8984386268250788,
+       "layer_temperature": 0.931323066857843
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9899381238988006,
+       "layer_temperature": 0.9932795300866307
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8300483946974644,
+       "lag_days": 35.39355676504298
+      },
+      "harmonic_2": {
+       "amplitude": 0.5939851147160726,
+       "lag_days": 28.15986959267945
+      }
+     },
+     "sum_cj": 0.9999999999999997,
+     "irf_toa": 16.4207189769229,
+     "adjustment_toa": 6.396776047323541,
+     "sarf_toa": 10.023942929599357
+    },
+    "calcite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.22717107395849884,
+       "layer_temperature": 0.3008580081366708
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5467101461644713,
+       "layer_temperature": 0.6370120931286751
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9083032399682466,
+       "layer_temperature": 0.933419849584164
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.991035247910284,
+       "layer_temperature": 0.9935821119499186
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8393791045951705,
+       "lag_days": 33.522085222909595
+      },
+      "harmonic_2": {
+       "amplitude": 0.614028162615417,
+       "lag_days": 26.742363045302405
+      }
+     },
+     "sum_cj": 0.9999999999999997,
+     "irf_toa": 1.740924851554837,
+     "adjustment_toa": -0.6562735442170586,
+     "sarf_toa": 2.3971983957718956
+    },
+    "dolomite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.2358119878755455,
+       "layer_temperature": 0.2936857236338817
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5592269848618694,
+       "layer_temperature": 0.6327122072916714
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9128786837860944,
+       "layer_temperature": 0.9335319924323332
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9915398718833347,
+       "layer_temperature": 0.993637915606007
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8439792738360764,
+       "lag_days": 32.656995391298516
+      },
+      "harmonic_2": {
+       "amplitude": 0.6238366503452247,
+       "lag_days": 26.102905395803074
+      }
+     },
+     "sum_cj": 0.9999999999999999,
+     "irf_toa": 3.6549223612553305,
+     "adjustment_toa": -0.5980046670873596,
+     "sarf_toa": 4.25292702834269
+    },
+    "alumina": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20873896538578768,
+       "layer_temperature": 0.30866848950195025
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5192203170244047,
+       "layer_temperature": 0.6376297379415509
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8978198426061079,
+       "layer_temperature": 0.9307239960235325
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.989861591297495,
+       "layer_temperature": 0.9932076219690578
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8293763783287775,
+       "lag_days": 35.4682113203518
+      },
+      "harmonic_2": {
+       "amplitude": 0.592709158510723,
+       "lag_days": 28.196192508171496
+      }
+     },
+     "sum_cj": 1.0,
+     "irf_toa": 33.72382974648929,
+     "adjustment_toa": 10.263654055766924,
+     "sarf_toa": 23.460175690722362
+    }
+   }
+  },
+  "midlatitude winter": {
+   "z_trop_km": 10.0,
+   "slowest_time_days": 43.76896045029048,
+   "max_imag_over_real_of_eigenvalues": 0.0,
+   "materials": {
+    "silica": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20036916504647156,
+       "layer_temperature": 0.30815356308718156
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.49339028658802875,
+       "layer_temperature": 0.6341511296676192
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8739558803205061,
+       "layer_temperature": 0.9241941050703397
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9841745326927649,
+       "layer_temperature": 0.9908772818868167
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8017824821445048,
+       "lag_days": 37.62749297833438
+      },
+      "harmonic_2": {
+       "amplitude": 0.5556988636745951,
+       "lag_days": 28.93089809030783
+      }
+     },
+     "sum_cj": 1.0000000000000002,
+     "irf_toa": 11.018900848077351,
+     "adjustment_toa": 3.942858038910053,
+     "sarf_toa": 7.076042809167298
+    },
+    "calcite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20561067249716405,
+       "layer_temperature": 0.3120213690608566
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.502188005028702,
+       "layer_temperature": 0.6433326484863233
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.878736019455917,
+       "layer_temperature": 0.9295520339406419
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9849444896390626,
+       "layer_temperature": 0.9917244866329474
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8064015046525967,
+       "lag_days": 36.931093046918825
+      },
+      "harmonic_2": {
+       "amplitude": 0.5639387318565979,
+       "lag_days": 28.486136538960434
+      }
+     },
+     "sum_cj": 0.9999999999999998,
+     "irf_toa": 1.4670516815783685,
+     "adjustment_toa": -0.7446159242668601,
+     "sarf_toa": 2.2116676058452285
+    },
+    "dolomite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20619120112255027,
+       "layer_temperature": 0.31028300742385945
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5028545477385264,
+       "layer_temperature": 0.6414520807259664
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8789190729137449,
+       "layer_temperature": 0.9289564248703325
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9849639470742622,
+       "layer_temperature": 0.9916458538246545
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8065195194125769,
+       "lag_days": 36.88362669571423
+      },
+      "harmonic_2": {
+       "amplitude": 0.5642645304683509,
+       "lag_days": 28.442903702104473
+      }
+     },
+     "sum_cj": 0.9999999999999998,
+     "irf_toa": 3.0260723250108867,
+     "adjustment_toa": -0.8311402623678589,
+     "sarf_toa": 3.8572125873787457
+    },
+    "alumina": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.2000680921175962,
+       "layer_temperature": 0.30668101529548575
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.4927876260051379,
+       "layer_temperature": 0.6311448291865693
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8734760300941377,
+       "layer_temperature": 0.9227121978074218
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9840867361412322,
+       "layer_temperature": 0.9906572871313845
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8012813342140415,
+       "lag_days": 37.68107461787638
+      },
+      "harmonic_2": {
+       "amplitude": 0.5549272640708366,
+       "lag_days": 28.955038031424813
+      }
+     },
+     "sum_cj": 0.9999999999999994,
+     "irf_toa": 25.122894783692118,
+     "adjustment_toa": 6.848361820190587,
+     "sarf_toa": 18.274532963501528
+    }
+   }
+  },
+  "subarctic summer": {
+   "z_trop_km": 10.0,
+   "slowest_time_days": 39.19926209006113,
+   "max_imag_over_real_of_eigenvalues": 0.0,
+   "materials": {
+    "silica": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.21789489441979681,
+       "layer_temperature": 0.33950694638023354
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5327079541152407,
+       "layer_temperature": 0.6743641461663863
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9027565188727412,
+       "layer_temperature": 0.9426509100856832
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9904038450220635,
+       "layer_temperature": 0.9945429060302278
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8339154403741915,
+       "lag_days": 34.515839905789576
+      },
+      "harmonic_2": {
+       "amplitude": 0.602623626375226,
+       "lag_days": 27.462016206446936
+      }
+     },
+     "sum_cj": 0.9999999999999998,
+     "irf_toa": 13.139426660137588,
+     "adjustment_toa": 4.308090622705208,
+     "sarf_toa": 8.83133603743238
+    },
+    "calcite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.22870367363730826,
+       "layer_temperature": 0.3434201976747555
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5482100629910501,
+       "layer_temperature": 0.682663184116157
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9086015312578789,
+       "layer_temperature": 0.9467796916819519
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9910662996264139,
+       "layer_temperature": 0.9950435206611176
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8395786403727344,
+       "lag_days": 33.42472957347389
+      },
+      "harmonic_2": {
+       "amplitude": 0.6145599254099053,
+       "lag_days": 26.649522001748302
+      }
+     },
+     "sum_cj": 0.9999999999999998,
+     "irf_toa": 1.2345514680930592,
+     "adjustment_toa": -1.186591661107164,
+     "sarf_toa": 2.4211431292002232
+    },
+    "dolomite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.2295407156658305,
+       "layer_temperature": 0.3420029003118885
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5489920411989833,
+       "layer_temperature": 0.6808710834455622
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9087045602704813,
+       "layer_temperature": 0.9461956544372708
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9910710924727081,
+       "layer_temperature": 0.9949797625085212
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8396142753735195,
+       "lag_days": 33.3748047463931
+      },
+      "harmonic_2": {
+       "amplitude": 0.6147781704539196,
+       "lag_days": 26.597842713728404
+      }
+     },
+     "sum_cj": 0.9999999999999999,
+     "irf_toa": 2.713545906391346,
+     "adjustment_toa": -1.5421111215413772,
+     "sarf_toa": 4.255657027932723
+    },
+    "alumina": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.21528098317263358,
+       "layer_temperature": 0.3359996131505689
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5284798157243232,
+       "layer_temperature": 0.6684716907798244
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.90090366400457,
+       "layer_temperature": 0.9402917911179068
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.990186349230996,
+       "layer_temperature": 0.994271348182515
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8320863139404762,
+       "lag_days": 34.824567635038726
+      },
+      "harmonic_2": {
+       "amplitude": 0.5989144915880785,
+       "lag_days": 27.675912102012916
+      }
+     },
+     "sum_cj": 1.0000000000000002,
+     "irf_toa": 27.175405160630817,
+     "adjustment_toa": 5.574040564240215,
+     "sarf_toa": 21.6013645963906
+    }
+   }
+  },
+  "subarctic winter": {
+   "z_trop_km": 9.0,
+   "slowest_time_days": 46.983291159388514,
+   "max_imag_over_real_of_eigenvalues": 0.0,
+   "materials": {
+    "silica": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20014035079241843,
+       "layer_temperature": 0.30905230302494685
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.48806846360291,
+       "layer_temperature": 0.6358135322300843
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8644346071400867,
+       "layer_temperature": 0.9233773061106693
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9807626643231427,
+       "layer_temperature": 0.989989698855286
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.7896842650082331,
+       "lag_days": 38.1225757009629
+      },
+      "harmonic_2": {
+       "amplitude": 0.5441739071478031,
+       "lag_days": 28.845319565092247
+      }
+     },
+     "sum_cj": 1.0000000000000002,
+     "irf_toa": 7.675003576756012,
+     "adjustment_toa": 1.828777547275916,
+     "sarf_toa": 5.846226029480096
+    },
+    "calcite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.2057152115134817,
+       "layer_temperature": 0.3253869137083873
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.49831051857615843,
+       "layer_temperature": 0.6585310432032351
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.871211159613274,
+       "layer_temperature": 0.934298697076386
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9821276162544413,
+       "layer_temperature": 0.9919300506992546
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.7966595123594264,
+       "lag_days": 37.27879827972559
+      },
+      "harmonic_2": {
+       "amplitude": 0.5550439141818319,
+       "lag_days": 28.387206815065372
+      }
+     },
+     "sum_cj": 0.9999999999999999,
+     "irf_toa": 1.1627509425039761,
+     "adjustment_toa": -0.901548334831195,
+     "sarf_toa": 2.064299277335171
+    },
+    "dolomite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.20513341586101588,
+       "layer_temperature": 0.3242484865706942
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.49689617932300445,
+       "layer_temperature": 0.6561605244080353
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.870063327499236,
+       "layer_temperature": 0.9328071986597753
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9818858094302354,
+       "layer_temperature": 0.9916480442851493
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.7954048585689293,
+       "lag_days": 37.40012134929547
+      },
+      "harmonic_2": {
+       "amplitude": 0.5532030896882258,
+       "lag_days": 28.437507461300168
+      }
+     },
+     "sum_cj": 1.0000000000000004,
+     "irf_toa": 2.4282491725159616,
+     "adjustment_toa": -1.1808712382977204,
+     "sarf_toa": 3.609120410813682
+    },
+    "alumina": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.19712539416850253,
+       "layer_temperature": 0.2988870517571141
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.48307765758618393,
+       "layer_temperature": 0.6213848495349349
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8614022024697621,
+       "layer_temperature": 0.9168768056521235
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9801694444372101,
+       "layer_temperature": 0.9888834651242359
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.7867154432814429,
+       "lag_days": 38.53268743069038
+      },
+      "harmonic_2": {
+       "amplitude": 0.5393708518097711,
+       "lag_days": 29.091701757314063
+      }
+     },
+     "sum_cj": 1.0,
+     "irf_toa": 18.517432489403518,
+     "adjustment_toa": 2.7325648256831205,
+     "sarf_toa": 15.784867663720398
+    }
+   }
+  },
+  "US standard": {
+   "z_trop_km": 11.0,
+   "slowest_time_days": 40.00190951768694,
+   "max_imag_over_real_of_eigenvalues": 0.0,
+   "materials": {
+    "silica": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.21050099178111545,
+       "layer_temperature": 0.3139167967162627
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.517937208940898,
+       "layer_temperature": 0.645157289396954
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8946310194890926,
+       "layer_temperature": 0.932729475695172
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9890748513039007,
+       "layer_temperature": 0.9931888156539955
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8252383542812753,
+       "lag_days": 35.61533331172425
+      },
+      "harmonic_2": {
+       "amplitude": 0.5875007372986113,
+       "lag_days": 28.119834281563975
+      }
+     },
+     "sum_cj": 1.0000000000000007,
+     "irf_toa": 14.790686147938459,
+     "adjustment_toa": 5.929513779851229,
+     "sarf_toa": 8.86117236808723
+    },
+    "calcite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.21979733793619408,
+       "layer_temperature": 0.30874496014455893
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5324870235589985,
+       "layer_temperature": 0.6452189951633532
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9007668459461695,
+       "layer_temperature": 0.9351055990250341
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9898219508814098,
+       "layer_temperature": 0.9935383322157596
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.831143975953921,
+       "lag_days": 34.557741175801496
+      },
+      "harmonic_2": {
+       "amplitude": 0.5995511809303132,
+       "lag_days": 27.362614424564118
+      }
+     },
+     "sum_cj": 0.9999999999999998,
+     "irf_toa": 1.4124059570178815,
+     "adjustment_toa": -0.8168283239509059,
+     "sarf_toa": 2.2292342809687873
+    },
+    "dolomite": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.22270877357742475,
+       "layer_temperature": 0.30370752608931045
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5366397570430977,
+       "layer_temperature": 0.6410765624939757
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.9023128259574205,
+       "layer_temperature": 0.9344675981874967
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.99000093613776,
+       "layer_temperature": 0.9934894090279102
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8326082663835264,
+       "lag_days": 34.264117885318235
+      },
+      "harmonic_2": {
+       "amplitude": 0.6026737387989267,
+       "lag_days": 27.14039142093169
+      }
+     },
+     "sum_cj": 1.0000000000000004,
+     "irf_toa": 3.144721983235854,
+     "adjustment_toa": -0.8315871496806873,
+     "sarf_toa": 3.976309132916542
+    },
+    "alumina": {
+     "fractions": {
+      "10 d": {
+       "toa_longwave_adjustment": 0.21055991762176224,
+       "layer_temperature": 0.3142265955069715
+      },
+      "30 d": {
+       "toa_longwave_adjustment": 0.5176759209940144,
+       "layer_temperature": 0.644410385461166
+      },
+      "90 d": {
+       "toa_longwave_adjustment": 0.8943225042285522,
+       "layer_temperature": 0.9321816857361643
+      },
+      "180 d": {
+       "toa_longwave_adjustment": 0.9890301293822302,
+       "layer_temperature": 0.9931187952940274
+      }
+     },
+     "transfer": {
+      "harmonic_1": {
+       "amplitude": 0.8248795166442776,
+       "lag_days": 35.641094351387736
+      },
+      "harmonic_2": {
+       "amplitude": 0.5869012534876857,
+       "lag_days": 28.12366492168695
+      }
+     },
+     "sum_cj": 1.0,
+     "irf_toa": 31.376287698716965,
+     "adjustment_toa": 9.886995835343201,
+     "sarf_toa": 21.48929186337376
+    }
+   }
+  }
+ },
+ "seasonal": {
+  "silica": {
+   "annual_layer_temperature": {
+    "tropical, 0-20 N": {
+     "tropical": {
+      "band_deg": [
+       0.0,
+       20.0
+      ],
+      "response_kernel_column": "tropical",
+      "material": "silica",
+      "layer_temperature": "annual_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       16.948429845548354,
+       17.28349960420152,
+       17.174949590282974,
+       16.395161796235037,
+       15.448153379145175,
+       14.916676205031859,
+       14.449571904444646,
+       14.421588143126439,
+       14.724965659779404,
+       15.249442864190964,
+       15.852601081226437,
+       16.40865216753671
+      ],
+      "H": [
+       14.339366511075523,
+       14.716985520696642,
+       14.598092793707414,
+       13.745903123785242,
+       12.703278090953413,
+       12.106266659429709,
+       11.584305013568281,
+       11.555766650937922,
+       11.897939007102586,
+       12.485454241680578,
+       13.152372859696046,
+       13.750128003527028
+      ],
+      "A_equilibrium": [
+       6.312605212401386,
+       6.479278078476404,
+       6.428749178896623,
+       6.056965989073193,
+       5.600340106831147,
+       5.335654838704682,
+       5.104656910734854,
+       5.090105583438371,
+       5.241924779783362,
+       5.5018301464161805,
+       5.794552889504502,
+       6.055118404926072
+      ],
+      "A_time_dependent": [
+       6.010425639857816,
+       6.2460275318975365,
+       6.3808188356618665,
+       6.310861851944965,
+       6.016942696653484,
+       5.688784384196642,
+       5.406412327087882,
+       5.212353664679953,
+       5.181309970412408,
+       5.289817327237365,
+       5.504242248626303,
+       5.753785640930543
+      ],
+      "L_equilibrium": [
+       10.635824633146967,
+       10.804221525725115,
+       10.74620041138635,
+       10.338195807161844,
+       9.847813272314028,
+       9.581021366327178,
+       9.344914993709793,
+       9.331482559688068,
+       9.483040879996041,
+       9.747612717774784,
+       10.058048191721934,
+       10.35353376261064
+      ],
+      "L_time_dependent": [
+       10.938004205690538,
+       11.037472072303984,
+       10.794130754621108,
+       10.084299944290072,
+       9.431210682491692,
+       9.227891820835218,
+       9.043159577356764,
+       9.209234478446486,
+       9.543655689366997,
+       9.959625536953599,
+       10.348358832600134,
+       10.654866526606169
+      ],
+      "departure": [
+       0.30217957254357053,
+       0.23325054657886923,
+       0.04793034323475709,
+       -0.25389586287177224,
+       -0.416602589822336,
+       -0.3531295454919601,
+       -0.3017554163530285,
+       -0.12224808124158137,
+       0.060614809370955314,
+       0.2120128191788151,
+       0.29031064087820013,
+       0.30133276399552855
+      ],
+      "departure_over_L_equilibrium": [
+       0.028411485048542073,
+       0.021588834144458627,
+       0.004460213042739417,
+       -0.024559010837837337,
+       -0.04230407079240275,
+       -0.0368571921499983,
+       -0.03229086798073014,
+       -0.013100606517735149,
+       0.006391916911253536,
+       0.021750230063224553,
+       0.028863516593322175,
+       0.029104339726376438
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       0.04786923344262455,
+       0.03599946533452657,
+       0.007455625021442111,
+       -0.04191799381568298,
+       -0.07438880172905483,
+       -0.0661829815021708,
+       -0.059113750763239555,
+       -0.024016806574570636,
+       0.011563464169636634,
+       0.038534962646369124,
+       0.05010061111082978,
+       0.04976496640435351
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       false,
+       false,
+       false
+      ],
+      "n_months_outside": 5,
+      "H_annual_mean": 13.052988206346699,
+      "H_min": 11.555766650937922,
+      "H_max": 14.716985520696642,
+      "H_seasonal_half_range_over_mean": 0.12109176917135549,
+      "max_abs_departure": 0.416602589822336,
+      "max_abs_departure_over_L_equilibrium": 0.04230407079240275,
+      "rms_departure_over_L_equilibrium": 0.02654059172854695,
+      "annual_mean_departure": 1.4802973661668755e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8603741601458904,
+       "lag_days": 32.87635998355371
+      }
+     }
+    },
+    "midlatitude, 40-60 N": {
+     "midlatitude summer": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude summer",
+      "material": "silica",
+      "layer_temperature": "annual_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       7.324526048618207,
+       7.544895334288576,
+       8.38048552113733,
+       9.562990659301356,
+       10.707685210998601,
+       11.919317365986641,
+       12.911624992826681,
+       12.945683215061468,
+       11.904921423139179,
+       10.246989676766031,
+       8.609014987800313,
+       7.614481889970972
+      ],
+      "H": [
+       1.931512432594324,
+       2.1554641921278552,
+       3.070845150626144,
+       4.387588349500376,
+       5.680633959554049,
+       7.050821922212407,
+       8.167491313568668,
+       8.207818875215393,
+       7.045157067992398,
+       5.189860478096136,
+       3.3536733376220624,
+       2.2516842756183433
+      ],
+      "A_equilibrium": [
+       1.261052174488205,
+       1.411419330399076,
+       2.0338042023770826,
+       2.9276955792767767,
+       3.805172284893421,
+       4.729260809929473,
+       5.475184240800198,
+       5.496298082752731,
+       4.704405443092501,
+       3.453352072649633,
+       2.2154953291536663,
+       1.4765561813027217
+      ],
+      "A_time_dependent": [
+       1.9119810574928278,
+       1.5835686388526018,
+       1.6486982869406266,
+       2.111480590979091,
+       2.806337078098089,
+       3.6117619450426592,
+       4.452677792356389,
+       5.051718444011234,
+       5.094537377096391,
+       4.5349806550302665,
+       3.580626633009201,
+       2.601327232206096
+      ],
+      "L_equilibrium": [
+       6.063473874130002,
+       6.1334760038895,
+       6.346681318760249,
+       6.635295080024579,
+       6.90251292610518,
+       7.1900565560571685,
+       7.436440752026483,
+       7.449385132308737,
+       7.200515980046678,
+       6.793637604116398,
+       6.393519658646646,
+       6.13792570866825
+      ],
+      "L_time_dependent": [
+       5.41254499112538,
+       5.961326695435974,
+       6.731787234196704,
+       7.451510068322265,
+       7.901348132900512,
+       8.307555420943983,
+       8.458947200470291,
+       7.893964771050234,
+       6.810384046042787,
+       5.712009021735764,
+       5.028388354791112,
+       5.013154657764876
+      ],
+      "departure": [
+       -0.6509288830046227,
+       -0.17214930845352594,
+       0.3851059154364558,
+       0.8162149882976859,
+       0.9988352067953326,
+       1.117498864886814,
+       1.0225064484438082,
+       0.4445796387414971,
+       -0.39013193400389046,
+       -1.0816285823806338,
+       -1.3651313038555344,
+       -1.1247710509033748
+      ],
+      "departure_over_L_equilibrium": [
+       -0.10735246766409447,
+       -0.02806716914590661,
+       0.060678312978802884,
+       0.12301110628145003,
+       0.14470602481854916,
+       0.1554228198588218,
+       0.13749944127036418,
+       0.05968004484199779,
+       -0.0541811080046185,
+       -0.1592119929572419,
+       -0.2135179645548317,
+       -0.18324937516186018
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       -0.5161791844725225,
+       -0.12196893208544275,
+       0.18935250255966102,
+       0.2787909351215108,
+       0.26249408226815907,
+       0.23629461554341286,
+       0.18675288419049968,
+       0.08088710474720771,
+       -0.08292906271008654,
+       -0.31321121033301974,
+       -0.6161743091451352,
+       -0.7617529662237591
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 4.874379279560681,
+      "H_min": 1.931512432594324,
+      "H_max": 8.207818875215393,
+      "H_seasonal_half_range_over_mean": 0.6438057117281548,
+      "max_abs_departure": 1.3651313038555344,
+      "max_abs_departure_over_L_equilibrium": 0.2135179645548317,
+      "rms_departure_over_L_equilibrium": 0.13106744597614306,
+      "annual_mean_departure": 9.62193288008469e-16,
+      "annual_harmonic": {
+       "amplitude": 0.8300483946974644,
+       "lag_days": 35.39355676504298
+      }
+     },
+     "midlatitude winter": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude winter",
+      "material": "silica",
+      "layer_temperature": "annual_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       7.324526048618207,
+       7.544895334288576,
+       8.38048552113733,
+       9.562990659301356,
+       10.707685210998601,
+       11.919317365986641,
+       12.911624992826681,
+       12.945683215061468,
+       11.904921423139179,
+       10.246989676766031,
+       8.609014987800313,
+       7.614481889970972
+      ],
+      "H": [
+       1.931512432594324,
+       2.1554641921278552,
+       3.070845150626144,
+       4.387588349500376,
+       5.680633959554049,
+       7.050821922212407,
+       8.167491313568668,
+       8.207818875215393,
+       7.045157067992398,
+       5.189860478096136,
+       3.3536733376220624,
+       2.2516842756183433
+      ],
+      "A_equilibrium": [
+       1.261052174488205,
+       1.411419330399076,
+       2.0338042023770826,
+       2.9276955792767767,
+       3.805172284893421,
+       4.729260809929473,
+       5.475184240800198,
+       5.496298082752731,
+       4.704405443092501,
+       3.453352072649633,
+       2.2154953291536663,
+       1.4765561813027217
+      ],
+      "A_time_dependent": [
+       2.0021366157898237,
+       1.651901533744908,
+       1.68246548258737,
+       2.1033236281560814,
+       2.761281499264075,
+       3.5408144457147657,
+       4.365720409852482,
+       4.968478575375547,
+       5.04475851709827,
+       4.539230892247961,
+       3.638496433836643,
+       2.6910876974475606
+      ],
+      "L_equilibrium": [
+       6.063473874130002,
+       6.1334760038895,
+       6.346681318760249,
+       6.635295080024579,
+       6.90251292610518,
+       7.1900565560571685,
+       7.436440752026483,
+       7.449385132308737,
+       7.200515980046678,
+       6.793637604116398,
+       6.393519658646646,
+       6.13792570866825
+      ],
+      "L_time_dependent": [
+       5.322389432828383,
+       5.8929938005436675,
+       6.698020038549961,
+       7.459667031145274,
+       7.9464037117345265,
+       8.378502920271876,
+       8.545904582974199,
+       7.977204639685921,
+       6.860162906040909,
+       5.70775878451807,
+       4.97051855396367,
+       4.9233941925234115
+      ],
+      "departure": [
+       -0.7410844413016191,
+       -0.2404822033458327,
+       0.35133871978971243,
+       0.8243719511206953,
+       1.0438907856293467,
+       1.1884463642147072,
+       1.1094638309477158,
+       0.5278195073771839,
+       -0.340353074005769,
+       -1.085878819598328,
+       -1.4230011046829762,
+       -1.214531516144839
+      ],
+      "departure_over_L_equilibrium": [
+       -0.12222109910681378,
+       -0.03920814285298135,
+       0.05535786376278026,
+       0.12424043560661685,
+       0.15123344161825042,
+       0.16529026648803147,
+       0.14919285555329398,
+       0.07085410379549008,
+       -0.047267872878682594,
+       -0.15983761320155976,
+       -0.2225692858797264,
+       -0.1978732838733489
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       -0.5876715145448972,
+       -0.17038324342478497,
+       0.1727495298608748,
+       0.281577072751648,
+       0.274334696952778,
+       0.25129643129841056,
+       0.20263497667898892,
+       0.09603181985952881,
+       -0.07234773408093703,
+       -0.3144419673274646,
+       -0.6422947888707902,
+       -0.8225433827199814
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 4.874379279560681,
+      "H_min": 1.931512432594324,
+      "H_max": 8.207818875215393,
+      "H_seasonal_half_range_over_mean": 0.6438057117281548,
+      "max_abs_departure": 1.4230011046829762,
+      "max_abs_departure_over_L_equilibrium": 0.2225692858797264,
+      "rms_departure_over_L_equilibrium": 0.13811828583181646,
+      "annual_mean_departure": -2.220446049250313e-16,
+      "annual_harmonic": {
+       "amplitude": 0.8017824821445048,
+       "lag_days": 37.62749297833438
+      }
+     }
+    }
+   },
+   "monthly_layer_temperature": {
+    "tropical, 0-20 N": {
+     "tropical": {
+      "band_deg": [
+       0.0,
+       20.0
+      ],
+      "response_kernel_column": "tropical",
+      "material": "silica",
+      "layer_temperature": "monthly_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       17.23038765145495,
+       17.591139260161988,
+       17.39757012041863,
+       16.520071961957488,
+       15.44912096981681,
+       14.749734143824835,
+       14.12145758255831,
+       14.072534933850651,
+       14.457064553072977,
+       15.14185628897818,
+       15.891394487157301,
+       16.59478481272683
+      ],
+      "H": [
+       14.925052795066081,
+       15.356009389140567,
+       15.060539462757706,
+       14.005389869817483,
+       12.705284991782692,
+       11.759404144631489,
+       10.902511682665203,
+       10.83045652253914,
+       11.341280433924213,
+       12.261922306912094,
+       13.232964091272347,
+       14.136786548372886
+      ],
+      "A_equilibrium": [
+       6.57039697647443,
+       6.760708125323276,
+       6.6322815132443464,
+       6.1708680723716585,
+       5.60083609892412,
+       5.183059081065506,
+       4.804957133193163,
+       4.771306312517609,
+       4.997105051706735,
+       5.403254821965288,
+       5.829773049805522,
+       6.225230815935062
+      ],
+      "A_time_dependent": [
+       6.1473361737941925,
+       6.46580771952056,
+       6.616332258766631,
+       6.5008062489263025,
+       6.129773877679035,
+       5.6911848688309465,
+       5.269227466609211,
+       4.968471292383004,
+       4.911318894371772,
+       5.077382636964015,
+       5.399281394971775,
+       5.772854219709263
+      ],
+      "L_equilibrium": [
+       10.65999067498052,
+       10.830431134838712,
+       10.765288607174284,
+       10.34920388958583,
+       9.848284870892691,
+       9.566675062759328,
+       9.316500449365147,
+       9.301228621333042,
+       9.459959501366242,
+       9.738601467012892,
+       10.061621437351778,
+       10.369553996791767
+      ],
+      "L_time_dependent": [
+       11.083051477660758,
+       11.125331540641428,
+       10.781237861652,
+       10.019265713031185,
+       9.319347092137775,
+       9.058549274993888,
+       8.8522301159491,
+       9.104063641467647,
+       9.545745658701204,
+       10.064473652014165,
+       10.492113092185527,
+       10.821930593017566
+      ],
+      "departure": [
+       0.42306080268023827,
+       0.29490040580271604,
+       0.015949254477716224,
+       -0.32993817655464497,
+       -0.5289377787549157,
+       -0.5081257877654402,
+       -0.4642703334160476,
+       -0.19716497986539494,
+       0.08578615733496164,
+       0.32587218500127335,
+       0.43049165483374807,
+       0.4523765962257986
+      ],
+      "departure_over_L_equilibrium": [
+       0.0396867891895235,
+       0.02722887040517688,
+       0.0014815445325903481,
+       -0.031880536906481696,
+       -0.053708618880250816,
+       -0.053114147227958715,
+       -0.04983312521040927,
+       -0.021197735040420655,
+       0.009068342979964353,
+       0.03346190786275472,
+       0.04278551499022146,
+       0.04362546319405437
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       0.0643889256912519,
+       0.043619751117212266,
+       0.002404791540568103,
+       -0.05346706049864382,
+       -0.09443907470467147,
+       -0.09803588572271923,
+       -0.09662319986349473,
+       -0.04132306059414568,
+       0.017167171081516858,
+       0.060310349176303714,
+       0.07384363870701777,
+       0.07266824469669875
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       false,
+       false,
+       false
+      ],
+      "n_months_outside": 5,
+      "H_annual_mean": 13.043133519906826,
+      "H_min": 10.83045652253914,
+      "H_max": 15.356009389140567,
+      "H_seasonal_half_range_over_mean": 0.17348411176249903,
+      "max_abs_departure": 0.5289377787549157,
+      "max_abs_departure_over_L_equilibrium": 0.053708618880250816,
+      "rms_departure_over_L_equilibrium": 0.03753791904895714,
+      "annual_mean_departure": 7.401486830834377e-16,
+      "annual_harmonic": {
+       "amplitude": 0.8603741601458904,
+       "lag_days": 32.87635998355371
+      }
+     }
+    },
+    "midlatitude, 40-60 N": {
+     "midlatitude summer": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude summer",
+      "material": "silica",
+      "layer_temperature": "monthly_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       7.546025631835586,
+       7.668102858754468,
+       8.421908737169094,
+       9.518003449977494,
+       10.516113612520098,
+       11.547740748961603,
+       12.494476858343328,
+       12.619657450984366,
+       11.831054413736641,
+       10.472618919867436,
+       9.008243162677246,
+       7.958021336748427
+      ],
+      "H": [
+       2.3923155417415494,
+       2.411795346222762,
+       3.1570332059963797,
+       4.293989258882819,
+       5.282029219385986,
+       6.277639290146887,
+       7.299459885103249,
+       7.529426084155951,
+       6.891460696183964,
+       5.659235937775741,
+       4.184149085352208,
+       2.9663344717602715
+      ],
+      "A_equilibrium": [
+       1.5863101747257127,
+       1.5921141124843954,
+       2.095752014493178,
+       2.862601142307548,
+       3.527638715280178,
+       4.192557448457426,
+       4.87137564126138,
+       5.024865885562276,
+       4.595862973270727,
+       3.773748152759033,
+       2.7877286556500467,
+       1.9748174128999538
+      ],
+      "A_time_dependent": [
+       2.3132118589886552,
+       1.9010554374446293,
+       1.8572508786670325,
+       2.2053549805968764,
+       2.7586165078392964,
+       3.3606654333993355,
+       4.018288024423333,
+       4.553865000373829,
+       4.706995322235919,
+       4.4240304411476865,
+       3.7891802816012268,
+       2.9968581624340196
+      ],
+      "L_equilibrium": [
+       5.959715457109873,
+       6.075988746270072,
+       6.3261567226759166,
+       6.655402307669945,
+       6.98847489723992,
+       7.355183300504177,
+       7.623101217081948,
+       7.59479156542209,
+       7.235191440465915,
+       6.698870767108403,
+       6.220514507027199,
+       5.983203923848473
+      ],
+      "L_time_dependent": [
+       5.232813772846931,
+       5.767047421309838,
+       6.564657858502061,
+       7.312648469380617,
+       7.757497104680802,
+       8.187075315562268,
+       8.476188833919995,
+       8.065792450610537,
+       7.1240590915007225,
+       6.04858847871975,
+       5.219062881076019,
+       4.961163174314407
+      ],
+      "departure": [
+       -0.7269016842629421,
+       -0.30894132496023374,
+       0.2385011358261444,
+       0.6572461617106722,
+       0.7690222074408819,
+       0.8318920150580906,
+       0.8530876168380468,
+       0.47100088518844707,
+       -0.1111323489651923,
+       -0.6502822883886532,
+       -1.00145162595118,
+       -1.0220407495340655
+      ],
+      "departure_over_L_equilibrium": [
+       -0.12196919290765076,
+       -0.050846263523757616,
+       0.0377007946975522,
+       0.09875378396783559,
+       0.11004149242127281,
+       0.11310282573121824,
+       0.11190821065401002,
+       0.062016301715618,
+       -0.015359973523801586,
+       -0.0970734189382415,
+       -0.16099176761341186,
+       -0.17081830446398624
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       -0.4582342695927231,
+       -0.19404471233418685,
+       0.11380217419656014,
+       0.22959753351487336,
+       0.21799914036259332,
+       0.19842113680855344,
+       0.17512252793897676,
+       0.09373402114905255,
+       -0.02418095352527515,
+       -0.17231735189144085,
+       -0.3592356895716811,
+       -0.517536832953702
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 4.862072335225647,
+      "H_min": 2.3923155417415494,
+      "H_max": 7.529426084155951,
+      "H_seasonal_half_range_over_mean": 0.5282840513494736,
+      "max_abs_departure": 1.0220407495340655,
+      "max_abs_departure_over_L_equilibrium": 0.17081830446398624,
+      "rms_departure_over_L_equilibrium": 0.1059334518557403,
+      "annual_mean_departure": 1.3322676295501878e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8300483946974644,
+       "lag_days": 35.39355676504298
+      }
+     },
+     "midlatitude winter": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude winter",
+      "material": "silica",
+      "layer_temperature": "monthly_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       7.546025631835586,
+       7.668102858754468,
+       8.421908737169094,
+       9.518003449977494,
+       10.516113612520098,
+       11.547740748961603,
+       12.494476858343328,
+       12.619657450984366,
+       11.831054413736641,
+       10.472618919867436,
+       9.008243162677246,
+       7.958021336748427
+      ],
+      "H": [
+       2.3923155417415494,
+       2.411795346222762,
+       3.1570332059963797,
+       4.293989258882819,
+       5.282029219385986,
+       6.277639290146887,
+       7.299459885103249,
+       7.529426084155951,
+       6.891460696183964,
+       5.659235937775741,
+       4.184149085352208,
+       2.9663344717602715
+      ],
+      "A_equilibrium": [
+       1.5863101747257127,
+       1.5921141124843954,
+       2.095752014493178,
+       2.862601142307548,
+       3.527638715280178,
+       4.192557448457426,
+       4.87137564126138,
+       5.024865885562276,
+       4.595862973270727,
+       3.773748152759033,
+       2.7877286556500467,
+       1.9748174128999538
+      ],
+      "A_time_dependent": [
+       2.388334643173915,
+       1.9664916843216258,
+       1.8961561905617987,
+       2.2067303148543536,
+       2.7266079496446203,
+       3.308121206626263,
+       3.952269157574718,
+       4.48623525803772,
+       4.659950559265898,
+       4.414013881886726,
+       3.820285027475706,
+       3.060176455728511
+      ],
+      "L_equilibrium": [
+       5.959715457109873,
+       6.075988746270072,
+       6.3261567226759166,
+       6.655402307669945,
+       6.98847489723992,
+       7.355183300504177,
+       7.623101217081948,
+       7.59479156542209,
+       7.235191440465915,
+       6.698870767108403,
+       6.220514507027199,
+       5.983203923848473
+      ],
+      "L_time_dependent": [
+       5.15769098866167,
+       5.701611174432842,
+       6.525752546607295,
+       7.31127313512314,
+       7.789505662875477,
+       8.23961954233534,
+       8.54220770076861,
+       8.133422192946647,
+       7.1711038544707435,
+       6.05860503798071,
+       5.187958135201541,
+       4.897844881019916
+      ],
+      "departure": [
+       -0.8020244684482023,
+       -0.37437757183722997,
+       0.19959582393137865,
+       0.655870827453195,
+       0.8010307656355575,
+       0.8844362418311631,
+       0.9191064836866625,
+       0.5386306275245563,
+       -0.06408758599517128,
+       -0.6402657291276928,
+       -1.0325563718256587,
+       -1.085359042828557
+      ],
+      "departure_over_L_equilibrium": [
+       -0.13457428869215496,
+       -0.06161590935583165,
+       0.03155088194636935,
+       0.09854713466342131,
+       0.11462168461847413,
+       0.12024666221038127,
+       0.12056857931088678,
+       0.07092105463128943,
+       -0.008857759538570596,
+       -0.09557815807873336,
+       -0.16599211699598146,
+       -0.18140097791125268
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       -0.505591202292376,
+       -0.2351449364725729,
+       0.09523828322772604,
+       0.22911708437470132,
+       0.2270727901261104,
+       0.21095387545770544,
+       0.18867493524861323,
+       0.1071930355538801,
+       -0.013944625061256391,
+       -0.1696630785124298,
+       -0.3703934275428559,
+       -0.5495996924772621
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 4.862072335225647,
+      "H_min": 2.3923155417415494,
+      "H_max": 7.529426084155951,
+      "H_seasonal_half_range_over_mean": 0.5282840513494736,
+      "max_abs_departure": 1.085359042828557,
+      "max_abs_departure_over_L_equilibrium": 0.18140097791125268,
+      "rms_departure_over_L_equilibrium": 0.11159863571710044,
+      "annual_mean_departure": 7.401486830834377e-17,
+      "annual_harmonic": {
+       "amplitude": 0.8017824821445048,
+       "lag_days": 37.62749297833438
+      }
+     }
+    }
+   }
+  },
+  "alumina": {
+   "annual_layer_temperature": {
+    "tropical, 0-20 N": {
+     "tropical": {
+      "band_deg": [
+       0.0,
+       20.0
+      ],
+      "response_kernel_column": "tropical",
+      "material": "alumina",
+      "layer_temperature": "annual_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       35.602682703305234,
+       36.20764035771913,
+       35.896744219042304,
+       34.14964653683961,
+       32.2086869527364,
+       31.26188065968514,
+       30.353498677874743,
+       30.26228924049944,
+       30.80484804169707,
+       31.8551080128045,
+       33.176991031747725,
+       34.451707450845525
+      ],
+      "H": [
+       24.507765496754196,
+       25.145809350121887,
+       24.832201105959374,
+       23.028222015912398,
+       21.01718505330031,
+       20.03011255445019,
+       19.082860048512075,
+       18.990331373661885,
+       19.55557100017802,
+       20.644921938493237,
+       22.015402885310802,
+       23.32243108329637
+      ],
+      "A_equilibrium": [
+       11.275061583634558,
+       11.569624996135028,
+       11.42940462527966,
+       10.607154359584076,
+       9.686696005961027,
+       9.227417550930442,
+       8.787996715102581,
+       8.740215336981139,
+       9.003311637145531,
+       9.508605977668113,
+       10.138063201518632,
+       10.73387565678254
+      ],
+      "A_time_dependent": [
+       10.631889418920105,
+       11.115087720060552,
+       11.366875321357634,
+       11.182800474039455,
+       10.545684873106978,
+       9.895044267670464,
+       9.361570277561734,
+       8.986635688054381,
+       8.912145206021567,
+       9.10548923135033,
+       9.534119826003705,
+       10.070085342576377
+      ],
+      "L_equilibrium": [
+       24.327621119670674,
+       24.638015361584102,
+       24.467339593762645,
+       23.542492177255536,
+       22.521990946775375,
+       22.0344631087547,
+       21.56550196277216,
+       21.522073903518304,
+       21.80153640455154,
+       22.34650203513639,
+       23.038927830229092,
+       23.717831794062985
+      ],
+      "L_time_dependent": [
+       24.97079328438513,
+       25.092552637658578,
+       24.529868897684672,
+       22.96684606280016,
+       21.663002079629422,
+       21.366836392014676,
+       20.991928400313007,
+       21.27565355244506,
+       21.892702835675504,
+       22.74961878145417,
+       23.642871205744022,
+       24.38162210826915
+      ],
+      "departure": [
+       0.643172164714457,
+       0.45453727607447547,
+       0.06252930392202671,
+       -0.5756461144553775,
+       -0.8589888671459533,
+       -0.667626716740024,
+       -0.5735735624591527,
+       -0.2464203510732439,
+       0.09116643112396261,
+       0.4031167463177816,
+       0.6039433755149304,
+       0.6637903142061639
+      ],
+      "departure_over_L_equilibrium": [
+       0.026437939063199443,
+       0.018448615661762903,
+       0.0025556233313558554,
+       -0.024451366920767662,
+       -0.03814000588029454,
+       -0.030299205088176785,
+       -0.026596810194786772,
+       -0.011449656393613653,
+       0.004181651670426753,
+       0.018039366773553348,
+       0.02621403999202184,
+       0.02798697283839929
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       0.05704378286039729,
+       0.03928712263589521,
+       0.005470915237677721,
+       -0.05426960850581508,
+       -0.08867717812320594,
+       -0.07235249874139535,
+       -0.06526783987907503,
+       -0.02819385353477541,
+       0.010125877543528708,
+       0.0423949364675054,
+       0.05957186925254742,
+       0.06184069346720323
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       false,
+       false,
+       false
+      ],
+      "n_months_outside": 5,
+      "H_annual_mean": 21.847734492162562,
+      "H_min": 18.990331373661885,
+      "H_max": 25.145809350121887,
+      "H_seasonal_half_range_over_mean": 0.14087222587468182,
+      "max_abs_departure": 0.8589888671459533,
+      "max_abs_departure_over_L_equilibrium": 0.03814000588029454,
+      "rms_departure_over_L_equilibrium": 0.023573033540977298,
+      "annual_mean_departure": 3.848773152033876e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8602461437768495,
+       "lag_days": 32.79983252886771
+      }
+     }
+    },
+    "midlatitude, 40-60 N": {
+     "midlatitude summer": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude summer",
+      "material": "alumina",
+      "layer_temperature": "annual_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       16.576914228154333,
+       17.058032207047184,
+       18.79129522955726,
+       21.18022080517343,
+       23.38448833914579,
+       25.631556341133567,
+       27.446664480746723,
+       27.49564582212589,
+       25.613225447955905,
+       22.467197188847283,
+       19.192361889881756,
+       17.14961486705124
+      ],
+      "H": [
+       0.041431132077426866,
+       0.5317950122164777,
+       2.341870156577358,
+       4.854847834760939,
+       7.196365034748174,
+       9.582708050150272,
+       11.491108894047041,
+       11.521828396134842,
+       9.514557816962048,
+       6.1883092807586815,
+       2.741585568980514,
+       0.6208362922947894
+      ],
+      "A_equilibrium": [
+       -0.23821096321826649,
+       0.14480973540527667,
+       1.5944527136712843,
+       3.6007176887549126,
+       5.4692534829525465,
+       7.3468709856271115,
+       8.812740842700324,
+       8.803952499118125,
+       7.182204178379788,
+       4.567305100579132,
+       1.8612768061216183,
+       0.21523915532973759
+      ],
+      "A_time_dependent": [
+       1.176988496747546,
+       0.47811962511153183,
+       0.6682459646904958,
+       1.7420108054272252,
+       3.288670542309501,
+       5.006821081682851,
+       6.737336550295091,
+       7.934889769879161,
+       7.999089325965478,
+       6.836079917150666,
+       4.810030575268957,
+       2.682329570893075
+      ],
+      "L_equilibrium": [
+       16.815125191372598,
+       16.913222471641905,
+       17.196842515885976,
+       17.57950311641852,
+       17.915234856193244,
+       18.284685355506454,
+       18.633923638046397,
+       18.691693323007765,
+       18.431021269576117,
+       17.899892088268153,
+       17.331085083760136,
+       16.934375711721504
+      ],
+      "L_time_dependent": [
+       15.399925731406787,
+       16.579912581935652,
+       18.123049264866765,
+       19.438209999746206,
+       20.09581779683629,
+       20.624735259450716,
+       20.709327930451632,
+       19.56075605224673,
+       17.614136121990427,
+       15.631117271696617,
+       14.382331314612799,
+       14.467285296158167
+      ],
+      "departure": [
+       -1.4151994599658106,
+       -0.3333098897062534,
+       0.926206748980789,
+       1.858706883327688,
+       2.1805829406430455,
+       2.340049903944262,
+       2.075404292405235,
+       0.8690627292389657,
+       -0.8168851475856904,
+       -2.2687748165715362,
+       -2.9487537691473378,
+       -2.4670904155633373
+      ],
+      "departure_over_L_equilibrium": [
+       -0.08416229102426859,
+       -0.019707059980149145,
+       0.05385911676083469,
+       0.10573148006622177,
+       0.12171668181560145,
+       0.12797868043376276,
+       0.11137773947767572,
+       0.04649459598019559,
+       -0.04432120909838641,
+       -0.12674796056779158,
+       -0.1701424783789463,
+       -0.14568534781330533
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       5.94095015966629,
+       -2.3017091273139916,
+       0.5808932062012456,
+       0.5162045580891981,
+       0.39869845993421943,
+       0.31850973135667776,
+       0.2355004339114671,
+       0.09871279170645435,
+       -0.11373738859230943,
+       -0.49674255750592566,
+       -1.5842639630220916,
+       -11.46208928289029
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 5.5522702891423785,
+      "H_min": 0.041431132077426866,
+      "H_max": 11.521828396134842,
+      "H_seasonal_half_range_over_mean": 1.033847117143023,
+      "max_abs_departure": 2.9487537691473378,
+      "max_abs_departure_over_L_equilibrium": 0.1701424783789463,
+      "rms_departure_over_L_equilibrium": 0.10626772399757739,
+      "annual_mean_departure": 1.6283271027835629e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8293763783287775,
+       "lag_days": 35.4682113203518
+      }
+     },
+     "midlatitude winter": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude winter",
+      "material": "alumina",
+      "layer_temperature": "annual_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       16.576914228154333,
+       17.058032207047184,
+       18.79129522955726,
+       21.18022080517343,
+       23.38448833914579,
+       25.631556341133567,
+       27.446664480746723,
+       27.49564582212589,
+       25.613225447955905,
+       22.467197188847283,
+       19.192361889881756,
+       17.14961486705124
+      ],
+      "H": [
+       0.041431132077426866,
+       0.5317950122164777,
+       2.341870156577358,
+       4.854847834760939,
+       7.196365034748174,
+       9.582708050150272,
+       11.491108894047041,
+       11.521828396134842,
+       9.514557816962048,
+       6.1883092807586815,
+       2.741585568980514,
+       0.6208362922947894
+      ],
+      "A_equilibrium": [
+       -0.23821096321826649,
+       0.14480973540527667,
+       1.5944527136712843,
+       3.6007176887549126,
+       5.4692534829525465,
+       7.3468709856271115,
+       8.812740842700324,
+       8.803952499118125,
+       7.182204178379788,
+       4.567305100579132,
+       1.8612768061216183,
+       0.21523915532973759
+      ],
+      "A_time_dependent": [
+       1.3710807658296282,
+       0.6249513356188754,
+       0.7383746978216152,
+       1.7191855753954652,
+       3.186323782440301,
+       4.852427009682627,
+       6.554385474306049,
+       7.76406756246358,
+       7.898503439368453,
+       6.845756929852997,
+       4.931696690474686,
+       2.873858962167268
+      ],
+      "L_equilibrium": [
+       16.815125191372598,
+       16.913222471641905,
+       17.196842515885976,
+       17.57950311641852,
+       17.915234856193244,
+       18.284685355506454,
+       18.633923638046397,
+       18.691693323007765,
+       18.431021269576117,
+       17.899892088268153,
+       17.331085083760136,
+       16.934375711721504
+      ],
+      "L_time_dependent": [
+       15.205833462324705,
+       16.43308087142831,
+       18.052920531735644,
+       19.461035229777966,
+       20.19816455670549,
+       20.77912933145094,
+       20.892279006440674,
+       19.73157825966231,
+       17.71472200858745,
+       15.621440258994287,
+       14.26066519940707,
+       14.275755904883972
+      ],
+      "departure": [
+       -1.609291729047893,
+       -0.48014160021359586,
+       0.8560780158496684,
+       1.881532113359448,
+       2.282929700512245,
+       2.4944439759444847,
+       2.2583553683942768,
+       1.0398849366545448,
+       -0.7162992609886665,
+       -2.278451829273866,
+       -3.0704198843530666,
+       -2.6586198068375317
+      ],
+      "departure_over_L_equilibrium": [
+       -0.09570501026501893,
+       -0.02838853453377324,
+       0.049781116217052446,
+       0.10702988024742155,
+       0.12742951565176064,
+       0.13642258138137883,
+       0.12119591194326937,
+       0.05563353296485672,
+       -0.03886378570736358,
+       -0.12728857906172497,
+       -0.17716258788840422,
+       -0.15699544241228267
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       6.755741664053273,
+       -3.3156721049853832,
+       0.5369102567353774,
+       0.5225436360188684,
+       0.41741157319331595,
+       0.3395246739495541,
+       0.2562602723379632,
+       0.1181156914191334,
+       -0.09973251152409514,
+       -0.49886131517357146,
+       -1.649630981407308,
+       -12.351933841984474
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 5.5522702891423785,
+      "H_min": 0.041431132077426866,
+      "H_max": 11.521828396134842,
+      "H_seasonal_half_range_over_mean": 1.033847117143023,
+      "max_abs_departure": 3.0704198843530666,
+      "max_abs_departure_over_L_equilibrium": 0.17716258788840422,
+      "rms_departure_over_L_equilibrium": 0.11190724641301356,
+      "annual_mean_departure": 3.9968028886505635e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8012813342140415,
+       "lag_days": 37.68107461787638
+      }
+     }
+    }
+   },
+   "monthly_layer_temperature": {
+    "tropical, 0-20 N": {
+     "tropical": {
+      "band_deg": [
+       0.0,
+       20.0
+      ],
+      "response_kernel_column": "tropical",
+      "material": "alumina",
+      "layer_temperature": "monthly_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       36.41045688468605,
+       37.08937575934357,
+       36.53381811258932,
+       34.50655919386106,
+       32.211594692267695,
+       30.787532048353693,
+       29.42383962799243,
+       29.27366402136802,
+       30.044996658944513,
+       31.549173670969296,
+       33.28773649351421,
+       34.98403210952472
+      ],
+      "H": [
+       26.17001369948855,
+       26.960257960226258,
+       26.143176315140668,
+       23.762676610429686,
+       21.023169306638337,
+       19.054011654703498,
+       17.169847136236182,
+       16.955982089096388,
+       17.991977295867443,
+       20.01537789625423,
+       22.243294289849118,
+       24.417850838659366
+      ],
+      "A_equilibrium": [
+       12.039301491384096,
+       12.404380845811831,
+       12.03209186535676,
+       10.943795530686582,
+       9.688170017506556,
+       8.778896286644766,
+       7.909752223626315,
+       7.806362238365106,
+       8.28507051415322,
+       9.218551381657758,
+       10.242005191511717,
+       11.23725377950806
+      ],
+      "A_time_dependent": [
+       11.038469185729976,
+       11.76717321371125,
+       12.064796163896549,
+       11.744757447480005,
+       10.878902545438258,
+       9.901949893151892,
+       8.958444020727692,
+       8.271694220534162,
+       8.121133056361154,
+       8.483087384020974,
+       9.226918191171627,
+       10.128306043989191
+      ],
+      "L_equilibrium": [
+       24.371155393301954,
+       24.68499491353174,
+       24.50172624723256,
+       23.562763663174476,
+       22.523424674761138,
+       22.008635761708927,
+       21.514087404366116,
+       21.467301783002913,
+       21.759926144791294,
+       22.33062228931154,
+       23.045731302002494,
+       23.74677833001666
+      ],
+      "L_time_dependent": [
+       25.371987698956072,
+       25.32220254563232,
+       24.469021948692774,
+       22.761801746381053,
+       21.332692146829437,
+       20.885582155201803,
+       20.46539560726474,
+       21.00196980083386,
+       21.92386360258336,
+       23.06608628694832,
+       24.060818302342582,
+       24.855726065535528
+      ],
+      "departure": [
+       1.000832305654118,
+       0.63720763210058,
+       -0.0327042985397874,
+       -0.8009619167934225,
+       -1.1907325279317007,
+       -1.1230536065071242,
+       -1.0486917971013767,
+       -0.46533198216905447,
+       0.16393745779206625,
+       0.7354639976367814,
+       1.0150870003400883,
+       1.1089477355188677
+      ],
+      "departure_over_L_equilibrium": [
+       0.04106626417593569,
+       0.02581356140978087,
+       -0.0013347752811286638,
+       -0.03399269832024082,
+       -0.0528664066466761,
+       -0.05102786100268131,
+       -0.048744423939104796,
+       -0.021676314372097227,
+       0.007533916094256056,
+       0.0329352217823687,
+       0.044046638704491235,
+       0.04669887089976848
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       0.08313042964912556,
+       0.05136956370665808,
+       -0.0027180891656878726,
+       -0.07318867704970476,
+       -0.12290582491637149,
+       -0.1279265148872544,
+       -0.13258212993941199,
+       -0.05960932479947399,
+       0.0197870926399498,
+       0.07978086438831825,
+       0.09911018217227265,
+       0.09868494182636631
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       false,
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       false,
+       false,
+       false
+      ],
+      "n_months_outside": 6,
+      "H_annual_mean": 21.825636257715814,
+      "H_min": 16.955982089096388,
+      "H_max": 26.960257960226258,
+      "H_seasonal_half_range_over_mean": 0.22918635115604366,
+      "max_abs_departure": 1.1907325279317007,
+      "max_abs_departure_over_L_equilibrium": 0.0528664066466761,
+      "rms_departure_over_L_equilibrium": 0.037657473627827696,
+      "annual_mean_departure": 2.960594732333751e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8602461437768495,
+       "lag_days": 32.79983252886771
+      }
+     }
+    },
+    "midlatitude, 40-60 N": {
+     "midlatitude summer": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude summer",
+      "material": "alumina",
+      "layer_temperature": "monthly_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       17.174527531314958,
+       17.389624445398326,
+       18.90227657487644,
+       21.059420399190202,
+       22.871851453111194,
+       24.640009205300792,
+       26.335108255752065,
+       26.62515667939558,
+       25.415580977238445,
+       23.077117760681276,
+       20.273891794629634,
+       18.07914652148864
+      ],
+      "H": [
+       1.2710548885595834,
+       1.2140622680044952,
+       2.570217970645314,
+       4.606295960990398,
+       6.141599117973935,
+       7.542578584526311,
+       9.204063208315782,
+       9.7307768302258,
+       9.107898489618687,
+       7.443260211299294,
+       4.966911343180767,
+       2.533410597311702
+      ],
+      "A_equilibrium": [
+       0.8337992271271614,
+       0.7383789001738562,
+       1.8019289110077943,
+       3.3907118847776636,
+       4.578271254782666,
+       5.637853516369522,
+       6.8881310065610055,
+       7.299615169226734,
+       6.827053924900979,
+       5.5776487751389565,
+       3.694121162631168,
+       1.835340003155742
+      ],
+      "A_time_dependent": [
+       2.4789035086270257,
+       1.5154114734752178,
+       1.3524134524359082,
+       2.0529889345758,
+       3.139275578141727,
+       4.207940815017433,
+       5.355194420302138,
+       6.348986602640843,
+       6.760853481947419,
+       6.47295995354147,
+       5.467605770298201,
+       3.9503197448500638
+      ],
+      "L_equilibrium": [
+       16.340728304187795,
+       16.65124554522447,
+       17.100347663868643,
+       17.66870851441254,
+       18.293580198328527,
+       19.00215568893127,
+       19.446977249191058,
+       19.325541510168847,
+       18.588527052337465,
+       17.499468985542318,
+       16.579770631998464,
+       16.243806518332896
+      ],
+      "L_time_dependent": [
+       14.695624022687932,
+       15.874212971923107,
+       17.54986312244053,
+       19.0064314646144,
+       19.732575874969466,
+       20.43206839028336,
+       20.979913835449928,
+       20.276170076754738,
+       18.654727495291027,
+       16.604157807139806,
+       14.806286024331433,
+       14.128826776638576
+      ],
+      "departure": [
+       -1.6451042814998633,
+       -0.7770325733013621,
+       0.4495154585718879,
+       1.3377229502018615,
+       1.438995676640939,
+       1.4299127013520874,
+       1.5329365862588702,
+       0.9506285665858911,
+       0.06620044295356209,
+       -0.8953111784025118,
+       -1.7734846076670312,
+       -2.11497974169432
+      ],
+      "departure_over_L_equilibrium": [
+       -0.10067508931522083,
+       -0.046665132118252434,
+       0.0262869192725052,
+       0.07571141654811203,
+       0.07866123858972227,
+       0.07525002556341592,
+       0.07882647090167375,
+       0.04919026802357299,
+       0.003561360336253083,
+       -0.05116219121518479,
+       -0.10696677577941029,
+       -0.1302022244174933
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       -1.9730220753118655,
+       -1.052349373903296,
+       0.24946348095412915,
+       0.39452569125895504,
+       0.31430983368180726,
+       0.2536271467856219,
+       0.22254753645056027,
+       0.13022995658640915,
+       0.009696780438792603,
+       -0.16051766873402792,
+       -0.4800829560240659,
+       -1.1523639968930857
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 5,
+      "H_annual_mean": 5.527677455887673,
+      "H_min": 1.2140622680044952,
+      "H_max": 9.7307768302258,
+      "H_seasonal_half_range_over_mean": 0.7703700722579182,
+      "max_abs_departure": 2.11497974169432,
+      "max_abs_departure_over_L_equilibrium": 0.1302022244174933,
+      "rms_departure_over_L_equilibrium": 0.07650955503121794,
+      "annual_mean_departure": 8.881784197001252e-16,
+      "annual_harmonic": {
+       "amplitude": 0.8293763783287775,
+       "lag_days": 35.4682113203518
+      }
+     },
+     "midlatitude winter": {
+      "band_deg": [
+       40.0,
+       60.0
+      ],
+      "response_kernel_column": "midlatitude winter",
+      "material": "alumina",
+      "layer_temperature": "monthly_layer_temperature",
+      "units": "W m^-2 per unit 448-nm optical depth, months January..December",
+      "I": [
+       17.174527531314958,
+       17.389624445398326,
+       18.90227657487644,
+       21.059420399190202,
+       22.871851453111194,
+       24.640009205300792,
+       26.335108255752065,
+       26.62515667939558,
+       25.415580977238445,
+       23.077117760681276,
+       20.273891794629634,
+       18.07914652148864
+      ],
+      "H": [
+       1.2710548885595834,
+       1.2140622680044952,
+       2.570217970645314,
+       4.606295960990398,
+       6.141599117973935,
+       7.542578584526311,
+       9.204063208315782,
+       9.7307768302258,
+       9.107898489618687,
+       7.443260211299294,
+       4.966911343180767,
+       2.533410597311702
+      ],
+      "A_equilibrium": [
+       0.8337992271271614,
+       0.7383789001738562,
+       1.8019289110077943,
+       3.3907118847776636,
+       4.578271254782666,
+       5.637853516369522,
+       6.8881310065610055,
+       7.299615169226734,
+       6.827053924900979,
+       5.5776487751389565,
+       3.694121162631168,
+       1.835340003155742
+      ],
+      "A_time_dependent": [
+       2.6239703196659523,
+       1.6519207515770546,
+       1.4384956759119945,
+       2.060641439557688,
+       3.0789791039511982,
+       4.112331274630706,
+       5.238679070875714,
+       6.227764897554346,
+       6.6693077265109935,
+       6.438188740972078,
+       5.504987266156693,
+       4.057587468488798
+      ],
+      "L_equilibrium": [
+       16.340728304187795,
+       16.65124554522447,
+       17.100347663868643,
+       17.66870851441254,
+       18.293580198328527,
+       19.00215568893127,
+       19.446977249191058,
+       19.325541510168847,
+       18.588527052337465,
+       17.499468985542318,
+       16.579770631998464,
+       16.243806518332896
+      ],
+      "L_time_dependent": [
+       14.550557211649005,
+       15.73770369382127,
+       17.463780898964444,
+       18.998778959632514,
+       19.792872349159996,
+       20.527677930670087,
+       21.09642918487635,
+       20.397391781841236,
+       18.74627325072745,
+       16.6389290197092,
+       14.768904528472941,
+       14.02155905299984
+      ],
+      "departure": [
+       -1.79017109253879,
+       -0.913541851403199,
+       0.36343323509580117,
+       1.3300704452199739,
+       1.4992921508314687,
+       1.5255222417388161,
+       1.649451935685292,
+       1.071850271672389,
+       0.1577461983899866,
+       -0.8605399658331194,
+       -1.8108661035255231,
+       -2.222247465333055
+      ],
+      "departure_over_L_equilibrium": [
+       -0.10955271143453292,
+       -0.05486327427711257,
+       0.02125297346227059,
+       0.07527830594607536,
+       0.08195728417166029,
+       0.0802815357747769,
+       0.08481790843633062,
+       0.055462884240961394,
+       0.008486212917561447,
+       -0.04917520449015218,
+       -0.10922142071317956,
+       -0.1368058319843325
+      ],
+      "departure_over_I_minus_L_equilibrium": [
+       -2.1470049794922295,
+       -1.2372263768481186,
+       0.20169121704836715,
+       0.39226878909742285,
+       0.32747997385808914,
+       0.2705856470568912,
+       0.23946291586413992,
+       0.14683654505391314,
+       0.02310604253682888,
+       -0.15428364182211896,
+       -0.4902021411327283,
+       -1.2108096927610421
+      ],
+      "outside_interval_between_I_and_L_equilibrium": [
+       true,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       true,
+       true
+      ],
+      "n_months_outside": 5,
+      "H_annual_mean": 5.527677455887673,
+      "H_min": 1.2140622680044952,
+      "H_max": 9.7307768302258,
+      "H_seasonal_half_range_over_mean": 0.7703700722579182,
+      "max_abs_departure": 2.222247465333055,
+      "max_abs_departure_over_L_equilibrium": 0.1368058319843325,
+      "rms_departure_over_L_equilibrium": 0.080466343462663,
+      "annual_mean_departure": 3.4046839421838135e-15,
+      "annual_harmonic": {
+       "amplitude": 0.8012813342140415,
+       "lag_days": 37.68107461787638
+      }
+     }
+    }
+   }
+  }
+ },
+ "toa_adjustment_fraction_range": {
+  "30 d": {
+   "silica, archived_four_columns": [
+    0.49339028658802875,
+    0.5520845904519626
+   ],
+   "silica, six_columns": [
+    0.48806846360291,
+    0.5520845904519626
+   ],
+   "all_materials, archived_four_columns": [
+    0.4927876260051379,
+    0.7769173868768998
+   ],
+   "all_materials, six_columns": [
+    0.48307765758618393,
+    0.7769173868768998
+   ]
+  },
+  "90 d": {
+   "silica, archived_four_columns": [
+    0.8739558803205061,
+    0.9244666138907639
+   ],
+   "silica, six_columns": [
+    0.8644346071400867,
+    0.9244666138907639
+   ],
+   "all_materials, archived_four_columns": [
+    0.8734760300941377,
+    0.9960810828308189
+   ],
+   "all_materials, six_columns": [
+    0.8614022024697621,
+    0.9960810828308189
+   ]
+  }
+ },
+ "check_against_archived_record_max_abs": 3.885780586188048e-16,
+ "check_mean_of_months_against_annual_I_max_rel": {
+  "silica": 4.199145867895446e-16,
+  "alumina": 4.451888656779902e-16
+ }
+}

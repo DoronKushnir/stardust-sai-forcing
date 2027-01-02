@@ -33,9 +33,9 @@ MATS = ("silica", "calcite", "dolomite", "alumina")
 
 
 def main() -> None:
-    src = next((p for p in (_PARENT.parent / "stardust-sai-monitor" / "outputs" / "restored_results_adopted.json",
-                            _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json") if p.exists()))
-    p1 = json.load(open(src))["materials"]       # Paper 1's current adopted thresholds (public pipeline since its round 127)
+    import paper2_part1_record as p1rec           # the pinned Part-1 record (referee report 6, comment 8)
+    src = p1rec.path()
+    p1 = p1rec.materials()       # Paper 1's current adopted thresholds (public pipeline since its round 127)
     geo = json.load(open(OUT / "srf_geometry.json"))["per_tg"]
     q = json.load(open(OUT / "q_profile.json"))
     thr = {m: float(p1[m]["base"]) for m in MATS}

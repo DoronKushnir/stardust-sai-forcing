@@ -461,7 +461,17 @@ def main() -> None:
         if masked:
             ax.plot(lat, y_loc if adopted else res["sarf"], color=COL[mat], ls="-" if st == "fresh" else "--", lw=0.8, alpha=0.35)
         ax.plot(lat, y, color=COL[mat], ls="-" if st == "fresh" else "--", lw=1.1)
-    ax.plot(lat, results[("silica", "fresh")]["irf"], color=COL["silica"], ls=":", lw=1.0)
+    # referee report 6, T3: with the full-column factor adopted, the instantaneous curve is the instantaneous term of that
+    # factor (absorption secant 1.90, gas above the layer included), not the local-form one at D = 1.66
+    irf_plot = results[("silica", "fresh")]["irf"]
+    if adopted:
+        _fj = _PARENT / "outputs" / "paper2" / "lw_full_column.json"
+        with _fj.open() as _fh:
+            _fc = _js.load(_fh)
+        if np.allclose(_fc["lat"], lat):
+            irf_plot = np.array(_fc["states"]["silica"]["by_lat"]["I"])
+            print(f"panel (c) instantaneous silica: full-column term, equator {np.interp(0.0, lat, irf_plot):.2f}")
+    ax.plot(lat, irf_plot, color=COL["silica"], ls=":", lw=1.0)
     h_c = [plt.Line2D([], [], color="0.3", ls="-", lw=1.1, label="full-column adjustment" if adopted else "carried to the layer"),
            plt.Line2D([], [], color="0.3", ls="-", lw=0.8, alpha=0.35, label="local adjustment" if adopted else "spectrum at the top of the atmosphere"),
            plt.Line2D([], [], color="0.3", ls="--", lw=1.1, label="coagulated (silica)"),

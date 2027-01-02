@@ -51,7 +51,9 @@ wavenumber windows set in `sage3/trace_gases.py` by `python fetch/fetch_hitran.p
 | `modtran_latitude_cloudy_o3b_rab_o3m_b0.1_{calcite,dolomite,alumina}.json` | kernel against the exact column on the day-91 columns of the MODTRAN comparison, other materials (no MODTRAN run enters these three) | the column states come with the MODTRAN run directories |
 | `epic_band_test.json`, `scene_verification.json`, `scene_verification_cells.npz` | the EPIC images and the scene verification on them | large download |
 | `optics_consistency.json` | comparison of the optical constants with the Part-1 code | needs the Part-1 code tree |
-| `outputs/paper1/restored_results_adopted_round81.json`, `outputs/particle_number_density.csv` | Part-1 results quoted in this paper | produced by the Part-1 repository |
+| `outputs/paper1/restored_results_adopted_part1.json` | the adopted Part-1 record (thresholds of the four materials) that the paper quotes; `scripts/paper2_part1_record.py` reads it and checks its SHA-256 (`2e88c31df077b5eb9adf92a10205aec81390e1b6ab94342da2c9789199909746`). Another file is used only if the environment variable `PART1_ADOPTED` names it, and the record then says so | produced by the Part-1 repository (`stardust-sai-monitor`) |
+| `outputs/paper1/restored_results_adopted_round81.json`, `outputs/particle_number_density.csv` | earlier Part-1 results, kept for the scripts that still read them | produced by the Part-1 repository |
+| `model_paired_scenes.json` | the chain in the comparison branch and in the product branch on the 452 aerosol fields of the rerun sweep (`scripts/paper2_model_paired_scenes.py`) | the sweep fields belong to the model group |
 | `CSVFiles/cache/rrtmg_q_result.npz` | RRTMG heating rates of the cross-check in Appendix E | run with climlab-RRTMG on a separate machine |
 
 ### Note on the line-by-line gas columns (round 51 of the paper)

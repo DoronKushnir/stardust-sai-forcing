@@ -1,0 +1,354 @@
+{
+ "note": "paper2_monitoring_target_boxcheck.py -- test of the separable box conversion of paper2_monitoring_target.py.\n\nThe study takes the shortwave conversion of a particle state in a 1000-km box as its conversion on the zonal scene of the\nband times R_box, the box-to-band ratio of the per-cell map of the injected silica size distribution.  Here the per-cell\nspectral conversion (the call of analyze_srf_maps.spectral_map) is computed for other states and materials on a sample of\nband-months, on every second longitude, and the box-to-band ratio of each state is compared with that of the injected\nsilica size distribution computed on the same cells.\n\nReported per sampled state: over the boxes of the sampled band-months, the root mean square and the largest absolute value\nof R_box(state) / R_box(injected silica) - 1, in per cent of the shortwave conversion; and for the injected silica state the\nsame against R_box of the cached map (all longitudes), which measures the longitude subsampling.",
+ "longitude_step": 2,
+ "sample_bands": [
+  "-50..-40",
+  "+0..+10",
+  "+20..+30",
+  "+40..+50"
+ ],
+ "sample_months": [
+  "January",
+  "July"
+ ],
+ "states": {
+  "silica injected": {
+   "rmed_nm": 268.0,
+   "sigma": 1.31,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 0.0,
+    "max_abs": 0.0,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "-50..-40 July": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "+0..+10 January": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "+0..+10 July": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "+20..+30 January": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "+20..+30 July": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "+40..+50 January": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    },
+    "+40..+50 July": {
+     "rms": 0.0,
+     "max_abs": 0.0
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 0.5925846033793964,
+    "max_abs": 4.372370586189422
+   }
+  },
+  "silica coag_largest": {
+   "rmed_nm": 613.5668340085858,
+   "sigma": 1.31,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 3.3255511380143807,
+    "max_abs": 14.235028591428067,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 1.8929537332720914,
+     "max_abs": 4.794129929671964
+    },
+    "-50..-40 July": {
+     "rms": 2.2005154042635544,
+     "max_abs": 3.687593337356132
+    },
+    "+0..+10 January": {
+     "rms": 2.191253747544639,
+     "max_abs": 5.655050603799394
+    },
+    "+0..+10 July": {
+     "rms": 1.7740783776316,
+     "max_abs": 5.213248785789526
+    },
+    "+20..+30 January": {
+     "rms": 3.5637536211446283,
+     "max_abs": 9.497051673343648
+    },
+    "+20..+30 July": {
+     "rms": 2.574023844541517,
+     "max_abs": 7.4486697841068095
+    },
+    "+40..+50 January": {
+     "rms": 4.326295531834182,
+     "max_abs": 8.444205022355344
+    },
+    "+40..+50 July": {
+     "rms": 6.397472958401811,
+     "max_abs": 14.235028591428067
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 3.3838569935202143,
+    "max_abs": 14.300817447016057
+   }
+  },
+  "silica envelope_smallest": {
+   "rmed_nm": 80.0,
+   "sigma": 1.05,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 7.675438912729109,
+    "max_abs": 33.904927041003454,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 1.6529179878578633,
+     "max_abs": 8.008849105807524
+    },
+    "-50..-40 July": {
+     "rms": 1.243654227569777,
+     "max_abs": 4.758254865420164
+    },
+    "+0..+10 January": {
+     "rms": 5.869678035117339,
+     "max_abs": 14.570844942416139
+    },
+    "+0..+10 July": {
+     "rms": 6.6036296210737495,
+     "max_abs": 17.345314291053015
+    },
+    "+20..+30 January": {
+     "rms": 9.917547946659122,
+     "max_abs": 24.81856401025628
+    },
+    "+20..+30 July": {
+     "rms": 13.068652937674148,
+     "max_abs": 33.904927041003454
+    },
+    "+40..+50 January": {
+     "rms": 3.833018545952165,
+     "max_abs": 10.12926753196589
+    },
+    "+40..+50 July": {
+     "rms": 8.88403499863798,
+     "max_abs": 14.483849208972854
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 7.689421303618987,
+    "max_abs": 32.9198872089314
+   }
+  },
+  "silica envelope_largest_narrow": {
+   "rmed_nm": 800.0,
+   "sigma": 1.05,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 3.8621412430214157,
+    "max_abs": 16.58387653635538,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 2.231121470161993,
+     "max_abs": 5.576517403975734
+    },
+    "-50..-40 July": {
+     "rms": 2.598246821943553,
+     "max_abs": 4.364635119634874
+    },
+    "+0..+10 January": {
+     "rms": 2.5395596924762587,
+     "max_abs": 6.520299442080901
+    },
+    "+0..+10 July": {
+     "rms": 2.057644263032367,
+     "max_abs": 6.091437723074122
+    },
+    "+20..+30 January": {
+     "rms": 4.0954346710644325,
+     "max_abs": 11.097000719871986
+    },
+    "+20..+30 July": {
+     "rms": 3.0323631878612716,
+     "max_abs": 8.992060107759926
+    },
+    "+40..+50 January": {
+     "rms": 5.003297677863154,
+     "max_abs": 9.715538182174676
+    },
+    "+40..+50 July": {
+     "rms": 7.431492158938462,
+     "max_abs": 16.58387653635538
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 3.9136732231386793,
+    "max_abs": 16.651018112034134
+   }
+  },
+  "calcite injected": {
+   "rmed_nm": 268.0,
+   "sigma": 1.31,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 0.811414868347955,
+    "max_abs": 3.0864710582333643,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 0.4658922941584737,
+     "max_abs": 1.3911355027742434
+    },
+    "-50..-40 July": {
+     "rms": 0.3847729956239821,
+     "max_abs": 0.8942623395818083
+    },
+    "+0..+10 January": {
+     "rms": 0.6415637465039764,
+     "max_abs": 1.5761204679219154
+    },
+    "+0..+10 July": {
+     "rms": 0.43608985854952326,
+     "max_abs": 1.1157638591878127
+    },
+    "+20..+30 January": {
+     "rms": 1.0995143033713997,
+     "max_abs": 2.13800677767666
+    },
+    "+20..+30 July": {
+     "rms": 0.5714111457530219,
+     "max_abs": 1.4026543440290196
+    },
+    "+40..+50 January": {
+     "rms": 0.8704289515469111,
+     "max_abs": 1.794355346146348
+    },
+    "+40..+50 July": {
+     "rms": 1.5003798114335654,
+     "max_abs": 3.0864710582333643
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 1.0094083822851398,
+    "max_abs": 4.9448002355998
+   }
+  },
+  "alumina injected": {
+   "rmed_nm": 268.0,
+   "sigma": 1.31,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 1.8425291097384813,
+    "max_abs": 7.076434155408484,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 1.0496346097446294,
+     "max_abs": 3.1002320987299936
+    },
+    "-50..-40 July": {
+     "rms": 0.9297580202403195,
+     "max_abs": 2.0388981457065802
+    },
+    "+0..+10 January": {
+     "rms": 1.4409399304311328,
+     "max_abs": 3.5269664909569065
+    },
+    "+0..+10 July": {
+     "rms": 0.9796418804005025,
+     "max_abs": 2.5219506173305373
+    },
+    "+20..+30 January": {
+     "rms": 2.480234466331003,
+     "max_abs": 4.981039662767306
+    },
+    "+20..+30 July": {
+     "rms": 1.2286704354889078,
+     "max_abs": 3.0871624325194524
+    },
+    "+40..+50 January": {
+     "rms": 2.021441644300909,
+     "max_abs": 4.083039484166829
+    },
+    "+40..+50 July": {
+     "rms": 3.4306730110735404,
+     "max_abs": 7.076434155408484
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 1.9402400460116358,
+    "max_abs": 7.138100319897478
+   }
+  },
+  "alumina coag_largest": {
+   "rmed_nm": 613.5668340085858,
+   "sigma": 1.31,
+   "box_ratio_against_injected_silica_pct": {
+    "rms": 4.41756466079742,
+    "max_abs": 19.139123834219184,
+    "n_boxes": 264
+   },
+   "by_band_month": {
+    "-50..-40 January": {
+     "rms": 2.7485839476034215,
+     "max_abs": 7.050824458559379
+    },
+    "-50..-40 July": {
+     "rms": 2.8926348571964557,
+     "max_abs": 4.880824353823964
+    },
+    "+0..+10 January": {
+     "rms": 2.934678351494196,
+     "max_abs": 7.251573272450829
+    },
+    "+0..+10 July": {
+     "rms": 2.3651576782507058,
+     "max_abs": 7.074613062976343
+    },
+    "+20..+30 January": {
+     "rms": 4.710127019173541,
+     "max_abs": 13.088467225100286
+    },
+    "+20..+30 July": {
+     "rms": 3.660741954200769,
+     "max_abs": 11.386406407781546
+    },
+    "+40..+50 January": {
+     "rms": 5.389845161781073,
+     "max_abs": 10.113303403700291
+    },
+    "+40..+50 July": {
+     "rms": 8.54262018765697,
+     "max_abs": 19.139123834219184
+    }
+   },
+   "box_ratio_against_cached_map_pct": {
+    "rms": 4.464102866679768,
+    "max_abs": 19.207736997006954
+   }
+  }
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

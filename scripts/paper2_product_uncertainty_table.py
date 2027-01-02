@@ -27,7 +27,7 @@ GT = G["budget"]["totals"]; g = lambda p: " & ".join(f"{GT[p]['deployment'][m]['
 gnf = " & ".join(f"{G['materials'][m]['cases']['noise-free']['F_net']['std']:.2f}" for m in M)
 n_c = len(cells("silica")); n_all = len(L["materials"]["silica"]["cells"])
 cap = (r"\caption{Uncertainty of the delivered product, the forcing of the injected component in a $10^\circ$ latitude band and a month, at "
-       r"deployment burdens. The upper part is the joint experiment evaluated on the local scene of each cell, with the local shortwave "
+       r"deployment burdens. The deployment burden sets the noise of the partition, and the conversion is the thin-layer one. The longwave factor of each month is the explicit spectral one for the simulated state and for the estimator. The upper part is the joint experiment evaluated on the local scene of each cell, with the local shortwave "
        r"conversion, longwave factor, net normalization, and number of soundings. The cells are the twelve bands between $60^\circ$S and "
        r"$60^\circ$N in January, April, July, and October that contain a sounding (" + f"{n_c} of {n_all}" + r"). Entries are the median over the "
        r"cells and the range in parentheses, as one standard deviation. Shortwave entries are in percent of the shortwave forcing. Net entries "

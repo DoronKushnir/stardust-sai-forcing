@@ -1,0 +1,1626 @@
+{
+ "note": "paper2_ref6_adjustment_coefficient.py -- referee report 6, comment 4 (first and second paragraphs).\n\nRecord arithmetic only (no radiative transfer): everything is read from outputs/paper2/lw_fdh_column.json (the\nline-by-line full-column columns, shell at 20 km) and combined with the rule of paper2_lw_full_column.py, whose\nfunctions column_e and e_of_lat are imported and used as they stand.\n\n1. For every column and state: the fitted coefficient\n       e_fit   = (I_approx - L_full) / H_approx        I_approx, H_approx: the two forms of the product on the column\n                                                       (local 'irf_190', 'H_190'), L_full the full-column adjusted value\n   beside the coefficient of the column's own exact terms\n       e_exact = (I_exact - L_full) / H_exact          I_exact: instantaneous flux change at the top ('irf_toa'),\n                                                       H_exact: heating change of the whole stratosphere ('H_stratosphere')\n   and the small-H fallback exactly as coded (|H_approx| < H_MIN_SHARE |I_approx| on the column -> the e of silica on\n   that column), with its residual.\n\n2. The DEPLOYED rule on all eight columns: the zone mean of the summer and winter e, placed at 15, 45, 60 degrees and\n   interpolated linearly in |latitude| with numpy.interp (constant equatorward of 15 and poleward of 60), evaluated at\n   the latitude each column represents; predicted (I_approx - e H_approx) over L_full, beside the matched-column rule\n   (the e of the paired clear column).  Also the same at the edges of the latitude range a column stands for.",
+ "H_min_share": 0.1,
+ "nodes_deg": {
+  "tropical": 15.0,
+  "midlatitude": 45.0,
+  "subarctic": 60.0
+ },
+ "zones": {
+  "tropical": [
+   "tropical"
+  ],
+  "midlatitude": [
+   "midlatitude summer",
+   "midlatitude winter"
+  ],
+  "subarctic": [
+   "subarctic summer",
+   "subarctic winter"
+  ]
+ },
+ "units": "I, H, L: W m^-2 per unit 448-nm optical depth (shell at 20 km); e dimensionless",
+ "column_latitude_deg": {
+  "tropical": 15.0,
+  "midlatitude summer": 45.0,
+  "midlatitude winter": 45.0,
+  "subarctic summer": 60.0,
+  "subarctic winter": 60.0,
+  "US standard": 45.0,
+  "tropical, overcast top 6 km": 15.0,
+  "midlatitude winter, overcast top 6 km": 45.0
+ },
+ "table": {
+  "silica": {
+   "tropical": {
+    "I_approx": 19.571247573316093,
+    "H_approx": 15.568615465214679,
+    "L_full": 12.79044651666352,
+    "I_exact": 19.26611362025028,
+    "H_exact": 14.803893918497124,
+    "H_over_I_approx": 0.7954840593014265,
+    "H_over_I_exact": 0.7683902529743729,
+    "e_fit": 0.4355429724501241,
+    "e_exact": 0.43742998559963764,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.4355429724501241,
+    "entered_the_zone_means": true
+   },
+   "tropical, overcast top 6 km": {
+    "I_approx": 10.310353833910039,
+    "H_approx": 6.002255019284881,
+    "L_full": 8.047841229235248,
+    "I_exact": 10.632872390144144,
+    "H_exact": 6.170652688396672,
+    "H_over_I_approx": 0.582158005047691,
+    "H_over_I_exact": 0.5803373220312878,
+    "e_fit": 0.37694376486928255,
+    "e_exact": 0.4189234577680579,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "midlatitude summer": {
+    "I_approx": 16.57770902152163,
+    "H_approx": 10.810170744364868,
+    "L_full": 10.023942929599357,
+    "I_exact": 16.4207189769229,
+    "H_exact": 10.531889514382442,
+    "H_over_I_approx": 0.6520907521256895,
+    "H_over_I_exact": 0.6413780985585095,
+    "e_fit": 0.6062592577770916,
+    "e_exact": 0.6073721186106299,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6062592577770916,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter": {
+    "I_approx": 10.900480289882085,
+    "H_approx": 5.437120458599917,
+    "L_full": 7.076042809167298,
+    "I_exact": 11.018900848077351,
+    "H_exact": 5.724916961321469,
+    "H_over_I_approx": 0.4987964120853186,
+    "H_over_I_exact": 0.5195542677308318,
+    "e_fit": 0.7033939214397315,
+    "e_exact": 0.6887188173293491,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.7033939214397315,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter, overcast top 6 km": {
+    "I_approx": 4.475714674138329,
+    "H_approx": -1.119172271891998,
+    "L_full": 5.209259671059963,
+    "I_exact": 4.803400803564273,
+    "H_exact": -0.49058308319160915,
+    "H_over_I_approx": -0.2500544278121265,
+    "H_over_I_exact": -0.102132448082946,
+    "e_fit": 0.6554352849374575,
+    "e_exact": 0.8272989456857641,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "subarctic summer": {
+    "I_approx": 13.217614850008179,
+    "H_approx": 6.325546589576706,
+    "L_full": 8.83133603743238,
+    "I_exact": 13.139426660137588,
+    "H_exact": 6.434917372794757,
+    "H_over_I_approx": 0.4785694439850312,
+    "H_over_I_exact": 0.48974110813503147,
+    "e_fit": 0.6934228924664867,
+    "e_exact": 0.6694865486414405,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6934228924664867,
+    "entered_the_zone_means": true
+   },
+   "subarctic winter": {
+    "I_approx": 7.4444701488777305,
+    "H_approx": 2.0442868080889465,
+    "L_full": 5.846226029480096,
+    "I_exact": 7.675003576756012,
+    "H_exact": 2.5945764586623454,
+    "H_over_I_approx": 0.2746047424741339,
+    "H_over_I_exact": 0.3380554071036659,
+    "e_fit": 0.781810122275218,
+    "e_exact": 0.7048462731442328,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.781810122275218,
+    "entered_the_zone_means": true
+   },
+   "US standard": {
+    "I_approx": 14.902847500542379,
+    "H_approx": 9.296855113569087,
+    "L_full": 8.861172368087228,
+    "I_exact": 14.790686147938459,
+    "H_exact": 9.175205084196136,
+    "H_over_I_approx": 0.6238307889301514,
+    "H_over_I_exact": 0.6203366762315476,
+    "e_fit": 0.6498622446677815,
+    "e_exact": 0.6462540864688182,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6498622446677815,
+    "entered_the_zone_means": false
+   }
+  },
+  "calcite": {
+   "tropical": {
+    "I_approx": 2.347786814101789,
+    "H_approx": -0.05375218604382967,
+    "L_full": 2.4134275895303707,
+    "I_exact": 2.3587253102107297,
+    "H_exact": 0.012116984760268679,
+    "H_over_I_approx": -0.022894832580612336,
+    "H_over_I_exact": 0.005137090235906334,
+    "e_fit": 1.2211740630429109,
+    "e_exact": -4.514512512965152,
+    "passes_small_H_test": false,
+    "e_used_in_construction": 0.4355429724501241,
+    "entered_the_zone_means": true
+   },
+   "tropical, overcast top 6 km": {
+    "I_approx": 2.0754656030994374,
+    "H_approx": -0.32803085802361426,
+    "L_full": 2.2826810210145343,
+    "I_exact": 2.117844759914078,
+    "H_exact": -0.22876356553638288,
+    "H_over_I_approx": -0.15805169574178582,
+    "H_over_I_exact": -0.10801715492388778,
+    "e_fit": 0.63169489347304,
+    "e_exact": 0.7205529460688543,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "midlatitude summer": {
+    "I_approx": 1.7163425788943598,
+    "H_approx": -1.2046179855682864,
+    "L_full": 2.3971983957718956,
+    "I_exact": 1.740924851554837,
+    "H_exact": -0.9847852027235149,
+    "H_over_I_approx": -0.7018517167733972,
+    "H_over_I_exact": -0.5656678413453594,
+    "e_fit": 0.5652047578854118,
+    "e_exact": 0.6664128811055174,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.5652047578854118,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter": {
+    "I_approx": 1.4152877919204214,
+    "H_approx": -1.32571112128655,
+    "L_full": 2.2116676058452285,
+    "I_exact": 1.4670516815783685,
+    "H_exact": -0.9592457770651208,
+    "H_over_I_approx": -0.9367078051932295,
+    "H_over_I_exact": -0.6538595668511756,
+    "e_fit": 0.6007189659478395,
+    "e_exact": 0.7762514488675303,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6007189659478395,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter, overcast top 6 km": {
+    "I_approx": 1.01669048641025,
+    "H_approx": -1.7254800223961104,
+    "L_full": 2.1070930761620783,
+    "I_exact": 1.1163318317528592,
+    "H_exact": -1.3099656268934723,
+    "H_over_I_approx": -1.6971537016033935,
+    "H_over_I_exact": -1.1734554096129017,
+    "e_fit": 0.6319415905132454,
+    "e_exact": 0.7563261386932474,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "subarctic summer": {
+    "I_approx": 1.1739017453887708,
+    "H_approx": -2.0598230489429534,
+    "L_full": 2.4211431292002237,
+    "I_exact": 1.2345514680930592,
+    "H_exact": -1.5872286504873045,
+    "H_over_I_approx": -1.7546809663024947,
+    "H_over_I_exact": -1.2856723202792069,
+    "e_fit": 0.6055089947903555,
+    "e_exact": 0.747587098268962,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6055089947903555,
+    "entered_the_zone_means": true
+   },
+   "subarctic winter": {
+    "I_approx": 1.107419499744103,
+    "H_approx": -1.582717303102746,
+    "L_full": 2.064299277335171,
+    "I_exact": 1.1627509425039761,
+    "H_exact": -1.0465982374398664,
+    "H_over_I_approx": -1.4291939987226814,
+    "H_over_I_exact": -0.9001052582989305,
+    "e_fit": 0.6045803478076652,
+    "e_exact": 0.8614082296149428,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6045803478076652,
+    "entered_the_zone_means": true
+   },
+   "US standard": {
+    "I_approx": 1.3799726066556077,
+    "H_approx": -1.4587026200934383,
+    "L_full": 2.2292342809687873,
+    "I_exact": 1.4124059570178815,
+    "H_exact": -1.1448327474226971,
+    "H_over_I_approx": -1.0570518668690347,
+    "H_over_I_exact": -0.8105550261483379,
+    "e_fit": 0.5822034338011811,
+    "e_exact": 0.7134914036917526,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.5822034338011811,
+    "entered_the_zone_means": false
+   }
+  },
+  "dolomite": {
+   "tropical": {
+    "I_approx": 4.6679501184013175,
+    "H_approx": 0.8259456380179967,
+    "L_full": 4.392603353449007,
+    "I_exact": 4.7004982278622265,
+    "H_exact": 0.897700531967871,
+    "H_over_I_approx": 0.17693968810036623,
+    "H_over_I_exact": 0.19097986818647153,
+    "e_fit": 0.33337153473327097,
+    "e_exact": 0.3429817221320739,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.33337153473327097,
+    "entered_the_zone_means": true
+   },
+   "tropical, overcast top 6 km": {
+    "I_approx": 3.7630062855294226,
+    "H_approx": -0.09357559398592627,
+    "L_full": 3.9557744747613808,
+    "I_exact": 3.8984061657458824,
+    "H_exact": 0.09560846985152693,
+    "H_over_I_approx": -0.02486724360407519,
+    "H_over_I_exact": 0.02452501504117495,
+    "e_fit": 2.06002634897461,
+    "e_exact": -0.6000337533336454,
+    "passes_small_H_test": false,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "midlatitude summer": {
+    "I_approx": 3.5977709452444704,
+    "H_approx": -1.1340067398674523,
+    "L_full": 4.25292702834269,
+    "I_exact": 3.6549223612553305,
+    "H_exact": -0.8682835573551984,
+    "H_over_I_approx": -0.3151970364779284,
+    "H_over_I_exact": -0.23756552712571852,
+    "e_fit": 0.5777356166108826,
+    "e_exact": 0.6887204784907919,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.5777356166108826,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter": {
+    "I_approx": 2.9181769951445578,
+    "H_approx": -1.5209899424594604,
+    "L_full": 3.8572125873787457,
+    "I_exact": 3.0260723250108867,
+    "H_exact": -1.0777137116718905,
+    "H_over_I_approx": -0.5212123681977402,
+    "H_over_I_exact": -0.3561427474037697,
+    "e_fit": 0.6173844849465311,
+    "e_exact": 0.7712069108580659,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6173844849465311,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter, overcast top 6 km": {
+    "I_approx": 1.8128539471901879,
+    "H_approx": -2.6322891443564584,
+    "L_full": 3.5565849949858808,
+    "I_exact": 2.018631487155176,
+    "H_exact": -2.0851545495276014,
+    "H_over_I_approx": -1.452013907924764,
+    "H_over_I_exact": -1.0329545351866949,
+    "e_fit": 0.6624390225269117,
+    "e_exact": 0.7375729094896747,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "subarctic summer": {
+    "I_approx": 2.608625628057455,
+    "H_approx": -2.654041682608025,
+    "L_full": 4.255657027932724,
+    "I_exact": 2.713545906391346,
+    "H_exact": -2.0909596705166678,
+    "H_over_I_approx": -1.0174099549057907,
+    "H_over_I_exact": -0.7705635882524521,
+    "e_fit": 0.6205748050862541,
+    "e_exact": 0.737513565319186,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6205748050862541,
+    "entered_the_zone_means": true
+   },
+   "subarctic winter": {
+    "I_approx": 2.29979988332968,
+    "H_approx": -2.055293364107637,
+    "L_full": 3.609120410813682,
+    "I_exact": 2.4282491725159616,
+    "H_exact": -1.4326434663360033,
+    "H_over_I_approx": -0.8936835674293351,
+    "H_over_I_exact": -0.5899903035286985,
+    "e_fit": 0.637048000226712,
+    "e_exact": 0.824260373251,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.637048000226712,
+    "entered_the_zone_means": true
+   },
+   "US standard": {
+    "I_approx": 3.0874036170994055,
+    "H_approx": -1.509828475085193,
+    "L_full": 3.976309132916542,
+    "I_exact": 3.144721983235854,
+    "H_exact": -1.1550978987031613,
+    "H_over_I_approx": -0.4890285373519341,
+    "H_over_I_exact": -0.36731320124985717,
+    "e_fit": 0.5887460267743191,
+    "e_exact": 0.7199278525346795,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.5887460267743191,
+    "entered_the_zone_means": false
+   }
+  },
+  "alumina": {
+   "tropical": {
+    "I_approx": 40.11990333330796,
+    "H_approx": 26.965847029724422,
+    "L_full": 27.867213998276306,
+    "I_exact": 39.26650853640581,
+    "H_exact": 26.275399464620364,
+    "H_over_I_approx": 0.6721314058435703,
+    "H_over_I_exact": 0.6691554824707477,
+    "e_fit": 0.45437806279645243,
+    "e_exact": 0.4338390574605182,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.45437806279645243,
+    "entered_the_zone_means": true
+   },
+   "tropical, overcast top 6 km": {
+    "I_approx": 24.594438041221952,
+    "H_approx": 11.254135205342829,
+    "L_full": 20.23125429821489,
+    "I_exact": 25.256216406859266,
+    "H_exact": 12.265107335079506,
+    "H_over_I_approx": 0.4575886298552596,
+    "H_over_I_exact": 0.4856272664716501,
+    "e_fit": 0.387696048021146,
+    "e_exact": 0.4096957304460315,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "midlatitude summer": {
+    "I_approx": 34.273673762989525,
+    "H_approx": 16.694336022454074,
+    "L_full": 23.460175690722362,
+    "I_exact": 33.72382974648929,
+    "H_exact": 17.055856550823023,
+    "H_over_I_approx": 0.4870891909020117,
+    "H_over_I_exact": 0.505750879394075,
+    "e_fit": 0.6477345404886353,
+    "e_exact": 0.6017671422823767,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6477345404886353,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter": {
+    "I_approx": 24.928501055097207,
+    "H_approx": 8.586223361495293,
+    "L_full": 18.274532963501528,
+    "I_exact": 25.122894783692118,
+    "H_exact": 10.104441308936885,
+    "H_over_I_approx": 0.34443400116669437,
+    "H_over_I_exact": 0.4022005185284589,
+    "e_fit": 0.7749586531181143,
+    "e_exact": 0.6777575930035388,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.7749586531181143,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter, overcast top 6 km": {
+    "I_approx": 11.108954526349377,
+    "H_approx": -5.357488822138449,
+    "L_full": 14.331004379748133,
+    "I_exact": 11.948551398907625,
+    "H_exact": -3.069902075844766,
+    "H_over_I_approx": -0.4822675985783359,
+    "H_over_I_exact": -0.2569267163319418,
+    "e_fit": 0.6014104668001287,
+    "e_exact": 0.776068070570268,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "subarctic summer": {
+    "I_approx": 27.53698628828541,
+    "H_approx": 7.242761271972807,
+    "L_full": 21.6013645963906,
+    "I_exact": 27.175405160630817,
+    "H_exact": 8.588508223937197,
+    "H_over_I_approx": 0.263019387675476,
+    "H_over_I_exact": 0.3160397489263352,
+    "e_fit": 0.8195246907921412,
+    "e_exact": 0.6490114952332119,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.8195246907921412,
+    "entered_the_zone_means": true
+   },
+   "subarctic winter": {
+    "I_approx": 17.92097045316822,
+    "H_approx": 1.9072343541334766,
+    "L_full": 15.784867663720398,
+    "I_exact": 18.517432489403518,
+    "H_exact": 4.06731697985947,
+    "H_over_I_approx": 0.10642472510724439,
+    "H_over_I_exact": 0.21964799829495618,
+    "e_fit": 1.1200001640167228,
+    "e_exact": 0.6718347350880759,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 1.1200001640167228,
+    "entered_the_zone_means": true
+   },
+   "US standard": {
+    "I_approx": 31.886206030101366,
+    "H_approx": 14.879494380821855,
+    "L_full": 21.48929186337376,
+    "I_exact": 31.376287698716965,
+    "H_exact": 15.428783640521715,
+    "H_over_I_approx": 0.4666436128141192,
+    "H_over_I_exact": 0.4917338784203151,
+    "e_fit": 0.698741092985536,
+    "e_exact": 0.6408149900667659,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.698741092985536,
+    "entered_the_zone_means": false
+   }
+  },
+  "silica eq8": {
+   "tropical": {
+    "I_approx": 22.985735073890336,
+    "H_approx": 18.266023421617525,
+    "L_full": 15.037715697297163,
+    "I_exact": 22.611993221772764,
+    "H_exact": 17.3316689930175,
+    "H_over_I_approx": 0.7946677956088528,
+    "H_over_I_exact": 0.7664812572263239,
+    "e_fit": 0.4351258723990701,
+    "e_exact": 0.43701951194239225,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.4351258723990701,
+    "entered_the_zone_means": true
+   },
+   "tropical, overcast top 6 km": {
+    "I_approx": 12.129613148711881,
+    "H_approx": 7.038178857551986,
+    "L_full": 9.480340578524585,
+    "I_exact": 12.499936235792575,
+    "H_exact": 7.219612007042997,
+    "H_over_I_approx": 0.5802475949778674,
+    "H_over_I_exact": 0.5775719068366294,
+    "e_fit": 0.37641449923436077,
+    "e_exact": 0.41824902146019255,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "midlatitude summer": {
+    "I_approx": 19.457537859424495,
+    "H_approx": 12.643816247596794,
+    "L_full": 11.79367194580435,
+    "I_exact": 19.260429730238116,
+    "H_exact": 12.298850796437932,
+    "H_over_I_approx": 0.6498158368723208,
+    "H_over_I_exact": 0.638555368114618,
+    "e_fit": 0.6061355024102643,
+    "e_exact": 0.6071102014341317,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6061355024102643,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter": {
+    "I_approx": 12.804482518513776,
+    "H_approx": 6.340174036934871,
+    "L_full": 8.340476231968804,
+    "I_exact": 12.935829839889834,
+    "H_exact": 6.675538403229098,
+    "H_over_I_approx": 0.4951526957663244,
+    "H_over_I_exact": 0.5160502639454903,
+    "e_fit": 0.7040826104362075,
+    "e_exact": 0.688386963019816,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.7040826104362075,
+    "entered_the_zone_means": true
+   },
+   "midlatitude winter, overcast top 6 km": {
+    "I_approx": 5.26560788703784,
+    "H_approx": -1.356945947984788,
+    "L_full": 6.151500341617713,
+    "I_exact": 5.648786945232587,
+    "H_exact": -0.6115044914281498,
+    "H_over_I_approx": -0.25769977125055854,
+    "H_over_I_exact": -0.10825412559491944,
+    "e_fit": 0.6528575850022028,
+    "e_exact": 0.8220927293780866,
+    "passes_small_H_test": true,
+    "e_used_in_construction": null,
+    "entered_the_zone_means": false
+   },
+   "subarctic summer": {
+    "I_approx": 15.510271335008813,
+    "H_approx": 7.365303638450997,
+    "L_full": 10.398795453070182,
+    "I_exact": 15.4092713797354,
+    "H_exact": 7.488652556497755,
+    "H_over_I_approx": 0.4748662018456437,
+    "H_over_I_exact": 0.4859835596344949,
+    "e_fit": 0.6939939115685433,
+    "e_exact": 0.6690757634786686,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6939939115685433,
+    "entered_the_zone_means": true
+   },
+   "subarctic winter": {
+    "I_approx": 8.751755339092218,
+    "H_approx": 2.359311016277443,
+    "L_full": 6.899073022925162,
+    "I_exact": 9.017831087996342,
+    "H_exact": 3.0096967020369902,
+    "H_over_I_approx": 0.2695814639308877,
+    "H_over_I_exact": 0.33374950946278037,
+    "e_fit": 0.7852641315133803,
+    "e_exact": 0.7039772690840195,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.7852641315133803,
+    "entered_the_zone_means": true
+   },
+   "US standard": {
+    "I_approx": 17.494161799957983,
+    "H_approx": 10.867069359415334,
+    "L_full": 10.431432580692167,
+    "I_exact": 17.35136398704924,
+    "H_exact": 10.711886085186961,
+    "H_over_I_approx": 0.6211826255912092,
+    "H_over_I_exact": 0.6173512406968196,
+    "e_fit": 0.6499203221838828,
+    "e_exact": 0.6460049473384868,
+    "passes_small_H_test": true,
+    "e_used_in_construction": 0.6499203221838828,
+    "entered_the_zone_means": false
+   }
+  }
+ },
+ "deployed_rule": {
+  "silica": {
+   "e_zone": {
+    "tropical": 0.4355429724501241,
+    "midlatitude": 0.6548265896084116,
+    "subarctic": 0.7376165073708523
+   },
+   "columns": {
+    "tropical": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.4355429724501241,
+     "e_deployed": 0.4355429724501241,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 1.0
+      },
+      "15": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 1.0
+      },
+      "30": {
+       "e": 0.5451847810292678,
+       "predicted_over_reference": 0.8665432708345635
+      }
+     }
+    },
+    "tropical, overcast top 6 km": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.4355429724501241,
+     "e_deployed": 0.4355429724501241,
+     "matched_over_reference": 0.9562954365264427,
+     "deployed_over_reference": 0.9562954365264427,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 0.9562954365264427
+      },
+      "15": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 0.9562954365264427
+      },
+      "30": {
+       "e": 0.5451847810292678,
+       "predicted_over_reference": 0.8745221911153658
+      }
+     }
+    },
+    "midlatitude summer": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6062592577770916,
+     "e_deployed": 0.6548265896084116,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9476232902180158,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451847810292678,
+       "predicted_over_reference": 1.0658648524242051
+      },
+      "45": {
+       "e": 0.6548265896084116,
+       "predicted_over_reference": 0.9476232902180158
+      },
+      "60": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 0.858339746485821
+      }
+     }
+    },
+    "midlatitude winter": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.7033939214397315,
+     "e_deployed": 0.6548265896084116,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0373183770422603,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451847810292678,
+       "predicted_over_reference": 1.1215654253743084
+      },
+      "45": {
+       "e": 0.6548265896084116,
+       "predicted_over_reference": 1.0373183770422603
+      },
+      "60": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 0.9737039010177798
+      }
+     }
+    },
+    "midlatitude winter, overcast top 6 km": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.7033939214397315,
+     "e_deployed": 0.6548265896084116,
+     "matched_over_reference": 1.010303570864259,
+     "deployed_over_reference": 0.9998692261516386,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451847810292678,
+       "predicted_over_reference": 0.9763134658804482
+      },
+      "45": {
+       "e": 0.6548265896084116,
+       "predicted_over_reference": 0.9998692261516386
+      },
+      "60": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 1.0176560492709954
+      }
+     }
+    },
+    "subarctic summer": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.6934228924664867,
+     "e_deployed": 0.7376165073708523,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9683458121336925,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 0.9683458121336925
+      },
+      "75": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 0.9683458121336925
+      },
+      "90": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 0.9683458121336925
+      }
+     }
+    },
+    "subarctic winter": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.781810122275218,
+     "e_deployed": 0.7376165073708523,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0154534606590968,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 1.0154534606590968
+      },
+      "75": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 1.0154534606590968
+      },
+      "90": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 1.0154534606590968
+      }
+     }
+    },
+    "US standard": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6498622446677815,
+     "e_deployed": 0.6548265896084116,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.994791570039532,
+     "matched_is_in_sample": false,
+     "note": "US standard: not in the construction; 'matched' uses its own e",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451847810292678,
+       "predicted_over_reference": 1.1098242052719745
+      },
+      "45": {
+       "e": 0.6548265896084116,
+       "predicted_over_reference": 0.994791570039532
+      },
+      "60": {
+       "e": 0.7376165073708523,
+       "predicted_over_reference": 0.9079310691566387
+      }
+     }
+    }
+   }
+  },
+  "calcite": {
+   "e_zone": {
+    "tropical": 0.4355429724501241,
+    "midlatitude": 0.5829618619166257,
+    "subarctic": 0.6050446712990103
+   },
+   "columns": {
+    "tropical": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.4355429724501241,
+     "e_deployed": 0.4355429724501241,
+     "matched_over_reference": 0.9825023179785651,
+     "deployed_over_reference": 0.9825023179785651,
+     "matched_is_in_sample": true,
+     "note": "clear column with the silica fallback",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 0.9825023179785651
+      },
+      "15": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 0.9825023179785651
+      },
+      "30": {
+       "e": 0.5092524171833749,
+       "predicted_over_reference": 0.9841439847116699
+      }
+     }
+    },
+    "tropical, overcast top 6 km": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.4355429724501241,
+     "e_deployed": 0.4355429724501241,
+     "matched_over_reference": 0.9718121444197535,
+     "deployed_over_reference": 0.9718121444197535,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 0.9718121444197535
+      },
+      "15": {
+       "e": 0.4355429724501241,
+       "predicted_over_reference": 0.9718121444197535
+      },
+      "30": {
+       "e": 0.5092524171833749,
+       "predicted_over_reference": 0.9824045014673212
+      }
+     }
+    },
+    "midlatitude summer": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.5652047578854118,
+     "e_deployed": 0.5829618619166257,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0089231358261108,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5092524171833749,
+       "predicted_over_reference": 0.9718833468004993
+      },
+      "45": {
+       "e": 0.5829618619166257,
+       "predicted_over_reference": 1.0089231358261108
+      },
+      "60": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 1.0200199851318734
+      }
+     }
+    },
+    "midlatitude winter": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6007189659478395,
+     "e_deployed": 0.5829618619166257,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9893560902941265,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5092524171833749,
+       "predicted_over_reference": 0.9451733973937697
+      },
+      "45": {
+       "e": 0.5829618619166257,
+       "predicted_over_reference": 0.9893560902941265
+      },
+      "60": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 1.002592901246236
+      }
+     }
+    },
+    "midlatitude winter, overcast top 6 km": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6007189659478395,
+     "e_deployed": 0.5829618619166257,
+     "matched_over_reference": 0.974432066839444,
+     "deployed_over_reference": 0.9598909302337103,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5092524171833749,
+       "predicted_over_reference": 0.8995309130194772
+      },
+      "45": {
+       "e": 0.5829618619166257,
+       "predicted_over_reference": 0.9598909302337103
+      },
+      "60": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 0.9779743489771712
+      }
+     }
+    },
+    "subarctic summer": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.6055089947903555,
+     "e_deployed": 0.6050446712990103,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9996049699755031,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 0.9996049699755031
+      },
+      "75": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 0.9996049699755031
+      },
+      "90": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 0.9996049699755031
+      }
+     }
+    },
+    "subarctic winter": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.6045803478076652,
+     "e_deployed": 0.6050446712990103,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0003560011051003,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 1.0003560011051003
+      },
+      "75": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 1.0003560011051003
+      },
+      "90": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 1.0003560011051003
+      }
+     }
+    },
+    "US standard": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.5822034338011811,
+     "e_deployed": 0.5829618619166257,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0004962785152713,
+     "matched_is_in_sample": false,
+     "note": "US standard: not in the construction; 'matched' uses its own e",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5092524171833749,
+       "predicted_over_reference": 0.9522643985931222
+      },
+      "45": {
+       "e": 0.5829618619166257,
+       "predicted_over_reference": 1.0004962785152713
+      },
+      "60": {
+       "e": 0.6050446712990103,
+       "predicted_over_reference": 1.0149461962202466
+      }
+     }
+    }
+   }
+  },
+  "dolomite": {
+   "e_zone": {
+    "tropical": 0.33337153473327097,
+    "midlatitude": 0.5975600507787069,
+    "subarctic": 0.628811402656483
+   },
+   "columns": {
+    "tropical": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.33337153473327097,
+     "e_deployed": 0.33337153473327097,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.33337153473327097,
+       "predicted_over_reference": 1.0
+      },
+      "15": {
+       "e": 0.33337153473327097,
+       "predicted_over_reference": 1.0
+      },
+      "30": {
+       "e": 0.4654657927559889,
+       "predicted_over_reference": 0.9751621834611081
+      }
+     }
+    },
+    "tropical, overcast top 6 km": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.33337153473327097,
+     "e_deployed": 0.33337153473327097,
+     "matched_over_reference": 0.9591552170422862,
+     "deployed_over_reference": 0.9591552170422862,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.33337153473327097,
+       "predicted_over_reference": 0.9591552170422862
+      },
+      "15": {
+       "e": 0.33337153473327097,
+       "predicted_over_reference": 0.9591552170422862
+      },
+      "30": {
+       "e": 0.4654657927559889,
+       "predicted_over_reference": 0.9622799651125998
+      }
+     }
+    },
+    "midlatitude summer": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.5777356166108826,
+     "e_deployed": 0.5975600507787069,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.005286016386021,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.4654657927559889,
+       "predicted_over_reference": 0.9700642084647302
+      },
+      "45": {
+       "e": 0.5975600507787069,
+       "predicted_over_reference": 1.005286016386021
+      },
+      "60": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 1.0136189229755748
+      }
+     }
+    },
+    "midlatitude winter": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6173844849465311,
+     "e_deployed": 0.5975600507787069,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9921827578073157,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.4654657927559889,
+       "predicted_over_reference": 0.9400948748198409
+      },
+      "45": {
+       "e": 0.5975600507787069,
+       "predicted_over_reference": 0.9921827578073157
+      },
+      "60": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 1.0045059032958201
+      }
+     }
+    },
+    "midlatitude winter, overcast top 6 km": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6173844849465311,
+     "e_deployed": 0.5975600507787069,
+     "matched_over_reference": 0.9666543691929099,
+     "deployed_over_reference": 0.9519819677385535,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.4654657927559889,
+       "predicted_over_reference": 0.8542167570335575
+      },
+      "45": {
+       "e": 0.5975600507787069,
+       "predicted_over_reference": 0.9519819677385535
+      },
+      "60": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 0.9751116256576835
+      }
+     }
+    },
+    "subarctic summer": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.6205748050862541,
+     "e_deployed": 0.628811402656483,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0051367563529607,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 1.0051367563529607
+      },
+      "75": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 1.0051367563529607
+      },
+      "90": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 1.0051367563529607
+      }
+     }
+    },
+    "subarctic winter": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.637048000226712,
+     "e_deployed": 0.628811402656483,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9953094875199522,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 0.9953094875199522
+      },
+      "75": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 0.9953094875199522
+      },
+      "90": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 0.9953094875199522
+      }
+     }
+    },
+    "US standard": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.5887460267743191,
+     "e_deployed": 0.5975600507787069,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.003346737886083,
+     "matched_is_in_sample": false,
+     "note": "US standard: not in the construction; 'matched' uses its own e",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.4654657927559889,
+       "predicted_over_reference": 0.9531897542383689
+      },
+      "45": {
+       "e": 0.5975600507787069,
+       "predicted_over_reference": 1.003346737886083
+      },
+      "60": {
+       "e": 0.628811402656483,
+       "predicted_over_reference": 1.015213064012333
+      }
+     }
+    }
+   }
+  },
+  "alumina": {
+   "e_zone": {
+    "tropical": 0.45437806279645243,
+    "midlatitude": 0.7113465968033748,
+    "subarctic": 0.969762427404432
+   },
+   "columns": {
+    "tropical": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.45437806279645243,
+     "e_deployed": 0.45437806279645243,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.45437806279645243,
+       "predicted_over_reference": 1.0
+      },
+      "15": {
+       "e": 0.45437806279645243,
+       "predicted_over_reference": 1.0
+      },
+      "30": {
+       "e": 0.5828623297999136,
+       "predicted_over_reference": 0.8756715655193983
+      }
+     }
+    },
+    "tropical, overcast top 6 km": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.45437806279645243,
+     "e_deployed": 0.45437806279645243,
+     "matched_over_reference": 0.9629064812797009,
+     "deployed_over_reference": 0.9629064812797009,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.45437806279645243,
+       "predicted_over_reference": 0.9629064812797009
+      },
+      "15": {
+       "e": 0.45437806279645243,
+       "predicted_over_reference": 0.9629064812797009
+      },
+      "30": {
+       "e": 0.5828623297999136,
+       "predicted_over_reference": 0.8914339323560333
+      }
+     }
+    },
+    "midlatitude summer": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6477345404886353,
+     "e_deployed": 0.7113465968033748,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9547334573620649,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5828623297999136,
+       "predicted_over_reference": 1.0461632725191075
+      },
+      "45": {
+       "e": 0.7113465968033748,
+       "predicted_over_reference": 0.9547334573620649
+      },
+      "60": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 0.770843926164663
+      }
+     }
+    },
+    "midlatitude winter": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.7749586531181143,
+     "e_deployed": 0.7113465968033748,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0298878950883852,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5828623297999136,
+       "predicted_over_reference": 1.0902557642499693
+      },
+      "45": {
+       "e": 0.7113465968033748,
+       "predicted_over_reference": 1.0298878950883852
+      },
+      "60": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 0.9084721496836463
+      }
+     }
+    },
+    "midlatitude winter, overcast top 6 km": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.7749586531181143,
+     "e_deployed": 0.7113465968033748,
+     "matched_over_reference": 1.0648790861870736,
+     "deployed_over_reference": 1.0410984165543813,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5828623297999136,
+       "predicted_over_reference": 0.9930659823961416
+      },
+      "45": {
+       "e": 0.7113465968033748,
+       "predicted_over_reference": 1.0410984165543813
+      },
+      "60": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 1.1377043408303682
+      }
+     }
+    },
+    "subarctic summer": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.8195246907921412,
+     "e_deployed": 0.969762427404432,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.94962651292381,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 0.94962651292381
+      },
+      "75": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 0.94962651292381
+      },
+      "90": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 0.94962651292381
+      }
+     }
+    },
+    "subarctic winter": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 1.1200001640167228,
+     "e_deployed": 0.969762427404432,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0181527383478033,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 1.0181527383478033
+      },
+      "75": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 1.0181527383478033
+      },
+      "90": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 1.0181527383478033
+      }
+     }
+    },
+    "US standard": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.698741092985536,
+     "e_deployed": 0.7113465968033748,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9912717680779123,
+     "matched_is_in_sample": false,
+     "note": "US standard: not in the construction; 'matched' uses its own e",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5828623297999136,
+       "predicted_over_reference": 1.08023612023325
+      },
+      "45": {
+       "e": 0.7113465968033748,
+       "predicted_over_reference": 0.9912717680779123
+      },
+      "60": {
+       "e": 0.969762427404432,
+       "predicted_over_reference": 0.8123409348149788
+      }
+     }
+    }
+   }
+  },
+  "silica eq8": {
+   "e_zone": {
+    "tropical": 0.4351258723990701,
+    "midlatitude": 0.6551090564232358,
+    "subarctic": 0.7396290215409618
+   },
+   "columns": {
+    "tropical": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.4351258723990701,
+     "e_deployed": 0.4351258723990701,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.4351258723990701,
+       "predicted_over_reference": 1.0
+      },
+      "15": {
+       "e": 0.4351258723990701,
+       "predicted_over_reference": 1.0
+      },
+      "30": {
+       "e": 0.5451174644111529,
+       "predicted_over_reference": 0.8663953331532384
+      }
+     }
+    },
+    "tropical, overcast top 6 km": {
+     "latitude_deg": 15.0,
+     "e_matched_column": 0.4351258723990701,
+     "e_deployed": 0.4351258723990701,
+     "matched_over_reference": 0.9564128375048303,
+     "deployed_over_reference": 0.9564128375048303,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "0": {
+       "e": 0.4351258723990701,
+       "predicted_over_reference": 0.9564128375048303
+      },
+      "15": {
+       "e": 0.4351258723990701,
+       "predicted_over_reference": 0.9564128375048303
+      },
+      "30": {
+       "e": 0.5451174644111529,
+       "predicted_over_reference": 0.8747553811090598
+      }
+     }
+    },
+    "midlatitude summer": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6061355024102643,
+     "e_deployed": 0.6551090564232358,
+     "matched_over_reference": 0.9999999999999999,
+     "deployed_over_reference": 0.9474961978951724,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451174644111529,
+       "predicted_over_reference": 1.065416510124661
+      },
+      "45": {
+       "e": 0.6551090564232358,
+       "predicted_over_reference": 0.9474961978951724
+      },
+      "60": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 0.8568836292979937
+      }
+     }
+    },
+    "midlatitude winter": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.7040826104362075,
+     "e_deployed": 0.6551090564232358,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.0372281926131903,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451174644111529,
+       "predicted_over_reference": 1.1208404248839519
+      },
+      "45": {
+       "e": 0.6551090564232358,
+       "predicted_over_reference": 1.0372281926131903
+      },
+      "60": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 0.9729787093057423
+      }
+     }
+    },
+    "midlatitude winter, overcast top 6 km": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.7040826104362075,
+     "e_deployed": 0.6551090564232358,
+     "matched_over_reference": 1.0112996158397043,
+     "deployed_over_reference": 1.0004966471351882,
+     "matched_is_in_sample": false,
+     "note": "overcast: out of sample",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451174644111529,
+       "predicted_over_reference": 0.9762338434605417
+      },
+      "45": {
+       "e": 0.6551090564232358,
+       "predicted_over_reference": 1.0004966471351882
+      },
+      "60": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 1.0191407205841305
+      }
+     }
+    },
+    "subarctic summer": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.6939939115685433,
+     "e_deployed": 0.7396290215409618,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9676773677261121,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 0.9676773677261121
+      },
+      "75": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 0.9676773677261121
+      },
+      "90": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 0.9676773677261121
+      }
+     }
+    },
+    "subarctic winter": {
+     "latitude_deg": 60.0,
+     "e_matched_column": 0.7852641315133803,
+     "e_deployed": 0.7396290215409618,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 1.01560607016757,
+     "matched_is_in_sample": true,
+     "note": "clear column of the construction: the matched rule is exact by construction",
+     "deployed_over_reference_across_latitude_range": {
+      "60": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 1.01560607016757
+      },
+      "75": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 1.01560607016757
+      },
+      "90": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 1.01560607016757
+      }
+     }
+    },
+    "US standard": {
+     "latitude_deg": 45.0,
+     "e_matched_column": 0.6499203221838828,
+     "e_deployed": 0.6551090564232358,
+     "matched_over_reference": 1.0,
+     "deployed_over_reference": 0.9945945741938659,
+     "matched_is_in_sample": false,
+     "note": "US standard: not in the construction; 'matched' uses its own e",
+     "deployed_over_reference_across_latitude_range": {
+      "30": {
+       "e": 0.5451174644111529,
+       "predicted_over_reference": 1.109179627598727
+      },
+      "45": {
+       "e": 0.6551090564232358,
+       "predicted_over_reference": 0.9945945741938659
+      },
+      "60": {
+       "e": 0.7396290215409618,
+       "predicted_over_reference": 0.9065448920351813
+      }
+     }
+    }
+   }
+  }
+ },
+ "fallback": {
+  "calcite": {
+   "tropical": {
+    "H_over_I_approx": -0.022894832580612336,
+    "e_silica_used": 0.4355429724501241,
+    "e_fit_own_undefined_value": 1.2211740630429109,
+    "e_exact": -4.514512512965152,
+    "predicted_over_reference": 0.9825023179785651,
+    "predicted_minus_reference": -0.04222938854336045,
+    "I_alone_over_reference": 0.972801845925133
+   }
+  }
+ },
+ "fitted_e_above_one": [
+  {
+   "state": "alumina",
+   "column": "subarctic winter",
+   "e_fit": 1.1200001640167228,
+   "e_exact": 0.6718347350880759,
+   "H_over_I_approx": 0.10642472510724439,
+   "clear_column": true
+  }
+ ],
+ "deployed_e_on_the_map": {
+  "silica": {
+   "max": 0.7376165073708523,
+   "min": 0.4355429724501241,
+   "exceeds_one": false,
+   "winter_columns_variant_max": 0.781810122275218,
+   "winter_variant_exceeds_one_poleward_of_deg": null
+  },
+  "calcite": {
+   "max": 0.6050446712990103,
+   "min": 0.4355429724501241,
+   "exceeds_one": false,
+   "winter_columns_variant_max": 0.6045803478076652,
+   "winter_variant_exceeds_one_poleward_of_deg": null
+  },
+  "dolomite": {
+   "max": 0.628811402656483,
+   "min": 0.33337153473327097,
+   "exceeds_one": false,
+   "winter_columns_variant_max": 0.637048000226712,
+   "winter_variant_exceeds_one_poleward_of_deg": null
+  },
+  "alumina": {
+   "max": 0.969762427404432,
+   "min": 0.45437806279645243,
+   "exceeds_one": false,
+   "winter_columns_variant_max": 1.1200001640167228,
+   "winter_variant_exceeds_one_poleward_of_deg": 55.5
+  }
+ },
+ "extrapolation_as_coded": "numpy.interp on |latitude| with nodes 15, 45, 60 degrees: the tropical value is held constant equatorward of 15 and the subarctic value poleward of 60; no polar column enters"
+}

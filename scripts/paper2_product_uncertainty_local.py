@@ -14,11 +14,20 @@ Per cell and material:
                      states of the cell (the same construction as the global benchmark).  The interpolation residual on the
                      36 coagulation states, which are off the envelope grid, is measured per cell and stored
                      ('scene_part_interpolation_residual_pct').
-  longwave           the LOCAL factor: the adopted zonal annual longwave term of the injected PSD with the above-layer masking
-                     (lw_above_layer.json fresh/<material>/sarf_masked_zonal) times the absorption per unit anchor extinction
-                     of the state against the zonal AIRS all-sky spectrum of the band and month, over that of the injected PSD
-                     against the annual spectrum of the band.  Computed directly for every truth state and family member.
-                     The above-layer masking is taken at its annual zonal value (not recomputed per month).
+  longwave           the LOCAL monthly term of every truth state and family member, in one of two forms (--lw-form):
+                     spectral (adopted, default)  the explicit spectral form L = I - e H on the monthly scene of the band,
+                       the construction of paper2_lw_full_column.py by latitude (terms of paper2_ref6_lw_monthly.py --terms,
+                       outputs/paper2/ref6_lw_monthly_terms.npz; see its docstring): I the instantaneous term and H the
+                       layer heating of the state against the monthly zonal AIRS all-sky spectrum carried to the layer,
+                       the layer temperature annual.  e is the adopted FRESH-particle value of the latitude
+                       (lw_full_column.json, states/<material>/e_zone) on BOTH sides: it is the value the product applies,
+                       and the retrieval does not return a state-resolved e.  --truth-e state gives the simulated truth
+                       the e of each particle state (ref6_e_states.json) while the estimator keeps the fresh value; that
+                       variant is written to its own record.
+                     proxy (the form of the records up to referee report 6, kept runnable)  the adopted zonal ANNUAL
+                       longwave term of the injected PSD (paper2_lw_adopted, full-column factor) times the absorption per
+                       unit anchor extinction of the state against the zonal AIRS all-sky spectrum of the band and month,
+                       over that of the injected PSD against the annual spectrum of the band.
   net normalisation  local: K_net = K_SW + K_LW of the cell and state.
   sampling           the number N of soundings of the Part-1 orbit (ISS-like) in that band and calendar month.  Channel errors:
                      the single-sounding errors (4, 3, 9 %) over sqrt(N); partition error over sqrt(N).  A band-month without a
@@ -31,9 +40,12 @@ the truth of each state, AND the absolute error in W m-2 per unit optical depth 
 the totals of the two products (albedo climatology alone with the interannual albedo term of that latitude; concurrent
 radiometry).  Reported over the domain: the distribution over cells.
 
-Outputs: outputs/paper2/product_uncertainty_local.json
+Outputs: outputs/paper2/product_uncertainty_local.json (spectral form, fresh e: the record of Table D1);
+         product_uncertainty_local_proxy_replay.json (--lw-form proxy; the archived record of the proxy form is
+         product_uncertainty_local_proxy.json and is not overwritten); product_uncertainty_local_e_state.json (--truth-e state)
 Usage:   python scripts/paper2_product_uncertainty_local.py --points [--jobs 6]     (stage 1, ~40 min on 6 cores)
-         python scripts/paper2_product_uncertainty_local.py [--n-mc 200]            (stage 2, ~30 min)
+         python scripts/paper2_ref6_lw_monthly.py --terms                           (the longwave terms of the spectral form)
+         python scripts/paper2_product_uncertainty_local.py [--n-mc 200] [--lw-form spectral|proxy] [--truth-e fresh|state]
 """
 from __future__ import annotations
 
@@ -119,7 +131,10 @@ def main(args) -> None:
     LW_ADOPTED = _lwa.adopted(); LWZ = J("lw_above_layer.json")
     assert np.allclose(LW_ADOPTED["lat"], LWZ["lat"])
     maps = J("srf_maps.json"); G = J("product_uncertainty.json")
-    blockA = _load("blocka", "paper2_block_a_calibrated.py"); lw = _load("srflw", "analyze_srf_lw.py"); airs = _load("airs", "paper2_airs_lw_scene.py")
+    blockA = _load("blocka", "paper2_block_a_calibrated.py")
+    SPECTRAL = args.lw_form == "spectral"; E_STATE = SPECTRAL and args.truth_e == "state"
+    assert SPECTRAL or args.truth_e == "fresh", "--truth-e state needs --lw-form spectral"
+    out_name = ("product_uncertainty_local_e_state.json" if E_STATE else "product_uncertainty_local.json") if SPECTRAL else "product_uncertainty_local_proxy_replay.json"
     P = np.load(PTS); lat = P["lat"]; wl = np.cos(np.deg2rad(lat))
     bsel = [(lat >= lo) & (lat < hi) for lo, hi in BANDS]
     bmean = lambda y: np.array([np.sum(y[..., b] * wl[b], axis=-1) / wl[b].sum() for b in bsel])       # (band, ...) from (..., lat)
@@ -128,10 +143,19 @@ def main(args) -> None:
     tab_s = ea.build_tables("sulfate"); tab_c = blockA.build_tables_range("sulfate", blockA.COARSE_RAD_RANGE_M, blockA.COARSE_N_RAD, "coarse")
     cal = blockA.two_component_spectrum(tab_s, tab_c, blockA.CAL_QUIET)
     s_b = np.array([ea.k_ext_at(cal, c) / ea.k_ext_at(cal, ea.ANCHOR_NM) for c in CH])
-    # the zonal AIRS all-sky spectrum per band: annual and the four months
-    lam = np.geomspace(lw.LAM_LW_UM[0] * 1e-6, lw.LAM_LW_UM[1] * 1e-6, lw.N_LAM_LW)
-    U_ann = bmean(airs.scene_U_toa(lam, lat, "all").T).reshape(len(BANDS), -1)                            # (band, lam)
-    U_mon = np.array([bmean(airs.scene_U_toa(lam, lat, "all", months=[m]).T) for m in MONTHS])           # (month, band, lam)
+    if SPECTRAL:
+        # the explicit spectral monthly form: the cached terms I and H of every state and family member (paper2_ref6_lw_monthly.py)
+        import paper2_ref6_lw_monthly as lwm
+        assert lwm.BANDS == BANDS and lwm.MONTHS == MONTHS
+        T = np.load(lwm.TERMS); FULL = J("lw_full_column.json")
+        assert np.allclose(T["lat"], lat)
+        ES = J("ref6_e_states.json") if E_STATE else None
+    else:
+        # the proxy: the zonal AIRS all-sky spectrum per band, annual and the four months
+        lw = _load("srflw", "analyze_srf_lw.py"); airs = _load("airs", "paper2_airs_lw_scene.py")
+        lam = np.geomspace(lw.LAM_LW_UM[0] * 1e-6, lw.LAM_LW_UM[1] * 1e-6, lw.N_LAM_LW)
+        U_ann = bmean(airs.scene_U_toa(lam, lat, "all").T).reshape(len(BANDS), -1)                            # (band, lam)
+        U_mon = np.array([bmean(airs.scene_U_toa(lam, lat, "all", months=[m]).T) for m in MONTHS])           # (month, band, lam)
     ia_lat = np.array(maps["interannual_albedo_term"]["lat"]); ia = np.array(maps["interannual_albedo_term"]["srf_error_spectral"]) * 100
     ia_band = np.array([np.sum(np.interp(lat[b], ia_lat, ia) * wl[b]) / wl[b].sum() for b in bsel])     # % of SW, per band
     alb_glob = B["combined"]["albedo_global"]["value"]; unmix = B["combined"]["unmix_residual_per_wm2"]["value"]
@@ -163,10 +187,19 @@ def main(args) -> None:
         eidx = {(pts[i]["rmed_nm"], pts[i]["sigma"]): i for i in env_i}
         xy_f = np.stack([np.log(np.clip(fam["rmed"], rr[0], rr[-1])), np.clip(fam["sigma"], sg[0], sg[-1])], axis=1)
         xy_c = np.stack([np.log([pts[i]["rmed_nm"] for i in coag_i]), [pts[i]["sigma"] for i in coag_i]], axis=1)
-        # longwave absorption per unit anchor extinction of every truth state and family member (independent of the cell)
-        r_t = np.array([lw.lw_abs_ratio(m, [(p["rmed_nm"], p["sigma"], 1.0)], lam) for p in pts])
-        r_f = np.array([lw.lw_abs_ratio(m, [(a, b, 1.0)], lam) for a, b in zip(fam["rmed"], fam["sigma"])])
         lwz = bmean(np.asarray(LW_ADOPTED["fresh"][m]["zonal"]))                                            # (band,) adopted zonal annual term (round 62: full-column factor)
+        if SPECTRAL:
+            assert np.allclose(np.stack([fam["rmed"], fam["sigma"]], axis=1), np.array(lwm.C.family_states()))
+            ez = lwm.fresh_e_zone(FULL, m)                                                                  # adopted fresh e of the three zones
+            LWS = lwm.longwave_forms(T, m, i_nom, lwz, ez)
+            lw_t = LWS["truth"]["spectral"]; lw_f = LWS["fam"]["spectral"]                                  # (state, band, month)
+            if E_STATE:
+                ezs = np.array([ES["materials"][m]["e_zone_state"][z] for z in lwm.ZN]).T                  # (state, zone)
+                lw_t = lwm.spectral_lw(T[f"{m}|truth|I"], T[f"{m}|truth|H"], ezs)
+        else:
+            # longwave absorption per unit anchor extinction of every truth state and family member (independent of the cell)
+            r_t = np.array([lw.lw_abs_ratio(m, [(p["rmed_nm"], p["sigma"], 1.0)], lam) for p in pts])
+            r_f = np.array([lw.lw_abs_ratio(m, [(a, b, 1.0)], lam) for a, b in zip(fam["rmed"], fam["sigma"])])
         S_fam = np.stack([fam["s"][c] for c in CH[1:]], axis=1)
         ka = np.array([p["k_ext_channels"]["448"] for p in pts])
         a_true = np.stack([np.array([p["k_ext_channels"][f"{c:.0f}"] for p in pts]) / ka for c in CH], axis=1)
@@ -200,9 +233,12 @@ def main(args) -> None:
                 itp = RegularGridInterpolator((np.log(rr), sg), grid, bounds_error=False, fill_value=None)
                 res_itp = itp(xy_c) / sc_t[coag_i] - 1
                 f_sw = -S0 * fam["q"] * itp(xy_f)
-                w_nom = np.trapezoid(r_t[i_nom] * U_ann[ib], lam)
-                t_lw = lwz[ib] * np.trapezoid(r_t * U_mon[im, ib][None, :], lam, axis=1) / w_nom
-                f_lw = lwz[ib] * np.trapezoid(r_f * U_mon[im, ib][None, :], lam, axis=1) / w_nom
+                if SPECTRAL:
+                    t_lw = lw_t[:, ib, im]; f_lw = lw_f[:, ib, im]
+                else:
+                    w_nom = np.trapezoid(r_t[i_nom] * U_ann[ib], lam)
+                    t_lw = lwz[ib] * np.trapezoid(r_t * U_mon[im, ib][None, :], lam, axis=1) / w_nom
+                    f_lw = lwz[ib] * np.trapezoid(r_f * U_mon[im, ib][None, :], lam, axis=1) / w_nom
                 t_net = t_sw + t_lw; f_net = f_sw + f_lw
                 c = dict(n_soundings=N, K_sw_nominal=float(t_sw[i_nom]), K_lw_nominal=float(t_lw[i_nom]), K_net_nominal=float(t_net[i_nom]),
                          sw_over_net_nominal=float(abs(t_sw[i_nom]) / abs(t_net[i_nom])),
@@ -277,16 +313,25 @@ def main(args) -> None:
               f"({d['totals']['climatology_only']['of_net']['min']:.1f}-{d['totals']['climatology_only']['of_net']['max']:.1f})  radiometry net "
               f"{d['totals']['with_concurrent_radiometry']['of_net']['median']:.1f} ({d['totals']['with_concurrent_radiometry']['of_net']['min']:.1f}-"
               f"{d['totals']['with_concurrent_radiometry']['of_net']['max']:.1f})", flush=True)
-    R["config"] = __import__("paper2_config").record_meta()
-    json.dump(R, open(OUT / "product_uncertainty_local.json", "w"), indent=1, default=float)
-    print("wrote", OUT / "product_uncertainty_local.json")
+    R["config"] = dict(__import__("paper2_config").record_meta())
+    R["config"]["lw_form"] = args.lw_form
+    R["config"]["lw_truth_e"] = ("state (ref6_e_states.json); estimator fresh" if E_STATE else "fresh (lw_full_column.json), both sides") if SPECTRAL else "not used (annual adopted factor)"
+    R["config"]["seed"] = 51
+    R["config"]["lw_form_rule"] = ("spectral: L = I - e H on the monthly scene of the band, terms of ref6_lw_monthly_terms.npz; "
+                                   "proxy: adopted annual zonal factor times the ratio of absorption-weighted outgoing spectra (archived record "
+                                   "product_uncertainty_local_proxy.json)")
+    json.dump(R, open(OUT / out_name, "w"), indent=1, default=float)
+    print("wrote", OUT / out_name)
 
 
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--points", action="store_true"); ap.add_argument("--jobs", type=int, default=6)
-    ap.add_argument("--n-mc", type=int, default=200); args = ap.parse_args()
+    ap.add_argument("--n-mc", type=int, default=200)
+    ap.add_argument("--lw-form", choices=("spectral", "proxy"), default="spectral", help="longwave of truth and estimator (default: the explicit spectral monthly form)")
+    ap.add_argument("--truth-e", choices=("fresh", "state"), default="fresh", help="spectral form: e of the simulated truth (the estimator always uses the fresh value)")
+    args = ap.parse_args()
     if args.points:
         points(args.jobs)
     else:

@@ -186,6 +186,35 @@ code and the installation scripts of that code are not included.
 
 ## Status of the regeneration test
 
+Rounds 69 and 70 of the paper (1 to 2 January 2027, the revision after the sixth internal referee report).
+
+**The Part-1 record is pinned.** `scripts/paper2_part1_record.py` reads the bundled adopted record
+(`records/shipped/outputs/paper1/restored_results_adopted_part1.json`) and checks its SHA-256. A sibling checkout of the
+Part-1 repository is no longer read. Another file is used only through the environment variable `PART1_ADOPTED`.
+
+**The full tier rebuilds the full-column longwave factor before its consumers.** The longwave and geometry steps run
+first with `LW_FORM=local`, then the line-by-line check and `paper2_lw_full_column.py`, then the two steps again with the
+adopted factor. In the working repository of the paper this sequence was run with `lw_full_column.json` deleted first.
+It rebuilt `lw_full_column.json`, `srf_geometry.json`, `srf_lw.json` and `lw_above_layer.json` identically.
+`lw_fdh_column.json` changed by 7e-5 in three diagnostic keys of the local form and is the refreshed copy here.
+
+**Table D1 uses the explicit spectral monthly longwave factor** (`paper2_product_uncertainty_local.py`, default
+`--lw-form spectral`; the terms are `ref6_lw_monthly_terms.npz`, built by `paper2_ref6_lw_monthly.py --terms` in tier
+`full`). The earlier record is `product_uncertainty_local_proxy.json`.
+
+**New records.** The checks made for the referee report (`scripts/paper2_ref6_*.py`, `ref6_*.json`), the study of the
+monitoring target (`paper2_monitoring_target*.py`, `monitoring_target.json`, `manuscript_tables/monitoring_target.tex`),
+and the paired comparison of the comparison branch and the product branch on the sweep fields
+(`paper2_model_paired_scenes.py`; its record is shipped, because the sweep fields are not public). The script and record
+of the heating budget that hold values of the discrete-ordinate runs are not shipped. The per-material parts and caches
+of the monitoring-target study are not shipped; its scripts rebuild them from the scene data in about an hour.
+
+**Tested in an isolated copy, with no Part-1 repository beside it.** Tier `joins`: 88 of 88 records agree (1 fresh,
+17 cached, 70 seeded). Tier `particle`: 88 of 88 agree (5 fresh, 20 cached, 63 seeded), including the regenerated
+`product_uncertainty_local.json`. The manuscript-table test passes. Tier `full` was not rerun as a whole; the new
+`ref6_*`, `monitoring_target*` and `model_paired_scenes` records have no step in the driver except the two table steps
+and are seeded copies of the working repository.
+
 Rounds 59 to 68 of the paper (31 December 2026 to 1 January 2027).
 
 **The sulfate background is that of Part 1's current text.** One sulfate mode (median radius 60 nm, width 1.8;

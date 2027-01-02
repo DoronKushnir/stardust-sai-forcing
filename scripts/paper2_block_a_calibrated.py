@@ -78,15 +78,15 @@ if _P1_RESULTS.exists():
 # P1_THRESHOLDS=r36 restores the earlier baseline values (0.101 / 0.78 / 0.75 / 0.150).
 # since Paper 1's round 127 the adopted thresholds are those of the public pipeline (stardust-sai-monitor,
 # outputs/restored_results_adopted.json: 0.105 / 0.27 / 0.55 / 0.14 Tg); the round-81 record is the fallback
-_P1_ADOPTED = next((p for p in (_PARENT.parent / "stardust-sai-monitor" / "outputs" / "restored_results_adopted.json",
-                                _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json") if p.exists()),
-                   _PARENT / "outputs" / "paper1" / "restored_results_adopted_round81.json")
+# referee report 6, comment 8: the record is pinned (paper2_part1_record.py: one bundled copy with a checked hash;
+# PART1_ADOPTED=<path> is the only way to read another file, and no sibling repository is consulted)
+import paper2_part1_record as _p1rec  # noqa: E402
+_P1_ADOPTED = _p1rec.path()
 MMIN_SOURCE = "outputs/materials_calibrated/results.json band/quiet (pre-round-37)"
 if _P1_ADOPTED.exists() and os.environ.get("P1_THRESHOLDS", "adopted") != "r36":
-    with _P1_ADOPTED.open() as _fh:
-        _p1a = json.load(_fh)["materials"]
+    _p1a = _p1rec.materials()
     MMIN_3SIGMA_TG = {m: float(_p1a[m]["base"]) for m in ea.SAI_MATERIALS}
-    MMIN_SOURCE = f"{_P1_ADOPTED.parent.parent.name}/outputs/{_P1_ADOPTED.name} materials.base (Paper 1 adopted model)"
+    MMIN_SOURCE = _p1rec.source()
 # Deployment-scale burden: the burden that offsets a doubling-CO2 forcing of
 # 3.7 W m^-2 with the net conversion of the geometry script (per material;
 # the historical 17 Tg of the Notes as a fallback).

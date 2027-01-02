@@ -1,0 +1,1723 @@
+{
+ "note": "paper2_ref6_global_benchmark.py -- referee report 6, comment 7 (and T5, and the counts of comment 1 from the records).\n\n(1) The global-scene benchmark of paper2_product_uncertainty.py (product_uncertainty.json; the lower panel of Table D1 and the\n    product rows of the budget table) recomputed with the LOCAL definition of Table D1.  The published benchmark is the spread\n    of F_hat / F - 1 with F the net of EACH state ('F_net' 'std'); the local panel is the spread of the absolute error\n    F_hat - F over the net of the injected size distribution.  The experiment is a copy of paper2_product_uncertainty.main\n    with the same random-number sequence (seed 48, 400 draws, the seven cases in order), so that the published statistic is\n    reproduced and the local-definition statistic is evaluated on the same draws.  Reported separately: one standard\n    deviation, twice the standard deviation, and half of the central 95 % range (2.5-97.5 percentiles).\n    Totals: random terms in quadrature as in the published record; 'climatology_only' of the published global benchmark\n    adds the global albedo term AND the local monthly interannual albedo term (error_budget.json combined\n    'albedo_local_monthly'); the total without that local term is given alongside.\n(2) T5: the range over the 63 states of the global ratio of longwave to shortwave magnitude (from product_uncertainty.json and\n    recomputed here).\n(3) Comment 1, from product_uncertainty_local.json: the number of occupied cells meeting 10 % with albedo climatology and 5 %\n    with concurrent radiometry, and the cells in which some particle state has a net warming.\n(4) Comment 1: the global annual instantaneous forcing per Tg (shortwave plus the instantaneous longwave term I, no adjustment)\n    from lw_full_column.json.",
+ "n_mc": 400,
+ "seed": 48,
+ "materials": {
+  "silica": {
+   "cases": {
+    "sounding, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.8782183029056964,
+       "std": 4.454420875740856,
+       "two_std": 8.908841751481711,
+       "half_width_95": 8.861714473400367,
+       "half_width_68": 4.012190541759032,
+       "rms": 4.540168799262258
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.3477469528243138,
+       "std": 7.418142299125265,
+       "two_std": 14.83628459825053,
+       "half_width_95": 15.69974397213274,
+       "half_width_68": 6.358054361342284,
+       "rms": 7.539579366179435
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 3.835551955021343,
+       "std": 14.144269617068634,
+       "two_std": 28.288539234137268,
+       "half_width_95": 32.563897750054,
+       "half_width_68": 4.563750489032754,
+       "rms": 14.655095421047212
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -3.119523601733888,
+       "std": 11.149318725990952,
+       "two_std": 22.298637451981904,
+       "half_width_95": 20.641326932323974,
+       "half_width_68": 6.199505723156701,
+       "rms": 11.57750990306237
+      }
+     }
+    },
+    "sounding, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.8612627642163523,
+       "std": 5.0140018298532345,
+       "two_std": 10.028003659706469,
+       "half_width_95": 10.04102410035573,
+       "half_width_68": 4.616451693800493,
+       "rms": 5.087434313954056
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.2909595146970525,
+       "std": 8.43355608987616,
+       "two_std": 16.86711217975232,
+       "half_width_95": 17.622946744117364,
+       "half_width_68": 7.1763860174159575,
+       "rms": 8.531790245292843
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 4.073885071780905,
+       "std": 18.513375985421163,
+       "two_std": 37.02675197084233,
+       "half_width_95": 32.21786892718556,
+       "half_width_68": 5.287844114824279,
+       "rms": 18.956308447470683
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -3.123288338183714,
+       "std": 11.88577606242953,
+       "two_std": 23.77155212485906,
+       "half_width_95": 22.20580935807973,
+       "half_width_68": 7.121490522095363,
+       "rms": 12.289288126236492
+      }
+     }
+    },
+    "sounding, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.9015427181603871,
+       "std": 4.5202073659999,
+       "two_std": 9.0404147319998,
+       "half_width_95": 9.001006752362972,
+       "half_width_68": 4.058320374582757,
+       "rms": 4.609235718023951
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.3588611074921084,
+       "std": 7.493347691122779,
+       "two_std": 14.986695382245559,
+       "half_width_95": 15.744615789227367,
+       "half_width_68": 6.458039105716497,
+       "rms": 7.615560591940017
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 3.8686455249109875,
+       "std": 14.437445195530037,
+       "two_std": 28.874890391060074,
+       "half_width_95": 32.68287257440553,
+       "half_width_68": 4.616087442199766,
+       "rms": 14.94678032123799
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -3.099925339521482,
+       "std": 11.18056209097824,
+       "two_std": 22.36112418195648,
+       "half_width_95": 20.672626260159667,
+       "half_width_68": 6.233341685142547,
+       "rms": 11.602349149238146
+      }
+     }
+    },
+    "monthly, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.45364019287948626,
+       "std": 1.810162905593452,
+       "two_std": 3.620325811186904,
+       "half_width_95": 3.505339353013153,
+       "half_width_68": 1.5176563211412277,
+       "rms": 1.8661401794565882
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.7475269565723035,
+       "std": 2.621411256453149,
+       "two_std": 5.242822512906298,
+       "half_width_95": 5.256011945223971,
+       "half_width_68": 2.511749389304242,
+       "rms": 2.7259115037472377
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 1.6305319938351983,
+       "std": 5.211735875720877,
+       "two_std": 10.423471751441754,
+       "half_width_95": 9.086348561262968,
+       "half_width_68": 2.2424376798020176,
+       "rms": 5.460844753442112
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.9293569393792487,
+       "std": 5.691415524881604,
+       "two_std": 11.382831049763208,
+       "half_width_95": 10.37131168336986,
+       "half_width_68": 3.131562704799908,
+       "rms": 6.009544814409342
+      }
+     }
+    },
+    "noise-free": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.43190477564484253,
+       "std": 1.3198478617897988,
+       "two_std": 2.6396957235795977,
+       "half_width_95": 2.743947227311372,
+       "half_width_68": 1.2199738774423319,
+       "rms": 1.388718874897265
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.7460113804017653,
+       "std": 2.093109384329354,
+       "two_std": 4.186218768658708,
+       "half_width_95": 4.1736061815689816,
+       "half_width_68": 1.9322435291112878,
+       "rms": 2.2220800783177355
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 1.3991553941945625,
+       "std": 3.6649413715483385,
+       "two_std": 7.329882743096677,
+       "half_width_95": 7.105229814625197,
+       "half_width_68": 1.5348759873186513,
+       "rms": 3.9229365370842233
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.7038672906887573,
+       "std": 3.965058498785932,
+       "two_std": 7.930116997571864,
+       "half_width_95": 6.66639549139075,
+       "half_width_68": 2.527453076635676,
+       "rms": 4.315652053059144
+      }
+     }
+    },
+    "monthly, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.4717141150757206,
+       "std": 1.9191715735815853,
+       "two_std": 3.8383431471631706,
+       "half_width_95": 3.633299261673331,
+       "half_width_68": 1.5737374298101896,
+       "rms": 1.9762929274794485
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.7691415425587146,
+       "std": 2.7206086810328327,
+       "two_std": 5.441217362065665,
+       "half_width_95": 5.432885818723788,
+       "half_width_68": 2.609596130610824,
+       "rms": 2.8272407587258654
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 1.763418208608242,
+       "std": 6.154176939445828,
+       "two_std": 12.308353878891657,
+       "half_width_95": 9.558005251595286,
+       "half_width_68": 2.3115283529823536,
+       "rms": 6.40183860937293
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.9628154445783803,
+       "std": 5.7774473599408145,
+       "two_std": 11.554894719881629,
+       "half_width_95": 10.395092154160594,
+       "half_width_68": 3.2615765565271864,
+       "rms": 6.101765520434435
+      }
+     }
+    },
+    "monthly, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.4511374159799487,
+       "std": 1.8378496148596912,
+       "two_std": 3.6756992297193825,
+       "half_width_95": 3.4980074847201337,
+       "half_width_68": 1.525331424435248,
+       "rms": 1.892410149765896
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.7405466922743219,
+       "std": 2.6559826639461463,
+       "two_std": 5.311965327892293,
+       "half_width_95": 5.391373780872914,
+       "half_width_68": 2.519543647505676,
+       "rms": 2.757290937609034
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 1.6235270897263254,
+       "std": 5.2376828364900865,
+       "two_std": 10.475365672980173,
+       "half_width_95": 9.233637175568507,
+       "half_width_68": 2.231394762712433,
+       "rms": 5.483535511578098
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -1.8955747705585206,
+       "std": 5.649810691655101,
+       "two_std": 11.299621383310201,
+       "half_width_95": 10.33700202242741,
+       "half_width_68": 3.1293205331838596,
+       "rms": 5.959325847972929
+      }
+     }
+    }
+   },
+   "reproduction_of_published_record_max_abs_difference_of_F_net_std_pct_points": 0.0,
+   "sw_over_net": 1.4693765118558846,
+   "sw_over_net_nominal_here": 1.4693765118558846,
+   "totals_of_net_pct": {
+    "deployment": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 12.551014859635838,
+       "two_std_total": 25.102029719271677,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 24.187427985977006,
+       "rms_total": 12.655584309619009
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 5.287474580691118,
+       "two_std_total": 10.574949161382236,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 9.342018370105833,
+       "rms_total": 5.531114503653848
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 5.287546257462295,
+       "two_std_total": 10.57509251492459,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 9.342174216756375,
+       "rms_total": 5.531183023176755
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 12.728511828280519,
+       "two_std_total": 25.457023656561038,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 24.629763049985915,
+       "rms_total": 12.868885618943665
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 5.696000947799444,
+       "two_std_total": 11.392001895598888,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 10.433928433194394,
+       "rms_total": 6.0031350566275075
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 5.696067483859454,
+       "two_std_total": 11.392134967718908,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 10.43406797073199,
+       "rms_total": 6.003198188587393
+      }
+     },
+     "published_record_of_net_climatology_only": 12.551014859635838,
+     "published_record_of_net_with_concurrent_radiometry": 5.287546257462295
+    },
+    "at_1tg": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 12.960267987705485,
+       "two_std_total": 25.92053597541097,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 24.313105138511332,
+       "rms_total": 13.079686161815761
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 6.196608729603533,
+       "two_std_total": 12.393217459207065,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 9.662748890811411,
+       "rms_total": 6.442639484423275
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 6.196669890444989,
+       "two_std_total": 12.393339780889978,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 9.662899564608436,
+       "rms_total": 6.442698309683498
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 12.785677553732688,
+       "two_std_total": 25.571355107465376,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 24.65419960129053,
+       "rms_total": 12.935462688960891
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 5.8226251762138155,
+       "two_std_total": 11.645250352427631,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 10.491481908236091,
+       "rms_total": 6.144559252880095
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 5.822690265335068,
+       "two_std_total": 11.645380530670137,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 10.491620680318078,
+       "rms_total": 6.144620931799063
+      }
+     },
+     "published_record_of_net_climatology_only": 12.960267987705485,
+     "published_record_of_net_with_concurrent_radiometry": 6.196669890444988
+    }
+   },
+   "scene_terms_pct_of_sw": {
+    "albedo_global": 0.4926742641397314,
+    "albedo_local_monthly_interannual": 7.74676031501787,
+    "unmix_residual": 0.018736856872751867
+   },
+   "lw_over_sw_global_range_over_states": {
+    "here": [
+     0.3105115789454399,
+     0.9285462534853063
+    ],
+    "record": [
+     0.3105115789454399,
+     0.9285462534853063
+    ]
+   }
+  },
+  "calcite": {
+   "cases": {
+    "sounding, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.40735751129521125,
+       "std": 4.281557548556537,
+       "two_std": 8.563115097113075,
+       "half_width_95": 8.6151054865055,
+       "half_width_68": 4.021924481177412,
+       "rms": 4.30089237061451
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.4190607785172399,
+       "std": 6.474553781274608,
+       "two_std": 12.949107562549216,
+       "half_width_95": 13.718035158187682,
+       "half_width_68": 5.532924250772561,
+       "rms": 6.4881013095287585
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.5886279262665706,
+       "std": 4.598195081495432,
+       "two_std": 9.196390162990864,
+       "half_width_95": 9.218205087013796,
+       "half_width_68": 4.04370724815494,
+       "rms": 4.635717942570458
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.600464568774365,
+       "std": 6.954899421285459,
+       "two_std": 13.909798842570918,
+       "half_width_95": 14.998398387546906,
+       "half_width_68": 5.424099032077429,
+       "rms": 6.980772425638168
+      }
+     }
+    },
+    "sounding, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.4630032691566693,
+       "std": 7.615109364608082,
+       "two_std": 15.230218729216164,
+       "half_width_95": 15.583330835334989,
+       "half_width_68": 6.927172638032603,
+       "rms": 7.62917182020378
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.42782549441698003,
+       "std": 11.346135203152832,
+       "two_std": 22.692270406305663,
+       "half_width_95": 24.374721014735286,
+       "half_width_68": 9.340288187398343,
+       "rms": 11.354198285299457
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.6988898366398346,
+       "std": 7.760476623329119,
+       "two_std": 15.520953246658237,
+       "half_width_95": 15.966920142858946,
+       "half_width_68": 6.885169204552295,
+       "rms": 7.791883239948874
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.7219481255790104,
+       "std": 11.06003286816703,
+       "two_std": 22.12006573633406,
+       "half_width_95": 23.441513663344022,
+       "half_width_68": 8.959280563536264,
+       "rms": 11.083570550186526
+      }
+     }
+    },
+    "sounding, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.4374330888766443,
+       "std": 4.291552891065506,
+       "two_std": 8.583105782131012,
+       "half_width_95": 8.673308614075248,
+       "half_width_68": 3.9800811120882074,
+       "rms": 4.313788813103495
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.478116179577353,
+       "std": 6.449924038266411,
+       "two_std": 12.899848076532821,
+       "half_width_95": 13.74666941518161,
+       "half_width_68": 5.616978810702433,
+       "rms": 6.467620519215743
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.6124336854987872,
+       "std": 4.626795090884985,
+       "two_std": 9.25359018176997,
+       "half_width_95": 9.293418740095884,
+       "half_width_68": 4.011528080462417,
+       "rms": 4.667152004399582
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.6425287569258575,
+       "std": 6.958008848152941,
+       "two_std": 13.916017696305882,
+       "half_width_95": 14.922839052828088,
+       "half_width_68": 5.446924645475189,
+       "rms": 6.987612634831105
+      }
+     }
+    },
+    "monthly, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.07214881100700792,
+       "std": 1.9493814164166776,
+       "two_std": 3.8987628328333552,
+       "half_width_95": 3.9338344746911584,
+       "half_width_68": 1.6996287575403168,
+       "rms": 1.9507161140464333
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.15399867333861975,
+       "std": 2.649885881710099,
+       "two_std": 5.299771763420198,
+       "half_width_95": 5.292736157481836,
+       "half_width_68": 2.5193618729911877,
+       "rms": 2.6543569423641133
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.1953352358563124,
+       "std": 2.399305622714042,
+       "two_std": 4.798611245428084,
+       "half_width_95": 4.843879523261817,
+       "half_width_68": 2.0348481490902954,
+       "rms": 2.407243927306549
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.2839700876292578,
+       "std": 3.6647796625935714,
+       "two_std": 7.329559325187143,
+       "half_width_95": 7.2475836420481965,
+       "half_width_68": 2.8931747483967554,
+       "rms": 3.6757650885261453
+      }
+     }
+    },
+    "noise-free": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.046899846993700256,
+       "std": 1.7337815031222337,
+       "two_std": 3.4675630062444673,
+       "half_width_95": 3.9314691512161994,
+       "half_width_68": 1.4358863345229622,
+       "rms": 1.7344157218547183
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.03680575369537308,
+       "std": 2.2987421644061015,
+       "two_std": 4.597484328812203,
+       "half_width_95": 5.238200509821674,
+       "half_width_68": 2.2878436817000667,
+       "rms": 2.299036798731924
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.07521046433122239,
+       "std": 1.982634822572159,
+       "two_std": 3.965269645144318,
+       "half_width_95": 4.681772490178998,
+       "half_width_68": 1.6142117418894153,
+       "rms": 1.984060849273695
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.1673762512337091,
+       "std": 3.015664098597009,
+       "two_std": 6.031328197194018,
+       "half_width_95": 5.943432071853125,
+       "half_width_68": 2.440535834035895,
+       "rms": 3.0203054092333046
+      }
+     }
+    },
+    "monthly, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.1038876150886479,
+       "std": 2.139160919082413,
+       "two_std": 4.278321838164826,
+       "half_width_95": 4.178483610603436,
+       "half_width_68": 1.8909898900876352,
+       "rms": 2.141682066577185
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.18670013004955321,
+       "std": 2.8922113913023195,
+       "two_std": 5.784422782604639,
+       "half_width_95": 5.773622440160752,
+       "half_width_68": 2.7067431609575126,
+       "rms": 2.898231127867379
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.23306939386386194,
+       "std": 2.613426095439728,
+       "two_std": 5.226852190879456,
+       "half_width_95": 5.115520658115663,
+       "half_width_68": 2.2413113446195636,
+       "rms": 2.623798257999538
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.3204781030049927,
+       "std": 3.934510698972323,
+       "two_std": 7.869021397944646,
+       "half_width_95": 7.676985087866764,
+       "half_width_68": 3.1207265501278263,
+       "rms": 3.9475410896953766
+      }
+     }
+    },
+    "monthly, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.07529546497702934,
+       "std": 1.9381451232183977,
+       "two_std": 3.8762902464367954,
+       "half_width_95": 3.9506400434152598,
+       "half_width_68": 1.6771450162530637,
+       "rms": 1.9396071575711833
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.16088698854257721,
+       "std": 2.650582965939036,
+       "two_std": 5.301165931878072,
+       "half_width_95": 5.318506659841303,
+       "half_width_68": 2.483801926963655,
+       "rms": 2.6554612937131052
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.19657551320289518,
+       "std": 2.3938941140239787,
+       "two_std": 4.787788228047957,
+       "half_width_95": 4.828709435845736,
+       "half_width_68": 2.0285250350644484,
+       "rms": 2.4019514902573764
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.28892240970311495,
+       "std": 3.6687635132434404,
+       "two_std": 7.337527026486881,
+       "half_width_95": 7.15575082912329,
+       "half_width_68": 2.8697890817800165,
+       "rms": 3.680122535315231
+      }
+     }
+    }
+   },
+   "reproduction_of_published_record_max_abs_difference_of_F_net_std_pct_points": 0.0,
+   "sw_over_net": 1.0650816249913406,
+   "sw_over_net_nominal_here": 1.0650816249913406,
+   "totals_of_net_pct": {
+    "deployment": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 8.607203916237378,
+       "two_std_total": 17.214407832474755,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 16.908642880316453,
+       "rms_total": 8.609448367234862
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 2.4507303643558807,
+       "two_std_total": 4.901460728711761,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 4.93702546969522,
+       "rms_total": 2.458601482787906
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 2.450811614948359,
+       "two_std_total": 4.901623229896718,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 4.937180411720189,
+       "rms_total": 2.4586824732683086
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 9.045056989463346,
+       "two_std_total": 18.09011397892669,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 17.714133881360084,
+       "rms_total": 9.049670275842562
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 3.7060998375278036,
+       "two_std_total": 7.412199675055607,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 7.229284584320382,
+       "rms_total": 3.717344773430663
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 3.706153566558392,
+       "two_std_total": 7.412307133116784,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 7.22939039826641,
+       "rms_total": 3.7173983399337422
+      }
+     },
+     "published_record_of_net_climatology_only": 8.607203916237376,
+     "published_record_of_net_with_concurrent_radiometry": 2.450811614948359
+    },
+    "at_1tg": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 8.670826153421526,
+       "two_std_total": 17.341652306843052,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 16.992772606077526,
+       "rms_total": 8.673958008038475
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 2.6655855352891233,
+       "two_std_total": 5.331171070578247,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 5.217886284330253,
+       "rms_total": 2.67575551728828
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 2.665660237001797,
+       "two_std_total": 5.331320474003594,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 5.218032886601617,
+       "rms_total": 2.675829935083421
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 9.156069280365951,
+       "two_std_total": 18.312138560731903,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 17.93103090392684,
+       "rms_total": 9.16167620478735
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 3.969348149248808,
+       "two_std_total": 7.938696298497616,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 7.745572006761174,
+       "rms_total": 3.982264549782023
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 3.9693983150012566,
+       "two_std_total": 7.938796630002513,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 7.745670767685428,
+       "rms_total": 3.9823145528248385
+      }
+     },
+     "published_record_of_net_climatology_only": 8.670826153421524,
+     "published_record_of_net_with_concurrent_radiometry": 2.665660237001797
+    }
+   },
+   "scene_terms_pct_of_sw": {
+    "albedo_global": 0.4926742641397314,
+    "albedo_local_monthly_interannual": 7.74676031501787,
+    "unmix_residual": 0.018736856872751867
+   },
+   "lw_over_sw_global_range_over_states": {
+    "here": [
+     0.05803666121026056,
+     0.1995798692289469
+    ],
+    "record": [
+     0.058036661210260625,
+     0.19957986922894685
+    ]
+   }
+  },
+  "dolomite": {
+   "cases": {
+    "sounding, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.10671348969598245,
+       "std": 4.4014107879655135,
+       "two_std": 8.802821575931027,
+       "half_width_95": 8.787976665331215,
+       "half_width_68": 4.13258216505568,
+       "rms": 4.402704247766627
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.45267273776086225,
+       "std": 6.33990555833457,
+       "two_std": 12.67981111666914,
+       "half_width_95": 13.287757070794616,
+       "half_width_68": 5.38245348201536,
+       "rms": 6.356045554911756
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.18424653153700365,
+       "std": 6.265170173393091,
+       "two_std": 12.530340346786183,
+       "half_width_95": 11.74508516359775,
+       "half_width_68": 4.837718563938337,
+       "rms": 6.267878754886524
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.3137052943080729,
+       "std": 8.276822745197599,
+       "two_std": 16.553645490395198,
+       "half_width_95": 17.228544409825066,
+       "half_width_68": 6.289679546627655,
+       "rms": 8.28276558687358
+      }
+     }
+    },
+    "sounding, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.15965161810193848,
+       "std": 14.068519501487541,
+       "two_std": 28.137039002975083,
+       "half_width_95": 28.77287204749796,
+       "half_width_68": 12.78174296503215,
+       "rms": 14.069425347287567
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.8458037166154658,
+       "std": 19.485413633297956,
+       "two_std": 38.97082726659591,
+       "half_width_95": 42.04835840689071,
+       "half_width_68": 15.894707977703941,
+       "rms": 19.50376190348299
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.697298599093865,
+       "std": 15.317942021661457,
+       "two_std": 30.635884043322914,
+       "half_width_95": 31.946022900843502,
+       "half_width_68": 13.165639301750204,
+       "rms": 15.333804913174035
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": -0.2234422454684016,
+       "std": 19.265482571480987,
+       "two_std": 38.530965142961975,
+       "half_width_95": 41.97517565620902,
+       "half_width_68": 15.212654026045339,
+       "rms": 19.266778276325745
+      }
+     }
+    },
+    "sounding, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.1275316630875807,
+       "std": 4.524633266011689,
+       "two_std": 9.049266532023378,
+       "half_width_95": 9.014439288722217,
+       "half_width_68": 4.262806653831818,
+       "rms": 4.526430217841592
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.5195317144682642,
+       "std": 6.480687278771462,
+       "two_std": 12.961374557542923,
+       "half_width_95": 13.615075778058195,
+       "half_width_68": 5.561951381866551,
+       "rms": 6.501478355541038
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.18152837792789234,
+       "std": 6.291663982207953,
+       "two_std": 12.583327964415906,
+       "half_width_95": 11.75192937212259,
+       "half_width_68": 4.95526178420447,
+       "rms": 6.294282184411973
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.34239427178332105,
+       "std": 8.313036804930473,
+       "two_std": 16.626073609860946,
+       "half_width_95": 17.095897250645436,
+       "half_width_68": 6.402232710010868,
+       "rms": 8.320085021048683
+      }
+     }
+    },
+    "monthly, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.4003567082412777,
+       "std": 2.0261087703987046,
+       "two_std": 4.052217540797409,
+       "half_width_95": 3.9343116731945216,
+       "half_width_68": 1.9857688775241058,
+       "rms": 2.0652850271379837
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6120837547295906,
+       "std": 2.8159638624503724,
+       "two_std": 5.631927724900745,
+       "half_width_95": 5.627923560011065,
+       "half_width_68": 2.721030137874994,
+       "rms": 2.8817180634875252
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.34555625374141674,
+       "std": 3.658093039144336,
+       "two_std": 7.316186078288672,
+       "half_width_95": 8.364116516305863,
+       "half_width_68": 2.565439666964445,
+       "rms": 3.674378016418023
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6553971390950537,
+       "std": 5.1960100122328745,
+       "two_std": 10.392020024465749,
+       "half_width_95": 12.276857724520571,
+       "half_width_68": 3.3957481779006082,
+       "rms": 5.2371810601847875
+      }
+     }
+    },
+    "noise-free": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.4168506489363969,
+       "std": 1.6791554635875536,
+       "two_std": 3.3583109271751073,
+       "half_width_95": 3.3531094594682456,
+       "half_width_68": 1.6438140272257096,
+       "rms": 1.7301235604472378
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6115722200678536,
+       "std": 2.365095740365515,
+       "two_std": 4.73019148073103,
+       "half_width_95": 4.492854734738369,
+       "half_width_68": 2.1021983497924017,
+       "rms": 2.442887316569028
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.3807977165468456,
+       "std": 2.831796882458016,
+       "two_std": 5.663593764916032,
+       "half_width_95": 6.989484272315078,
+       "half_width_68": 2.1910892835223295,
+       "rms": 2.8572855097848087
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6687469529382519,
+       "std": 4.172025824811091,
+       "two_std": 8.344051649622182,
+       "half_width_95": 10.469134325231877,
+       "half_width_68": 2.5135436128452033,
+       "rms": 4.225283655561467
+      }
+     }
+    },
+    "monthly, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.2846536194053058,
+       "std": 2.9130492463731064,
+       "two_std": 5.826098492746213,
+       "half_width_95": 5.874888061034152,
+       "half_width_68": 2.6216664072466394,
+       "rms": 2.92692391340046
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.510100260430432,
+       "std": 3.8677490140809825,
+       "two_std": 7.735498028161965,
+       "half_width_95": 7.70039058238814,
+       "half_width_68": 3.4004735859476396,
+       "rms": 3.9012414321105027
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.11004431424111735,
+       "std": 4.863962626965321,
+       "two_std": 9.727925253930643,
+       "half_width_95": 10.211386707287158,
+       "half_width_68": 3.5125649698917263,
+       "rms": 4.865207311884273
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.40970073554715075,
+       "std": 6.559198115833924,
+       "two_std": 13.118396231667848,
+       "half_width_95": 14.78022862758111,
+       "half_width_68": 4.36720700310494,
+       "rms": 6.571981026712355
+      }
+     }
+    },
+    "monthly, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.4022608088518556,
+       "std": 2.037788048119236,
+       "two_std": 4.075576096238472,
+       "half_width_95": 3.9502880144983656,
+       "half_width_68": 2.003556746059985,
+       "rms": 2.077111910176184
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6223989053340622,
+       "std": 2.8251130414669565,
+       "two_std": 5.650226082933913,
+       "half_width_95": 5.64302608160666,
+       "half_width_68": 2.752493876920119,
+       "rms": 2.892860884043288
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.3396165030833302,
+       "std": 3.681581346213256,
+       "two_std": 7.363162692426512,
+       "half_width_95": 8.363621341346132,
+       "half_width_68": 2.60717424423623,
+       "rms": 3.697212541625374
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6529243913092566,
+       "std": 5.214717539240894,
+       "two_std": 10.429435078481788,
+       "half_width_95": 12.237410236937958,
+       "half_width_68": 3.42857650418829,
+       "rms": 5.255434261298792
+      }
+     }
+    }
+   },
+   "reproduction_of_published_record_max_abs_difference_of_F_net_std_pct_points": 0.0,
+   "sw_over_net": 1.0942157073381558,
+   "sw_over_net_nominal_here": 1.0942157073381558,
+   "totals_of_net_pct": {
+    "deployment": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 9.25731405492142,
+       "two_std_total": 18.51462810984284,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 18.630562785362123,
+       "rms_total": 9.263541594909162
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 3.72084147811948,
+       "two_std_total": 7.44168295623896,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 8.430101310433301,
+       "rms_total": 3.7363084287115416
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 3.7208979620497504,
+       "two_std_total": 7.441795924099501,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 8.430197084130775,
+       "rms_total": 3.736364678822523
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 9.966799953682568,
+       "two_std_total": 19.933599907365135,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 20.66160490051568,
+       "rms_total": 9.98816357382544
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 5.242508856509024,
+       "two_std_total": 10.485017713018047,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 12.282941645626373,
+       "rms_total": 5.28301139231614
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 5.242548945815116,
+       "two_std_total": 10.485097891630232,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 12.283007377795572,
+       "rms_total": 5.283051174277394
+      }
+     },
+     "published_record_of_net_climatology_only": 9.25731405492142,
+     "published_record_of_net_with_concurrent_radiometry": 3.7208979620497504
+    },
+    "at_1tg": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 9.787847298521552,
+       "two_std_total": 19.575694597043103,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 19.529980190559858,
+       "rms_total": 9.788465890540378
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 4.893746267740527,
+       "two_std_total": 9.787492535481054,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 10.26590788233119,
+       "rms_total": 4.894983379350857
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 4.893789214066741,
+       "two_std_total": 9.787578428133482,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 10.26598652939051,
+       "rms_total": 4.895026314823319
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 10.731584329697993,
+       "two_std_total": 21.463168659395986,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 22.26213974534945,
+       "rms_total": 10.739402074516413
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 6.5813144598376585,
+       "two_std_total": 13.162628919675317,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 14.817948725998379,
+       "rms_total": 6.594054497194889
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 6.58134639401087,
+       "two_std_total": 13.16269278802174,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 14.818003212964786,
+       "rms_total": 6.594086369670006
+      }
+     },
+     "published_record_of_net_climatology_only": 9.787847298521552,
+     "published_record_of_net_with_concurrent_radiometry": 4.893789214066741
+    }
+   },
+   "scene_terms_pct_of_sw": {
+    "albedo_global": 0.4926742641397314,
+    "albedo_local_monthly_interannual": 7.74676031501787,
+    "unmix_residual": 0.018736856872751867
+   },
+   "lw_over_sw_global_range_over_states": {
+    "here": [
+     0.07998501956231238,
+     0.33944376480382865
+    ],
+    "record": [
+     0.07998501956231238,
+     0.33944376480382865
+    ]
+   }
+  },
+  "alumina": {
+   "cases": {
+    "sounding, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.1868698206427256,
+       "std": 4.667550132199712,
+       "two_std": 9.335100264399424,
+       "half_width_95": 9.134957338390485,
+       "half_width_68": 4.154493177495023,
+       "rms": 4.671289390143218
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.3861137976968199,
+       "std": 5.037661073724243,
+       "two_std": 10.075322147448485,
+       "half_width_95": 10.362340333352185,
+       "half_width_68": 4.547593673722513,
+       "rms": 5.052436338885266
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.9428840390405244,
+       "std": 12.607192206704756,
+       "two_std": 25.214384413409512,
+       "half_width_95": 27.64043081233942,
+       "half_width_68": 7.6124327733592185,
+       "rms": 12.642401893939084
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6599192653023076,
+       "std": 8.60908939708855,
+       "two_std": 17.2181787941771,
+       "half_width_95": 18.705705126455683,
+       "half_width_68": 6.567428204306056,
+       "rms": 8.634345006066159
+      }
+     }
+    },
+    "sounding, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.21924305761326737,
+       "std": 5.9726569800965645,
+       "two_std": 11.945313960193129,
+       "half_width_95": 11.910257431397845,
+       "half_width_68": 5.519319411296273,
+       "rms": 5.97667958989001
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.44044477237755536,
+       "std": 6.4427254397558675,
+       "two_std": 12.885450879511735,
+       "half_width_95": 13.341037698225485,
+       "half_width_68": 5.686121184661211,
+       "rms": 6.45776297874056
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 1.040901536933495,
+       "std": 14.617114685838748,
+       "two_std": 29.234229371677497,
+       "half_width_95": 30.704782239634206,
+       "half_width_68": 8.37550185038176,
+       "rms": 14.654129716518595
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6162661238363546,
+       "std": 9.191161768154755,
+       "two_std": 18.38232353630951,
+       "half_width_95": 20.083207371020947,
+       "half_width_68": 7.144063188419925,
+       "rms": 9.211798878817206
+      }
+     }
+    },
+    "sounding, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.22744179589397448,
+       "std": 4.71839587020745,
+       "two_std": 9.4367917404149,
+       "half_width_95": 9.304412956417554,
+       "half_width_68": 4.219804249520427,
+       "rms": 4.723874401220908
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.43009046914191684,
+       "std": 5.093636982665842,
+       "two_std": 10.187273965331684,
+       "half_width_95": 10.519897056405913,
+       "half_width_68": 4.576801457914893,
+       "rms": 5.111762467371493
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": 0.9366819147800769,
+       "std": 12.801000795181716,
+       "two_std": 25.602001590363432,
+       "half_width_95": 28.1470732879367,
+       "half_width_68": 7.67448144942496,
+       "rms": 12.835224749404233
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6821019592935512,
+       "std": 8.744221315553064,
+       "two_std": 17.48844263110613,
+       "half_width_95": 18.990620820532698,
+       "half_width_68": 6.650676052881106,
+       "rms": 8.770784998974987
+      }
+     }
+    },
+    "monthly, no partition error": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.23984946376857727,
+       "std": 2.3149346387059677,
+       "two_std": 4.629869277411935,
+       "half_width_95": 4.560998665093866,
+       "half_width_68": 1.6577883100813247,
+       "rms": 2.3273268242236207
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.32189136785262296,
+       "std": 2.1990391638445277,
+       "two_std": 4.398078327689055,
+       "half_width_95": 4.590493530713045,
+       "half_width_68": 1.8750732317282548,
+       "rms": 2.222473238718539
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.15352471073544519,
+       "std": 6.332138849532779,
+       "two_std": 12.664277699065558,
+       "half_width_95": 15.014650915254606,
+       "half_width_68": 4.107581050757208,
+       "rms": 6.333999703707658
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6225105522858722,
+       "std": 5.3340439712250625,
+       "two_std": 10.668087942450125,
+       "half_width_95": 12.727447516292447,
+       "half_width_68": 3.752289634451631,
+       "rms": 5.37024622104701
+      }
+     }
+    },
+    "noise-free": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.2749563060791132,
+       "std": 1.942119869377057,
+       "two_std": 3.884239738754114,
+       "half_width_95": 3.7972011920641924,
+       "half_width_68": 1.1073213570932605,
+       "rms": 1.9614868231221507
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.32589127985975636,
+       "std": 1.6896669515942622,
+       "two_std": 3.3793339031885243,
+       "half_width_95": 4.384835459874988,
+       "half_width_68": 1.2484388259610246,
+       "rms": 1.7208078142542467
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.23433044544993245,
+       "std": 4.897614183877448,
+       "two_std": 9.795228367754897,
+       "half_width_95": 12.964956887378637,
+       "half_width_68": 3.028193785646849,
+       "rms": 4.903216847313846
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6304950587727933,
+       "std": 4.162812465161085,
+       "two_std": 8.32562493032217,
+       "half_width_95": 11.240580484471872,
+       "half_width_68": 2.390463988315968,
+       "rms": 4.210288783354109
+      }
+     }
+    },
+    "monthly, 1 Tg": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.20332982398887423,
+       "std": 2.498876354579051,
+       "two_std": 4.997752709158102,
+       "half_width_95": 4.548195265420454,
+       "half_width_68": 1.7522355276541768,
+       "rms": 2.5071350288322396
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.31204644884142746,
+       "std": 2.2859287151038874,
+       "two_std": 4.571857430207775,
+       "half_width_95": 4.812336336627331,
+       "half_width_68": 1.9343433892600086,
+       "rms": 2.307128751667547
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.10786486046444427,
+       "std": 6.796651568826071,
+       "two_std": 13.593303137652143,
+       "half_width_95": 15.401812564023759,
+       "half_width_68": 4.2833694865335605,
+       "rms": 6.7975074384769085
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.6275527633746334,
+       "std": 5.480632472027687,
+       "two_std": 10.961264944055374,
+       "half_width_95": 13.0406262302647,
+       "half_width_68": 3.833197200378125,
+       "rms": 5.51644403255063
+      }
+     }
+    },
+    "monthly, deployment": {
+     "sw": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.23209390880505518,
+       "std": 2.345601268010273,
+       "two_std": 4.691202536020546,
+       "half_width_95": 4.659361993115124,
+       "half_width_68": 1.6752389021729548,
+       "rms": 2.3570559796058745
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.3111316487488551,
+       "std": 2.2264806721387664,
+       "two_std": 4.452961344277533,
+       "half_width_95": 4.6324645890531215,
+       "half_width_68": 1.8925193008006518,
+       "rms": 2.2481145625302714
+      }
+     },
+     "net": {
+      "published_definition": {
+       "rule": "F_hat / F - 1 with F of each state, per cent",
+       "bias": -0.10637279794143935,
+       "std": 6.3350690916047325,
+       "two_std": 12.670138183209465,
+       "half_width_95": 15.118025690108443,
+       "half_width_68": 4.136946029768803,
+       "rms": 6.3359620869720725
+      },
+      "local_definition": {
+       "rule": "(F_hat - F) over |F of the injected size distribution|, per cent",
+       "bias": 0.5867901283526058,
+       "std": 5.329855137627332,
+       "two_std": 10.659710275254664,
+       "half_width_95": 12.771816766168609,
+       "half_width_68": 3.742727275510139,
+       "rms": 5.362059160697925
+      }
+     }
+    }
+   },
+   "reproduction_of_published_record_max_abs_difference_of_F_net_std_pct_points": 0.0,
+   "sw_over_net": 1.4429328285976888,
+   "sw_over_net_nominal_here": 1.4429328285976886,
+   "totals_of_net_pct": {
+    "deployment": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 12.868076074502287,
+       "two_std_total": 25.736152149004575,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 26.655203402675575,
+       "rms_total": 12.868515727593454
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 6.3748312395485325,
+       "two_std_total": 12.749662479097065,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 15.182099375342684,
+       "rms_total": 6.37571866575571
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 6.3748885699610165,
+       "two_std_total": 12.749777139922033,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 15.182191852549058,
+       "rms_total": 6.375775988188535
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 12.404097599255863,
+       "two_std_total": 24.808195198511726,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 25.398119441797544,
+       "rms_total": 12.417969234403712
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 5.377055767370349,
+       "two_std_total": 10.754111534740698,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 12.847596825266095,
+       "rms_total": 5.408978774236667
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 5.377123735986226,
+       "two_std_total": 10.754247471972452,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 12.84770610612703,
+       "rms_total": 5.409046341716674
+      }
+     },
+     "published_record_of_net_climatology_only": 12.868076074502287,
+     "published_record_of_net_with_concurrent_radiometry": 6.3748885699610165
+    },
+    "at_1tg": {
+     "published_definition": {
+      "climatology_only": {
+       "std_total": 13.10147907725683,
+       "two_std_total": 26.20295815451366,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 26.817177292335387,
+       "rms_total": 13.101923097008374
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 6.833728520020689,
+       "two_std_total": 13.667457040041379,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 15.464710502732405,
+       "rms_total": 6.834579746660886
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 6.833782000623073,
+       "two_std_total": 13.667564001246147,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 15.46480128996646,
+       "rms_total": 6.834633220602472
+      }
+     },
+     "local_definition": {
+      "climatology_only": {
+       "std_total": 12.469627651105581,
+       "two_std_total": 24.939255302211162,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 25.534351375131823,
+       "rms_total": 12.485408933152172
+      },
+      "climatology_without_local_interannual_term": {
+       "std_total": 5.526545506079054,
+       "two_std_total": 11.053091012158108,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 13.1148531502823,
+       "rms_total": 5.56206146150703
+      },
+      "with_concurrent_radiometry": {
+       "std_total": 5.526611636206973,
+       "two_std_total": 11.053223272413947,
+       "particle_half_width_95_with_scene_terms_at_1p96_sigma": 13.114960204220823,
+       "rms_total": 5.562127169373014
+      }
+     },
+     "published_record_of_net_climatology_only": 13.10147907725683,
+     "published_record_of_net_with_concurrent_radiometry": 6.833782000623073
+    }
+   },
+   "scene_terms_pct_of_sw": {
+    "albedo_global": 0.4926742641397314,
+    "albedo_local_monthly_interannual": 7.74676031501787,
+    "unmix_residual": 0.018736856872751867
+   },
+   "lw_over_sw_global_range_over_states": {
+    "here": [
+     0.280079338661187,
+     0.7901233998628823
+    ],
+    "record": [
+     0.280079338661187,
+     0.7901233998628823
+    ]
+   }
+  }
+ },
+ "local_record_counts": {
+  "rule": "product_uncertainty_local.json, deployment, total one standard deviation over |nominal net| (Table D1)",
+  "silica": {
+   "n_cells_with_product": 46,
+   "within_10pct_climatology": 1,
+   "within_5pct_radiometry": 39,
+   "cells_with_a_warming_state_occupied": [
+    "-60..-50 July",
+    "-50..-40 April",
+    "-50..-40 July",
+    "-40..-30 July",
+    "-30..-20 July",
+    "-20..-10 July",
+    "+30..+40 January",
+    "+40..+50 January",
+    "+50..+60 January"
+   ],
+   "n_cells_with_a_warming_state_occupied": 9,
+   "n_cells_with_a_warming_state_all_48": 11
+  },
+  "calcite": {
+   "n_cells_with_product": 46,
+   "within_10pct_climatology": 39,
+   "within_5pct_radiometry": 44,
+   "cells_with_a_warming_state_occupied": [],
+   "n_cells_with_a_warming_state_occupied": 0,
+   "n_cells_with_a_warming_state_all_48": 0
+  },
+  "dolomite": {
+   "n_cells_with_product": 46,
+   "within_10pct_climatology": 30,
+   "within_5pct_radiometry": 37,
+   "cells_with_a_warming_state_occupied": [],
+   "n_cells_with_a_warming_state_occupied": 0,
+   "n_cells_with_a_warming_state_all_48": 0
+  },
+  "alumina": {
+   "n_cells_with_product": 46,
+   "within_10pct_climatology": 1,
+   "within_5pct_radiometry": 35,
+   "cells_with_a_warming_state_occupied": [
+    "-60..-50 July",
+    "-50..-40 April",
+    "-50..-40 July",
+    "-40..-30 July",
+    "+40..+50 January",
+    "+50..+60 January"
+   ],
+   "n_cells_with_a_warming_state_occupied": 6,
+   "n_cells_with_a_warming_state_all_48": 8
+  }
+ },
+ "global_instantaneous_forcing": {
+  "rule": "lw_full_column.json per_tg: sw + I_top (annual, global, observed scene), W m-2 per Tg",
+  "silica": {
+   "sw_per_tg": -0.19715443079256673,
+   "I_top_per_tg": 0.09813860390099881,
+   "irf_net_per_tg": -0.09901582689156792,
+   "adjusted_net_per_tg": -0.13417556984326118,
+   "irf_over_adjusted": 0.7379571930064054
+  },
+  "calcite": {
+   "sw_per_tg": -0.22908486182155896,
+   "I_top_per_tg": 0.010150627808921984,
+   "irf_net_per_tg": -0.21893423401263698,
+   "adjusted_net_per_tg": -0.21508667171252857,
+   "irf_over_adjusted": 1.0178884273463993
+  },
+  "dolomite": {
+   "sw_per_tg": -0.24209288122849676,
+   "I_top_per_tg": 0.018109219489487786,
+   "irf_net_per_tg": -0.22398366173900897,
+   "adjusted_net_per_tg": -0.2212478578080588,
+   "irf_over_adjusted": 1.0123653352310582
+  },
+  "alumina": {
+   "sw_per_tg": -0.22233713698592428,
+   "I_top_per_tg": 0.09329091921916516,
+   "irf_net_per_tg": -0.12904621776675912,
+   "adjusted_net_per_tg": -0.15408696273270195,
+   "irf_over_adjusted": 0.8374895284983872
+  }
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}

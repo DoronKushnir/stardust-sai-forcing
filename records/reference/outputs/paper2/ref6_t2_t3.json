@@ -1,0 +1,162 @@
+{
+ "note": "paper2_ref6_t2_t3.py -- referee report 6, technical corrections T2 and T3.\n\nT2.  The adjusted longwave factor per unit 448-nm optical depth, global mean, for the injected size distribution and\n     the equilibrium 8 Tg/yr agglomerate mixture, in both branches (paper2_lw_adopted.adopted(): 'glob' the adopted\n     full-column factor, 'local_glob' the local form of the model comparison), with the ratios.\n\nT3.  The instantaneous curve of Fig. 4c.  analyze_srf_lw.py plots results[('silica', 'fresh')]['irf'], which is\n         1.66 int r_abs [U_TOA - pi B(T_lay)] dl\n     with the AIRS spectrum at the top of the atmosphere (not carried to the layer, no masking by the column above).\n     It is stored as srf_lw.json fresh.silica.irf_zonal.  The adopted instantaneous term is\n         I = int tbar r_abs [1.90 U - 2 pi B(T_lay)] dl ,   U the spectrum carried to the layer,\n     stored as lw_full_column.json states.silica.by_lat.I.  Both are tabulated, with the instantaneous term of the\n     local branch (1.66 int tbar r_abs [U - pi B] dl, recomputed here with the forms of paper2_lw_full_column.py).\n     Nothing is changed in the script or the figure.",
+ "T2": {
+  "units": "W m^-2 per unit 448-nm optical depth, global mean",
+  "materials": {
+   "silica": {
+    "full_column_fresh": 8.392247590537483,
+    "full_column_eq8": 9.852656261919291,
+    "full_column_eq8_over_fresh": 1.1740187781195188,
+    "local_fresh": 7.554062812438888,
+    "local_eq8": 8.873576702849528,
+    "local_eq8_over_fresh": 1.1746760548823958
+   },
+   "calcite": {
+    "full_column_fresh": 2.377729846839023,
+    "full_column_eq8": 2.882398631189471,
+    "full_column_eq8_over_fresh": 1.2122481597399972,
+    "local_fresh": 2.0028306188410543,
+    "local_eq8": 2.428220080425722,
+    "local_eq8_over_fresh": 1.2123941273829841
+   },
+   "dolomite": {
+    "full_column_fresh": 3.899445757445079,
+    "full_column_eq8": 4.74040483526032,
+    "full_column_eq8_over_fresh": 1.2156611811331461,
+    "local_fresh": 3.279783304173313,
+    "local_eq8": 3.9872653070282715,
+    "local_eq8_over_fresh": 1.2157099836305445
+   },
+   "alumina": {
+    "full_column_fresh": 20.477262880424185,
+    "full_column_eq8": 23.7258673620148,
+    "full_column_eq8_over_fresh": 1.158644468284685,
+    "local_fresh": 18.329698201322795,
+    "local_eq8": 21.226094987241773,
+    "local_eq8_over_fresh": 1.1580166107541232
+   }
+  },
+  "e_of_the_coagulated_states": "silica eq8 has its own line-by-line e on every column; calcite, dolomite and alumina eq8 take the e of the fresh state of the same material (paper2_lw_full_column.py, E_FROM)",
+  "printed_in_sect_4_3_last_psd_paragraph": {
+   "pairs": {
+    "silica": [
+     7.6,
+     8.9
+    ],
+    "calcite": [
+     2.0,
+     2.4
+    ],
+    "dolomite": [
+     3.3,
+     4.0
+    ],
+    "alumina": [
+     18.3,
+     21.2
+    ]
+   },
+   "rise_pct": [
+    16,
+    22
+   ],
+   "branch_of_the_pairs": "local",
+   "note": "every printed pair rounds from local_fresh / local_eq8; the rise of 16-22 % holds in both branches"
+  },
+  "rise_pct_range": {
+   "full_column": [
+    15.864446828468504,
+    21.566118113314616
+   ],
+   "local": [
+    15.801661075412321,
+    21.57099836305445
+   ]
+  }
+ },
+ "T3": {
+  "units": "W m^-2 per unit 448-nm optical depth, fresh silica",
+  "plotted_curve": "analyze_srf_lw.py line 467: results[('silica','fresh')]['irf'] = D_LW int r_abs (U - B_lay), D_LW = 1.66, U = AIRS all-sky spectrum at the top of the atmosphere, B_lay = pi B(T_lay); no carrying to the layer, no masking",
+  "adopted_term": "lw_full_column.json states.silica.by_lat.I = int tbar r_abs (1.90 U_layer - 2 pi B_lay)",
+  "latitude_of_the_equator_sample_deg": -0.5,
+  "at_equator_sample": {
+   "plotted": 13.902934400609254,
+   "adopted_I": 15.49933642636074,
+   "local_branch_instantaneous": 13.727231071888614,
+   "adopted_over_plotted": 1.114824826166304
+  },
+  "global_mean": {
+   "plotted": 11.779635819098374,
+   "adopted_I": 13.077458844322768,
+   "local_branch_instantaneous": 11.645902152796657,
+   "adopted_over_plotted": 1.1101751399750601,
+   "adopted_full_column_adjusted": 8.392247590537483
+  },
+  "by_latitude": {
+   "-60": {
+    "plotted": 6.828580531249236,
+    "adopted_I": 7.431160713979644,
+    "local_branch_instantaneous": 6.74909564662265,
+    "adopted_full_column_adjusted": 5.833282011419252
+   },
+   "-45": {
+    "plotted": 9.279490918742857,
+    "adopted_I": 10.222425119863926,
+    "local_branch_instantaneous": 9.188293890405156,
+    "adopted_full_column_adjusted": 6.799778674970721
+   },
+   "-30": {
+    "plotted": 13.52606712826488,
+    "adopted_I": 15.068078244564635,
+    "local_branch_instantaneous": 13.381936578583542,
+    "adopted_full_column_adjusted": 8.797171892405604
+   },
+   "-15": {
+    "plotted": 15.246478320588139,
+    "adopted_I": 17.031169324283233,
+    "local_branch_instantaneous": 15.068918003223043,
+    "adopted_full_column_adjusted": 10.742579607569008
+   },
+   "+0": {
+    "plotted": 13.869229334747232,
+    "adopted_I": 15.460904905901003,
+    "local_branch_instantaneous": 13.693659694857587,
+    "adopted_full_column_adjusted": 9.89736711822006
+   },
+   "+15": {
+    "plotted": 15.234438247782803,
+    "adopted_I": 17.01712918871356,
+    "local_branch_instantaneous": 15.056772379954735,
+    "adopted_full_column_adjusted": 10.732092658890648
+   },
+   "+30": {
+    "plotted": 13.91232495050718,
+    "adopted_I": 15.510214296929622,
+    "local_branch_instantaneous": 13.762756801027505,
+    "adopted_full_column_adjusted": 8.910547747820582
+   },
+   "+45": {
+    "plotted": 9.862294694939871,
+    "adopted_I": 10.889905983683656,
+    "local_branch_instantaneous": 9.76669682894802,
+    "adopted_full_column_adjusted": 6.938842115072755
+   },
+   "+60": {
+    "plotted": 7.450985922633649,
+    "adopted_I": 8.138664015740744,
+    "local_branch_instantaneous": 7.382434254261317,
+    "adopted_full_column_adjusted": 6.251575497457335
+   }
+  },
+  "adopted_over_plotted_range": [
+   1.0207009604437705,
+   1.1176004748230546
+  ],
+  "adopted_over_plotted_range_within_60deg": [
+   1.0885510008496315,
+   1.1176004748230546
+  ],
+  "check_recomputed_adopted_I_max_rel": 0.0,
+  "corrected_panel": "plot lw_full_column.json states.silica.by_lat.I (the I of L = I - e H) as the dotted curve, or keep the curve and label it as the instantaneous factor of the local convention with the spectrum at the top of the atmosphere"
+ }
+}

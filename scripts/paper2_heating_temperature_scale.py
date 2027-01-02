@@ -37,11 +37,22 @@ for m in ("silica", "alumina"):
     # months of averaging for the mean of the residual to fall to a third of the signal (3 sigma), AR(1) residual
     infl = (1 + r1) / (1 - r1)
     ent["months_for_3sigma"] = {f"{b:g} Tg": [float(infl * (3 * sigma / (b * x)) ** 2) for x in (hi, lo)] for b in BURDENS}
+    # referee report 6, comment 6: the exact variance of the mean of N months of a stationary AR(1) series,
+    # var = sigma^2 / N * [1 + 2 sum_{k=1}^{N-1} (1 - k/N) r^k]; the smallest N with 3 sqrt(var) <= signal
+    def _n_exact(signal):
+        for n in range(1, 100000):
+            k = np.arange(1, n)
+            var = sigma ** 2 / n * (1 + 2 * np.sum((1 - k / n) * r1 ** k))
+            if 3 * np.sqrt(var) <= signal:
+                return n
+        return None
+    ent["months_for_3sigma_exact_finite_mean"] = {f"{b:g} Tg": [_n_exact(b * x) for x in (hi, lo)] for b in BURDENS}
     res["materials"][m] = ent
     print(f"{m}: rate {rates['glob']*1e3:.1f} (global) to {rates['max_le60']*1e3:.1f} (max) mK/day per Tg; "
           f"T' {lo:.3f}-{hi:.3f} K per Tg; 10 Tg {10*lo:.2f}-{10*hi:.2f} K; 28 Tg {28*lo:.2f}-{28*hi:.2f} K; "
           f"burden for 0.1 K {RO_CLASS_K/hi:.1f}-{RO_CLASS_K/lo:.1f} Tg")
     for b, v in ent["months_for_3sigma"].items():
-        print(f"   months of averaging for 3 sigma at {b}: {v[0]:.1f} to {v[1]:.1f}")
+        e = ent["months_for_3sigma_exact_finite_mean"][b]
+        print(f"   months of averaging for 3 sigma at {b}: {v[0]:.1f} to {v[1]:.1f} (long-record formula), {e[0]} to {e[1]} (exact finite mean)")
 print(f"tau_eff 30 hPa: best {tau_best}, with fits and methods {tau_rng}; residual sigma {sigma:.2f} K, lag-1 {r1:.2f}")
 json.dump(res, open(OUT / "heating_temperature_scale.json", "w"), indent=1)

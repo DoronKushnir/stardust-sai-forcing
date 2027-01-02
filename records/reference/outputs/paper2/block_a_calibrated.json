@@ -12,7 +12,7 @@
   "dolomite": 0.5455969705694724,
   "alumina": 0.13901590757576998
  },
- "mmin_3sigma_source": "stardust-sai-monitor/outputs/restored_results_adopted.json materials.base (Paper 1 adopted model)",
+ "mmin_3sigma_source": "outputs/paper1/restored_results_adopted_part1.json materials.base (Part 1 adopted model; sha256 2e88c31df077)",
  "deployment_burden_tg": {
   "silica": 27.575809846175428,
   "calcite": 17.202367634128393,

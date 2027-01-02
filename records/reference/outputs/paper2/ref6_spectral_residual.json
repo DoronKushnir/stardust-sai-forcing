@@ -1,0 +1,570 @@
+{
+ "note": "paper2_ref6_spectral_residual.py -- referee report 6, comment 4 (last paragraph): broadband agreement of the AIRS\nscene with CERES does not bound the absorption-weighted spectral error of the adjusted longwave factor.\n\nThe adopted factor L(phi) = I(phi) - e(phi) H(phi) of paper2_lw_full_column.py is linear in the band fluxes F_b of the\nAIRS product (199 bands of 10 cm^-1):  L(phi) = sum_b g_b(phi) F_b(phi) + c(phi),  g_b = gI_b - e(phi) gH_b.\nThe responses are computed once with the forms of that script (copied: secant 1.90, carried to the layer through the\nslab above 20 km, layer Planck function where the slab is opaque); the annual global mean is reproduced as a check.\n\n1. The referee's counterexample: the flux of 750-850 cm^-1 raised by a and compensated in 400-700 cm^-1 at every\n   latitude so that the broadband flux of each latitude is unchanged; a = 2 % (the compensation is then below 2 %).\n   Direct evaluation (not the linear response), all four materials; also the opposite transfer and the pair of\n   coarse bands that moves each material most.\n2. What the AIRS record allows:\n   (a) sensitivity to an ASSUMED relative band error of amplitude a (1, 2, 5 %), random, spectrally correlated over\n       10, 100 or 300 cm^-1, the same at every latitude, projected to zero change of the global broadband flux:\n       standard deviation of the global annual L;\n   (b) the bound for |error| <= a in every band at zero global broadband change;\n   (c) the AIRS-minus-CERES broadband difference (0.4 %) placed uniformly, or wholly in one coarse band;\n   (d) from the 20 yearly zonal means of the record (cache of paper2_heating_scene_uncertainty.py): the interannual\n       standard deviation of the global annual L, with the broadband flux of each year regressed out, and half the\n       difference of the two orbital passes.\n   None of these is a measurement of the per-band accuracy of the AIRS spectral flux product: (a)-(c) are responses\n   to assumed errors, (d) is variability and sampling of the record itself.  The repository holds no independent\n   spectral flux reference against which a weighted residual of the product could be measured.",
+ "band_centres_cm": [
+  15.0,
+  1995.0
+ ],
+ "band_selection": "a band belongs to [lo, hi) when its centre does (750-850: centres 755..845; 400-700: centres 405..695)",
+ "materials": {
+  "silica": {
+   "L_global": 8.392247590537483,
+   "L_global_record": 8.392247590537483,
+   "check_reproduces_record_rel": 0.0,
+   "I_global": 13.077458844322768,
+   "H_global": 9.258079649563657,
+   "counterexample_750-850_up_400-700_down_2pct": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.004522689022437922,
+    "compensation_fraction_max": 0.00818436333804464,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": -0.0003672648329646755,
+    "I_global_change_rel": -0.0006193542598541546,
+    "H_global_change_rel": -0.0009939328006328685,
+    "L_change_rel_equator": -0.00044006923906814155,
+    "L_change_rel_60N": -0.0001494849604184445,
+    "linear_response_check_rel": -0.00036726483296447513
+   },
+   "counterexample_reversed": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": -0.02,
+    "compensation_fraction_min": -0.00818436333804464,
+    "compensation_fraction_max": -0.004522689022437922,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.0003672648329642314,
+    "I_global_change_rel": 0.0006193542598544877,
+    "H_global_change_rel": 0.0009939328006327575,
+    "L_change_rel_equator": 0.00044006923906825257,
+    "L_change_rel_60N": 0.00014948496041866655,
+    "linear_response_check_rel": 0.00036726483296447367
+   },
+   "largest_coarse_pair_within_2pct": {
+    "raised_band_cm": [
+     1100,
+     1250
+    ],
+    "lowered_band_cm": [
+     10,
+     400
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.0028096084065534605,
+    "compensation_fraction_max": 0.010032280002844814,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.010478117929840991,
+    "I_global_change_rel": 0.015105348326875268,
+    "H_global_change_rel": 0.021903297011327316,
+    "L_change_rel_equator": 0.012366297146663152,
+    "L_change_rel_60N": 0.005692967139673932,
+    "linear_response_check_rel": 0.010478117929841161,
+    "raised": "window, 1100-1250",
+    "lowered": "far infrared, < 400"
+   },
+   "assumed_band_errors_fixed_global_broadband": {
+    "a0.01_L10": {
+     "std_rel": 0.0017174764211085902,
+     "p95_abs_rel": 0.003384448207585147
+    },
+    "a0.01_L100": {
+     "std_rel": 0.0041579732472984045,
+     "p95_abs_rel": 0.008095581349170896
+    },
+    "a0.01_L300": {
+     "std_rel": 0.003922970566684238,
+     "p95_abs_rel": 0.007690760671900781
+    },
+    "bound_a0.01": {
+     "rel": 0.008913478347398448
+    },
+    "a0.02_L10": {
+     "std_rel": 0.0034435945996189004,
+     "p95_abs_rel": 0.0067326475726073335
+    },
+    "a0.02_L100": {
+     "std_rel": 0.008354293904349861,
+     "p95_abs_rel": 0.0164889018077014
+    },
+    "a0.02_L300": {
+     "std_rel": 0.007810259487818424,
+     "p95_abs_rel": 0.015392325336280039
+    },
+    "bound_a0.02": {
+     "rel": 0.017826956694796895
+    },
+    "a0.05_L10": {
+     "std_rel": 0.008763891532629955,
+     "p95_abs_rel": 0.017461397369115773
+    },
+    "a0.05_L100": {
+     "std_rel": 0.02064004191383616,
+     "p95_abs_rel": 0.04094838916556604
+    },
+    "a0.05_L300": {
+     "std_rel": 0.019959598280682805,
+     "p95_abs_rel": 0.03959046825964457
+    },
+    "bound_a0.05": {
+     "rel": 0.04456739173699224
+    }
+   },
+   "broadband_offset_0p4pct": {
+    "uniform_rel": 0.0034318039951722044,
+    "all_in_one_coarse_band_rel": {
+     "far infrared, < 400": 0.00018345681515717426,
+     "400-700": 0.0027088715771411372,
+     "700-750": 0.00024311526736525197,
+     "750-850": 0.0021428891958044454,
+     "window, 850-980": 0.001397401188661799,
+     "ozone band, 980-1100": -0.0005936226384286799,
+     "window, 1100-1250": 0.02688404527247018,
+     "> 1250": 0.0007012321839297846
+    }
+   },
+   "record_2003_2022": {
+    "n_years": 20,
+    "mean_of_years_over_climatology": 0.9999999299959252,
+    "interannual_std_rel": 0.0017730551775336407,
+    "broadband_interannual_std_rel": 0.0011277330743683612,
+    "interannual_std_rel_after_uniform_broadband_scaling": 0.0010224678835198796,
+    "linear_trend_rel_per_decade": 0.0017971420043865287,
+    "pass_difference_rel": 0.059029369913016674,
+    "half_pass_difference_abs_rel": 0.029514684956508337,
+    "broadband_pass_difference_rel": 0.032292960376800954
+   }
+  },
+  "calcite": {
+   "L_global": 2.3777298468390224,
+   "L_global_record": 2.377729846839023,
+   "check_reproduces_record_rel": -2.220446049250313e-16,
+   "I_global": 1.7241836635621897,
+   "H_global": -1.1679469011082053,
+   "counterexample_750-850_up_400-700_down_2pct": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.004522689022437922,
+    "compensation_fraction_max": 0.00818436333804464,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": -0.00017433249775444803,
+    "I_global_change_rel": -0.0005730483854707868,
+    "H_global_change_rel": 0.0009698382452059118,
+    "L_change_rel_equator": -0.00022977105221455574,
+    "L_change_rel_60N": -0.00010063313098929161,
+    "linear_response_check_rel": -0.0001743324977546004
+   },
+   "counterexample_reversed": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": -0.02,
+    "compensation_fraction_min": -0.00818436333804464,
+    "compensation_fraction_max": -0.004522689022437922,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.00017433249775455906,
+    "I_global_change_rel": 0.0005730483854706758,
+    "H_global_change_rel": -0.0009698382452058008,
+    "L_change_rel_equator": 0.00022977105221411165,
+    "L_change_rel_60N": 0.00010063313098962468,
+    "linear_response_check_rel": 0.00017433249775460004
+   },
+   "largest_coarse_pair_within_2pct": {
+    "raised_band_cm": [
+     10,
+     400
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.011770053803228146,
+    "compensation_fraction_max": 0.015409511067287713,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.011668813471539918,
+    "I_global_change_rel": 0.03662549825639383,
+    "H_global_change_rel": -0.05905623795962733,
+    "L_change_rel_equator": 0.014475169279750233,
+    "L_change_rel_60N": 0.008583855156415243,
+    "linear_response_check_rel": 0.011668813471540281,
+    "raised": "far infrared, < 400",
+    "lowered": "400-700"
+   },
+   "assumed_band_errors_fixed_global_broadband": {
+    "a0.01_L10": {
+     "std_rel": 0.0027852113766420046,
+     "p95_abs_rel": 0.00540810831615062
+    },
+    "a0.01_L100": {
+     "std_rel": 0.00489093029582863,
+     "p95_abs_rel": 0.009599799630567982
+    },
+    "a0.01_L300": {
+     "std_rel": 0.004365866090113759,
+     "p95_abs_rel": 0.008578870583943774
+    },
+    "bound_a0.01": {
+     "rel": 0.008578801784105338
+    },
+    "a0.02_L10": {
+     "std_rel": 0.005526724079450642,
+     "p95_abs_rel": 0.010685105459620692
+    },
+    "a0.02_L100": {
+     "std_rel": 0.009948125970994766,
+     "p95_abs_rel": 0.019409628609827402
+    },
+    "a0.02_L300": {
+     "std_rel": 0.00893135013066917,
+     "p95_abs_rel": 0.017595286198475234
+    },
+    "bound_a0.02": {
+     "rel": 0.017157603568210677
+    },
+    "a0.05_L10": {
+     "std_rel": 0.013576816803977841,
+     "p95_abs_rel": 0.02679879871045358
+    },
+    "a0.05_L100": {
+     "std_rel": 0.02393896510082369,
+     "p95_abs_rel": 0.047131792738493106
+    },
+    "a0.05_L300": {
+     "std_rel": 0.022174583656427667,
+     "p95_abs_rel": 0.04327097097666124
+    },
+    "bound_a0.05": {
+     "rel": 0.0428940089205267
+    }
+   },
+   "broadband_offset_0p4pct": {
+    "uniform_rel": 0.0035249940595345813,
+    "all_in_one_coarse_band_rel": {
+     "far infrared, < 400": 0.01249425642579434,
+     "400-700": 0.0004374766940462163,
+     "700-750": 0.00017036432277531065,
+     "750-850": 0.0001407330390213602,
+     "window, 850-980": 0.001872339878969139,
+     "ozone band, 980-1100": -2.8951169501484907e-06,
+     "window, 1100-1250": 0.0001935654186353043,
+     "> 1250": 0.012613741285197525
+    }
+   },
+   "record_2003_2022": {
+    "n_years": 20,
+    "mean_of_years_over_climatology": 0.9999997948071487,
+    "interannual_std_rel": 0.0010483186117984347,
+    "broadband_interannual_std_rel": 0.0011277330743683612,
+    "interannual_std_rel_after_uniform_broadband_scaling": 0.0006156612715161703,
+    "linear_trend_rel_per_decade": 0.0010363568564442322,
+    "pass_difference_rel": 0.008451808495149257,
+    "half_pass_difference_abs_rel": 0.004225904247574628,
+    "broadband_pass_difference_rel": 0.032292960376800954
+   }
+  },
+  "dolomite": {
+   "L_global": 3.899445757445079,
+   "L_global_record": 3.899445757445079,
+   "check_reproduces_record_rel": 0.0,
+   "I_global": 3.3876632174799073,
+   "H_global": -0.7492328711443769,
+   "counterexample_750-850_up_400-700_down_2pct": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.004522689022437922,
+    "compensation_fraction_max": 0.00818436333804464,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": -0.0032729471972070545,
+    "I_global_change_rel": -0.0073528720910790435,
+    "H_global_change_rel": 0.03536249159429938,
+    "L_change_rel_equator": -0.0044248181057851,
+    "L_change_rel_60N": -0.0017574513076590303,
+    "linear_response_check_rel": -0.0032729471972069934
+   },
+   "counterexample_reversed": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": -0.02,
+    "compensation_fraction_min": -0.00818436333804464,
+    "compensation_fraction_max": -0.004522689022437922,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.0032729471972068325,
+    "I_global_change_rel": 0.0073528720910791545,
+    "H_global_change_rel": -0.035362491594299494,
+    "L_change_rel_equator": 0.004424818105785322,
+    "L_change_rel_60N": 0.0017574513076588083,
+    "linear_response_check_rel": 0.0032729471972069886
+   },
+   "largest_coarse_pair_within_2pct": {
+    "raised_band_cm": [
+     1250,
+     2000
+    ],
+    "lowered_band_cm": [
+     980,
+     1100
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.013209124243342365,
+    "compensation_fraction_max": 0.016989593327663345,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.0023329279866897146,
+    "I_global_change_rel": 0.005371441776115038,
+    "H_global_change_rel": -0.02626755419051441,
+    "L_change_rel_equator": 0.0030474978048418144,
+    "L_change_rel_60N": 0.0012617531435592522,
+    "linear_response_check_rel": 0.0023329279866897536,
+    "raised": "> 1250",
+    "lowered": "ozone band, 980-1100"
+   },
+   "assumed_band_errors_fixed_global_broadband": {
+    "a0.01_L10": {
+     "std_rel": 0.0025759024200843524,
+     "p95_abs_rel": 0.005023871367329721
+    },
+    "a0.01_L100": {
+     "std_rel": 0.004847980086296795,
+     "p95_abs_rel": 0.009535758786377548
+    },
+    "a0.01_L300": {
+     "std_rel": 0.004073765261082249,
+     "p95_abs_rel": 0.008097159651694046
+    },
+    "bound_a0.01": {
+     "rel": 0.008976682425397188
+    },
+    "a0.02_L10": {
+     "std_rel": 0.00522098102669398,
+     "p95_abs_rel": 0.010128939615094345
+    },
+    "a0.02_L100": {
+     "std_rel": 0.009700822809006172,
+     "p95_abs_rel": 0.019532931622689625
+    },
+    "a0.02_L300": {
+     "std_rel": 0.008534726825748736,
+     "p95_abs_rel": 0.01690921800329995
+    },
+    "bound_a0.02": {
+     "rel": 0.017953364850794375
+    },
+    "a0.05_L10": {
+     "std_rel": 0.012724289446075497,
+     "p95_abs_rel": 0.024853290462029144
+    },
+    "a0.05_L100": {
+     "std_rel": 0.02402004046917234,
+     "p95_abs_rel": 0.04732338497132016
+    },
+    "a0.05_L300": {
+     "std_rel": 0.021326978776695812,
+     "p95_abs_rel": 0.041604953926109606
+    },
+    "bound_a0.05": {
+     "rel": 0.04488341212698594
+    }
+   },
+   "broadband_offset_0p4pct": {
+    "uniform_rel": 0.003994316099620374,
+    "all_in_one_coarse_band_rel": {
+     "far infrared, < 400": 0.005665467856397952,
+     "400-700": 0.0060299239521982625,
+     "700-750": 0.0012874897273258135,
+     "750-850": 0.00045964221648331225,
+     "window, 850-980": 0.0026712808795922465,
+     "ozone band, 980-1100": 0.00010664651885403948,
+     "window, 1100-1250": 0.0008502783091782252,
+     "> 1250": 0.008648647308538803
+    }
+   },
+   "record_2003_2022": {
+    "n_years": 20,
+    "mean_of_years_over_climatology": 0.9999998177475123,
+    "interannual_std_rel": 0.0011306578382768698,
+    "broadband_interannual_std_rel": 0.0011277330743683612,
+    "interannual_std_rel_after_uniform_broadband_scaling": 0.00045861331032265047,
+    "linear_trend_rel_per_decade": 0.0007904402290639944,
+    "pass_difference_rel": 0.015062422526111159,
+    "half_pass_difference_abs_rel": 0.007531211263055579,
+    "broadband_pass_difference_rel": 0.032292960376800954
+   }
+  },
+  "alumina": {
+   "L_global": 20.477262880424185,
+   "L_global_record": 20.477262880424185,
+   "check_reproduces_record_rel": 0.0,
+   "I_global": 27.99029743308045,
+   "H_global": 14.472998881845488,
+   "counterexample_750-850_up_400-700_down_2pct": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.004522689022437922,
+    "compensation_fraction_max": 0.00818436333804464,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.012260762664260572,
+    "I_global_change_rel": 0.023424028838584743,
+    "H_global_change_rel": 0.04556674909270275,
+    "L_change_rel_equator": 0.016512896997961324,
+    "L_change_rel_60N": 0.0009319390332658273,
+    "linear_response_check_rel": 0.012260762664261038
+   },
+   "counterexample_reversed": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     400,
+     700
+    ],
+    "raise_fraction": -0.02,
+    "compensation_fraction_min": -0.00818436333804464,
+    "compensation_fraction_max": -0.004522689022437922,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": -0.012260762664261127,
+    "I_global_change_rel": -0.023424028838584632,
+    "H_global_change_rel": -0.04556674909270275,
+    "L_change_rel_equator": -0.016512896997961435,
+    "L_change_rel_60N": -0.0009319390332658273,
+    "linear_response_check_rel": -0.012260762664261035
+   },
+   "largest_coarse_pair_within_2pct": {
+    "raised_band_cm": [
+     750,
+     850
+    ],
+    "lowered_band_cm": [
+     10,
+     400
+    ],
+    "raise_fraction": 0.02,
+    "compensation_fraction_min": 0.005869996786645584,
+    "compensation_fraction_max": 0.0139057214464553,
+    "broadband_change_max_abs_W_m2": 4.547473508864641e-13,
+    "L_global_change_rel": 0.012561328971435026,
+    "I_global_change_rel": 0.024222070445090615,
+    "H_global_change_rel": 0.04738909752696574,
+    "L_change_rel_equator": 0.01699675764124553,
+    "L_change_rel_60N": 0.0007626648512661927,
+    "linear_response_check_rel": 0.012561328971435111,
+    "raised": "750-850",
+    "lowered": "far infrared, < 400"
+   },
+   "assumed_band_errors_fixed_global_broadband": {
+    "a0.01_L10": {
+     "std_rel": 0.002311570610900634,
+     "p95_abs_rel": 0.004522395697951396
+    },
+    "a0.01_L100": {
+     "std_rel": 0.004999575904815285,
+     "p95_abs_rel": 0.009725617380602158
+    },
+    "a0.01_L300": {
+     "std_rel": 0.004159323946480574,
+     "p95_abs_rel": 0.008127892256820368
+    },
+    "bound_a0.01": {
+     "rel": 0.007544469643331444
+    },
+    "a0.02_L10": {
+     "std_rel": 0.004595068721174636,
+     "p95_abs_rel": 0.00907432887140374
+    },
+    "a0.02_L100": {
+     "std_rel": 0.009701137593239017,
+     "p95_abs_rel": 0.01891426143863493
+    },
+    "a0.02_L300": {
+     "std_rel": 0.008131746950110359,
+     "p95_abs_rel": 0.015804170627326943
+    },
+    "bound_a0.02": {
+     "rel": 0.015088939286662889
+    },
+    "a0.05_L10": {
+     "std_rel": 0.011632084487622705,
+     "p95_abs_rel": 0.02264479147929466
+    },
+    "a0.05_L100": {
+     "std_rel": 0.024261878751759346,
+     "p95_abs_rel": 0.048020019540773
+    },
+    "a0.05_L300": {
+     "std_rel": 0.020765146237810617,
+     "p95_abs_rel": 0.040847816452896896
+    },
+    "bound_a0.05": {
+     "rel": 0.037722348216657216
+    }
+   },
+   "broadband_offset_0p4pct": {
+    "uniform_rel": 0.0029170721094055364,
+    "all_in_one_coarse_band_rel": {
+     "far infrared, < 400": 1.7047323463271546e-05,
+     "400-700": 0.0004997050229638938,
+     "700-750": 0.002676037265603303,
+     "750-850": 0.02190426211615188,
+     "window, 850-980": 0.0009270110939822914,
+     "ozone band, 980-1100": -0.0003175717385941458,
+     "window, 1100-1250": 0.00037995945184288074,
+     "> 1250": 0.00018660318625943328
+    }
+   },
+   "record_2003_2022": {
+    "n_years": 20,
+    "mean_of_years_over_climatology": 1.000000018048445,
+    "interannual_std_rel": 0.0009893785686568696,
+    "broadband_interannual_std_rel": 0.0011277330743683612,
+    "interannual_std_rel_after_uniform_broadband_scaling": 0.00043176509111915657,
+    "linear_trend_rel_per_decade": 0.00039915823994911997,
+    "pass_difference_rel": 0.036458310505281775,
+    "half_pass_difference_abs_rel": 0.018229155252640888,
+    "broadband_pass_difference_rel": 0.032292960376800954
+   }
+  }
+ }
+}

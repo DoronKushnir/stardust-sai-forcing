@@ -11859,21 +11859,21 @@
  "secant_and_net": {
   "silica": {
    "sw_per_tau": -26.271812030937525,
-   "lw_per_tau_code_166": 7.554575998542293,
-   "net_per_tau_code_166": -18.71723603239523,
-   "net_per_tg_code_166": -0.14046180033685768,
+   "lw_per_tau_code_166": 7.554062812438888,
+   "net_per_tau_code_166": -18.71774921849864,
+   "net_per_tg_code_166": -0.1404656514954298,
    "D_1.83": {
-    "lw_per_tau": 8.328237395983372,
-    "net_per_tau": -17.943574634954153,
-    "net_per_tg": -0.13465592854320071,
-    "change_of_net_magnitude_pct": 4.133416900348155,
+    "lw_per_tau": 8.327671654676607,
+    "net_per_tau": -17.94414037626092,
+    "net_per_tg": -0.1346601740975302,
+    "change_of_net_magnitude_pct": 4.133022796742923,
     "change_of_lw_pct": 10.240963855421704
    },
    "D_1.9": {
-    "lw_per_tau": 8.646803853753227,
-    "net_per_tau": -17.6250081771843,
-    "net_per_tg": -0.13226527545169492,
-    "change_of_net_magnitude_pct": 5.8354120946091514,
+    "lw_per_tau": 8.646216472068607,
+    "net_per_tau": -17.625595558868916,
+    "net_per_tg": -0.13226968340427744,
+    "change_of_net_magnitude_pct": 5.834855713048824,
     "change_of_lw_pct": 14.457831325301207
    },
    "columns_local_phys190_over_code166": {
@@ -11888,13 +11888,13 @@
     "code_over_full_median": 1.00223036210791,
     "code_over_full_min": 0.8275500950591896,
     "code_over_full_max": 1.0312453474131018,
-    "lw_per_tau": 7.537764055215175,
-    "net_per_tau": -18.73404797572235,
-    "net_per_tg": -0.140587964040879,
-    "change_of_net_magnitude_pct": -0.08982065139329717,
+    "lw_per_tau": 7.537252011155438,
+    "net_per_tau": -18.734560019782087,
+    "net_per_tg": -0.14059180662908796,
+    "change_of_net_magnitude_pct": -0.08981208737873136,
     "range_of_change_of_net_magnitude_pct": [
-     -1.2229022194799617,
-     8.410794923690561
+     -1.2227856209888903,
+     8.40999299040335
     ]
    },
    "zone_weighted_local_over_full": {
@@ -11903,10 +11903,10 @@
     "phys_190": 1.025947018752486
    },
    "zone_weighted_full_column": {
-    "lw_per_tau": 8.426811192145934,
-    "net_per_tau": -17.84500083879159,
-    "net_per_tg": -0.1339161904295675,
-    "change_of_net_magnitude_pct": 4.6600640826134905,
+    "lw_per_tau": 8.426238754672188,
+    "net_per_tau": -17.845573276265338,
+    "net_per_tg": -0.1339204862346748,
+    "change_of_net_magnitude_pct": 4.659619765454136,
     "weights": {
      "tropical": 0.5,
      "midlatitude summer": 0.183,
@@ -11918,21 +11918,21 @@
   },
   "calcite": {
    "sw_per_tau": -38.9123100321892,
-   "lw_per_tau_code_166": 2.002603288873495,
-   "net_per_tau_code_166": -36.9097067433157,
-   "net_per_tg_code_166": -0.21729511977500657,
+   "lw_per_tau_code_166": 2.0028306188410543,
+   "net_per_tau_code_166": -36.909479413348144,
+   "net_per_tg_code_166": -0.21729378143620934,
    "D_1.83": {
-    "lw_per_tau": 2.207689167854516,
-    "net_per_tau": -36.70462086433468,
-    "net_per_tg": -0.21608773655337166,
-    "change_of_net_magnitude_pct": 0.5556421252741641,
+    "lw_per_tau": 2.2079397786018853,
+    "net_per_tau": -36.704370253587314,
+    "net_per_tg": -0.21608626115578194,
+    "change_of_net_magnitude_pct": 0.5557086228819965,
     "change_of_lw_pct": 10.240963855421704
    },
    "D_1.9": {
-    "lw_per_tau": 2.2921362944937593,
-    "net_per_tau": -36.62017373769544,
-    "net_per_tg": -0.2155905787562279,
-    "change_of_net_magnitude_pct": 0.7844359415635247,
+    "lw_per_tau": 2.2923964914445802,
+    "net_per_tau": -36.61991354074462,
+    "net_per_tg": -0.2155890469226648,
+    "change_of_net_magnitude_pct": 0.7845298205392889,
     "change_of_lw_pct": 14.457831325301207
    },
    "columns_local_phys190_over_code166": {
@@ -11947,13 +11947,13 @@
     "code_over_full_median": 0.8155632403384131,
     "code_over_full_min": 0.7823396525754914,
     "code_over_full_max": 0.8599653771130793,
-    "lw_per_tau": 2.4554849824307023,
-    "net_per_tau": -36.45682504975849,
-    "net_per_tg": -0.21462891105842705,
-    "change_of_net_magnitude_pct": 1.2269988941031713,
+    "lw_per_tau": 2.455763722271239,
+    "net_per_tau": -36.45654630991796,
+    "net_per_tg": -0.21462727005901583,
+    "change_of_net_magnitude_pct": 1.2271457377054835,
     "range_of_change_of_net_magnitude_pct": [
-     0.8835045492217236,
-     1.509518033280581
+     0.8836102844357403,
+     1.5096986879387284
     ]
    },
    "zone_weighted_local_over_full": {
@@ -11962,10 +11962,10 @@
     "phys_190": 0.9597137726703768
    },
    "zone_weighted_full_column": {
-    "lw_per_tau": 2.3879995076650875,
-    "net_per_tau": -36.52431052452411,
-    "net_per_tg": -0.215026212083446,
-    "change_of_net_magnitude_pct": 1.0441595254922669,
+    "lw_per_tau": 2.38827058674182,
+    "net_per_tau": -36.52403944544738,
+    "net_per_tg": -0.2150246161845445,
+    "change_of_net_magnitude_pct": 1.044284487419167,
     "weights": {
      "tropical": 0.5,
      "midlatitude summer": 0.183,
@@ -11976,22 +11976,22 @@
    }
   },
   "dolomite": {
-   "sw_per_tau": -45.28793465823233,
-   "lw_per_tau_code_166": 3.279662643198254,
-   "net_per_tau_code_166": -42.00827201503408,
-   "net_per_tg_code_166": -0.22456099365753188,
+   "sw_per_tau": -45.28793465823234,
+   "lw_per_tau_code_166": 3.279783304173313,
+   "net_per_tau_code_166": -42.008151354059024,
+   "net_per_tg_code_166": -0.2245603486477004,
    "D_1.83": {
-    "lw_per_tau": 3.615531709067955,
-    "net_per_tau": -41.67240294916438,
-    "net_per_tg": -0.2227655593882162,
-    "change_of_net_magnitude_pct": 0.7995307822933039,
+    "lw_per_tau": 3.6156647268898574,
+    "net_per_tau": -41.672269931342484,
+    "net_per_tg": -0.222764848323161,
+    "change_of_net_magnitude_pct": 0.799562494158863,
     "change_of_lw_pct": 10.240963855421704
    },
    "D_1.9": {
-    "lw_per_tau": 3.7538307361907726,
-    "net_per_tau": -41.53410392204156,
-    "net_per_tg": -0.22202626292438032,
-    "change_of_net_magnitude_pct": 1.128749339708193,
+    "lw_per_tau": 3.753968842126081,
+    "net_per_tau": -41.53396581610626,
+    "net_per_tg": -0.22202552466011538,
+    "change_of_net_magnitude_pct": 1.1287941094007459,
     "change_of_lw_pct": 14.457831325301207
    },
    "columns_local_phys190_over_code166": {
@@ -12006,13 +12006,13 @@
     "code_over_full_median": 0.8345105000234709,
     "code_over_full_min": 0.7993416847409923,
     "code_over_full_max": 0.8527794649105921,
-    "lw_per_tau": 3.930043592148945,
-    "net_per_tau": -41.35789106608338,
-    "net_per_tg": -0.22108429287583756,
-    "change_of_net_magnitude_pct": 1.5482211425357613,
+    "lw_per_tau": 3.930188181072698,
+    "net_per_tau": -41.35774647715964,
+    "net_per_tg": -0.22108351995586653,
+    "change_of_net_magnitude_pct": 1.5482825497783776,
     "range_of_change_of_net_magnitude_pct": [
-     1.3478017426873175,
-     1.9598329527360903
+     1.3478552006761906,
+     1.9599106857771333
     ]
    },
    "zone_weighted_local_over_full": {
@@ -12021,10 +12021,10 @@
     "phys_190": 0.96107104855186
    },
    "zone_weighted_full_column": {
-    "lw_per_tau": 3.9043627591794587,
-    "net_per_tau": -41.383571899052875,
-    "net_per_tg": -0.22122157329926267,
-    "change_of_net_magnitude_pct": 1.4870883424046457,
+    "lw_per_tau": 3.904506403288247,
+    "net_per_tau": -41.38342825494409,
+    "net_per_tg": -0.22122080542992997,
+    "change_of_net_magnitude_pct": 1.4871473249311893,
     "weights": {
      "tropical": 0.5,
      "midlatitude summer": 0.183,
@@ -12036,21 +12036,21 @@
   },
   "alumina": {
    "sw_per_tau": -66.70834253476941,
-   "lw_per_tau_code_166": 18.32809183361929,
-   "net_per_tau_code_166": -48.380250701150125,
-   "net_per_tg_code_166": -0.16125009284930747,
+   "lw_per_tau_code_166": 18.329698201322795,
+   "net_per_tau_code_166": -48.378644333446616,
+   "net_per_tg_code_166": -0.16124473886834234,
    "D_1.83": {
-    "lw_per_tau": 20.205065093688738,
-    "net_per_tau": -46.50327744108068,
-    "net_per_tg": -0.15499419073893103,
-    "change_of_net_magnitude_pct": 3.879626981810633,
+    "lw_per_tau": 20.206835968928143,
+    "net_per_tau": -46.50150656584127,
+    "net_per_tg": -0.15498828845871046,
+    "change_of_net_magnitude_pct": 3.880095842841935,
     "change_of_lw_pct": 10.240963855421704
    },
    "D_1.9": {
-    "lw_per_tau": 20.97793643607027,
-    "net_per_tau": -45.73040609869915,
-    "net_per_tg": -0.15241823104642313,
-    "change_of_net_magnitude_pct": 5.477120444909117,
+    "lw_per_tau": 20.979775049706813,
+    "net_per_tau": -45.7285674850626,
+    "net_per_tg": -0.15241210299592087,
+    "change_of_net_magnitude_pct": 5.47778236636508,
     "change_of_lw_pct": 14.457831325301207
    },
    "columns_local_phys190_over_code166": {
@@ -12065,13 +12065,13 @@
     "code_over_full_median": 0.9744553329344154,
     "code_over_full_min": 0.8487124155200507,
     "code_over_full_max": 1.0037140518468426,
-    "lw_per_tau": 18.808549980866943,
-    "net_per_tau": -47.89979255390247,
-    "net_per_tg": -0.15964873858323606,
-    "change_of_net_magnitude_pct": 0.9930873451142143,
+    "lw_per_tau": 18.810198458379677,
+    "net_per_tau": -47.89814407638974,
+    "net_per_tg": -0.1596432442513933,
+    "change_of_net_magnitude_pct": 0.9932073617959721,
     "range_of_change_of_net_magnitude_pct": [
-     -0.1401803356500606,
-     6.752924142271587
+     -0.1401972767366824,
+     6.753740247271502
     ]
    },
    "zone_weighted_local_over_full": {
@@ -12080,10 +12080,10 @@
     "phys_190": 1.033533042766688
    },
    "zone_weighted_full_column": {
-    "lw_per_tau": 20.297734007793352,
-    "net_per_tau": -46.41060852697606,
-    "net_per_tg": -0.15468532770521265,
-    "change_of_net_magnitude_pct": 4.07116983816547,
+    "lw_per_tau": 20.299513005010326,
+    "net_per_tau": -46.40882952975909,
+    "net_per_tg": -0.1546793983546562,
+    "change_of_net_magnitude_pct": 4.071661847551394,
     "weights": {
      "tropical": 0.5,
      "midlatitude summer": 0.183,

@@ -1,0 +1,320 @@
+{
+ "note": "paper2_monitoring_target_scene.py -- the scene of 1000-km boxes for the monitoring-target study\n(paper2_monitoring_target.py): stage 1, no Monte Carlo.\n\nBoxes.  Each 10-degree band between 60S and 60N is cut along longitude into n_box equal boxes, n_box the nearest integer\nto the length of the latitude circle at the centre of the band over 1000 km (40 boxes of 9 degrees at 5 degrees, 23 boxes\nof 15.7 degrees at 55 degrees).  A box is 10 degrees (about 1100 km) by about 1000 km.\n\nShortwave.  The per-cell monthly conversion of the injected silica size distribution (srf_maps_cache.npz, the map of\nanalyze_srf_maps.py on the 1-degree CERES cells) averaged over the box with cosine weights, over the same average of the\nwhole band: R_box(month, band, box).  The study applies R_box to the zonal conversion of every particle state and\nmaterial (the particle state and the longitude structure of the scene are taken as separable; tested on a sample by\npaper2_monitoring_target_boxcheck.py).\n  interannual term   the standard deviation over the CERES years of the monthly all-sky albedo of the box (and of the\n                     whole band), times the relative sensitivity of the band's conversion to the all-sky albedo at fixed\n                     clear-sky albedo (the perturbation of analyze_srf_maps.py, zonal, silica).\n  radiometric term   an assumed accuracy of the measured monthly box-mean reflected flux over the insolation of the box,\n                     times the same sensitivity.\n\nLongwave (instantaneous term I of paper2_ref6_lw_monthly.py).  I is linear in the top-of-atmosphere spectrum:\nI = r . KUP - (terms independent of the scene), KUP = band mean of 1.90 ok(lam) U_toa(lam) on the longwave grid of the\nabsorption ratio r.  KUP is built here from the per-cell AIRS climatology (2-degree cells) for the band and for each box,\nwith the operations of paper2_ref6_lw_monthly.terms; the box value of I of a state is the band value of the record plus\nr . (KUP_box - KUP_band).\n  interannual term   the standard deviation over the AIRS years 2003-2022 of I of the injected size distribution in the\n                     box (and in the band), from the monthly files.\n  radiometric term   an assumed accuracy of the measured monthly box-mean outgoing longwave flux over the outgoing\n                     longwave flux of the box, times r . KUP of the injected size distribution (a gray error of the spectrum).",
+ "months": [
+  "January",
+  "April",
+  "July",
+  "October"
+ ],
+ "bands": [
+  "-60..-50",
+  "-50..-40",
+  "-40..-30",
+  "-30..-20",
+  "-20..-10",
+  "-10..+0",
+  "+0..+10",
+  "+10..+20",
+  "+20..+30",
+  "+30..+40",
+  "+40..+50",
+  "+50..+60"
+ ],
+ "n_boxes_per_band": [
+  23,
+  28,
+  33,
+  36,
+  39,
+  40,
+  40,
+  39,
+  36,
+  33,
+  28,
+  23
+ ],
+ "box_longitude_span_deg": [
+  15.652173913043478,
+  12.857142857142858,
+  10.909090909090908,
+  10.0,
+  9.23076923076923,
+  9.0,
+  9.0,
+  9.23076923076923,
+  10.0,
+  10.909090909090908,
+  12.857142857142858,
+  15.652173913043478
+ ],
+ "box_length_km": [
+  998.2767093668136,
+  1010.914542821677,
+  993.6605615504157,
+  1007.7682789693265,
+  991.4404744458253,
+  996.9461674020898,
+  996.9461674020898,
+  991.4404744458253,
+  1007.7682789693265,
+  993.6605615504157,
+  1010.914542821677,
+  998.2767093668136
+ ],
+ "n_boxes_total": 398,
+ "shortwave": {
+  "rule": "R_box = box mean over band mean of the per-cell monthly conversion of the injected silica size distribution",
+  "map_band_mean_over_zonal_scene_value": {
+   "rule": "band mean of the per-cell map over the conversion on the zonal-mean scene of the band (the value of the experiment), silica; the study keeps the zonal-scene value as the band value and uses the map only for R_box",
+   "min": 0.996828267594246,
+   "max": 1.0354474368250999,
+   "median": 1.0013118849127185,
+   "values": [
+    [
+     0.9988832290293763,
+     0.9992613791806588,
+     0.9985183004265524,
+     1.002468499420957,
+     1.006316821359262,
+     1.0060153576760322,
+     0.9990945572615939,
+     1.0029321503399127,
+     0.9986016246925388,
+     1.0030865517294298,
+     1.0082689210274447,
+     1.0059288078539685
+    ],
+    [
+     1.0000076327542602,
+     0.9987458390402942,
+     0.997502796825953,
+     0.9970220150686249,
+     1.0037868515790205,
+     1.0047900002361942,
+     1.002660854774225,
+     1.007950738325993,
+     1.004309419829516,
+     1.0042247531182296,
+     0.9987684559382032,
+     1.0354474368250999
+    ],
+    [
+     1.0050234196025576,
+     1.0008789615522573,
+     0.9993204740244029,
+     0.9973198306314511,
+     0.9979874135166431,
+     1.000622275476148,
+     1.0008668502467408,
+     1.006339068044947,
+     1.0049646111522363,
+     1.003383851576166,
+     0.9974721036890272,
+     1.000674985702125
+    ],
+    [
+     1.009316607151962,
+     0.9984614096281627,
+     0.9974734470141124,
+     0.996893054647468,
+     1.00174480827318,
+     1.0072445025211618,
+     1.002397978077478,
+     1.0021483186707785,
+     1.0008321398545432,
+     0.9994441557532775,
+     0.996828267594246,
+     1.0036759014204895
+    ]
+   ]
+  },
+  "R_box": {
+   "min": 0.5478419015275651,
+   "max": 1.4057541615325182,
+   "p05": 0.7693250190957948,
+   "p95": 1.2080592216482557,
+   "std_over_boxes_median_over_band_months": 0.12300859391370397
+  },
+  "albedo_sensitivity": {
+   "rule": "|d(band conversion)/dA_all| / |band conversion| per unit all-sky albedo at fixed clear-sky albedo, zonal scene, silica; rows = the four months, columns = bands",
+   "values": [
+    [
+     4.129184363345918,
+     3.4968094086338266,
+     2.4197047965442637,
+     2.3284560554805447,
+     2.5850718204480665,
+     2.9269293408340222,
+     3.026825837696377,
+     3.183264170488726,
+     3.489913724627679,
+     3.7033862474559753,
+     3.492914356156697,
+     2.0260651337092206
+    ],
+    [
+     4.550244261740986,
+     4.290043354344528,
+     3.6638474345573946,
+     2.7912398599706445,
+     2.522137836500943,
+     2.688790133746981,
+     2.6952851763013856,
+     2.280029497928166,
+     2.490387249302648,
+     2.7726467525591043,
+     3.088210055556214,
+     3.340058909652357
+    ],
+    [
+     3.345249781960726,
+     4.435234321352732,
+     4.076639816195201,
+     3.577478538748204,
+     3.4440963608248407,
+     3.131071451993341,
+     3.2690632914930564,
+     2.7635711073432887,
+     2.5005954993814132,
+     2.379305376031833,
+     2.861183558018003,
+     2.978907418371227
+    ],
+    [
+     4.646511298789171,
+     4.035829705314214,
+     3.0276079945356877,
+     2.4305592713308326,
+     2.559285954808924,
+     2.751377156562441,
+     3.0927529242024856,
+     2.60792018910593,
+     2.891999701681076,
+     3.0275573129725837,
+     3.3747934753733477,
+     3.425352440300392
+    ]
+   ],
+   "check_against_record_interannual_term_max_abs": 0.0
+  },
+  "ceres_years_per_month": [
+   25,
+   26,
+   26,
+   25
+  ],
+  "interannual_albedo_sigma": {
+   "rule": "standard deviation over the CERES years of the monthly all-sky albedo: of the 1000-km box (median and range over boxes), of the whole 10-degree band, and the record's value (1-degree rows x 10-degree sectors, median over sectors, analyze_srf_maps.py) averaged over the band",
+   "box_median": 0.019306096301407134,
+   "box_p90": 0.03151468008143348,
+   "box_max": 0.05622531878442285,
+   "band_median": 0.005844711791723967,
+   "band_max": 0.012402421794831753,
+   "record_sector_median": 0.023997545137750736
+  },
+  "interannual_term_pct_of_sw": {
+   "rule": "sensitivity x sigma, per cent of the shortwave conversion",
+   "box": {
+    "median": 6.054941050031486,
+    "p90": 9.513918429671211,
+    "max": 19.51758215524297
+   },
+   "band": {
+    "median": 1.820065087549791,
+    "max": 4.248266576056172
+   },
+   "by_band_box_median": [
+    6.505615942288854,
+    6.043321612578694,
+    6.3234919109491425,
+    5.881615812304586,
+    5.776589458832714,
+    5.647641924346786,
+    5.762513190235962,
+    5.231837673625352,
+    5.534462503579213,
+    6.365583205397812,
+    6.7228554195848,
+    6.528176078846794
+   ],
+   "by_band_band": [
+    2.7632364727996475,
+    2.058818093565808,
+    1.8200650875497908,
+    1.3373133420902255,
+    1.5364529053565825,
+    1.5590069997765745,
+    1.872297766564682,
+    1.57269689393432,
+    1.337266552441213,
+    2.035370913446047,
+    2.5612450046751,
+    2.0803217775360596
+   ]
+  }
+ },
+ "longwave": {
+  "airs_years": [
+   2003,
+   2022
+  ],
+  "airs_years_read_per_month": [
+   20,
+   20,
+   20,
+   20
+  ],
+  "check_month_differences_against_ref6_lw_monthly_terms_relative": {
+   "silica": 1.335133021363046e-08,
+   "calcite": 1.702714109181709e-08,
+   "dolomite": 1.3077313248371457e-08,
+   "alumina": 1.1410774122926318e-08
+  },
+  "interannual_sigma_of_I_over_upwelling_part_pct": {
+   "rule": "standard deviation over the years of r . KUP of the injected size distribution over its climatological value, per cent (the relative interannual change of the absorbed upwelling flux)",
+   "silica": {
+    "box_median": 3.6590246350522895,
+    "box_p90": 6.853152288335817,
+    "box_max": 14.49505980431828,
+    "band_median": 1.0536110912950056,
+    "band_max": 1.732989482821776
+   },
+   "calcite": {
+    "box_median": 2.246718904093858,
+    "box_p90": 3.8533010294195056,
+    "box_max": 8.063307621669507,
+    "band_median": 0.6645776963050367,
+    "band_max": 1.2084736439089885
+   },
+   "dolomite": {
+    "box_median": 2.3312574822100336,
+    "box_p90": 4.203921558364231,
+    "box_max": 8.577968833618856,
+    "band_median": 0.6619887092936041,
+    "band_max": 1.2398872414442073
+   },
+   "alumina": {
+    "box_median": 3.2446253398387497,
+    "box_p90": 6.110967106907281,
+    "box_max": 13.024231584213656,
+    "band_median": 0.9108806387245183,
+    "band_max": 1.545213839579049
+   }
+  },
+  "olr_box_W_m2": {
+   "min": 180.39815074697776,
+   "max": 325.9092029977987,
+   "median": 250.0534479901683
+  }
+ },
+ "config": {
+  "anchor_nm": 448.0,
+  "ratio_pair_nm": [
+   448.0,
+   1544.0
+  ],
+  "uniaxial_convention": "polarizability",
+  "sulfate_optics": "lm65"
+ }
+}
